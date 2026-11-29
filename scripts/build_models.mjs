@@ -2683,300 +2683,445 @@ function buildSetDJISkyCity() {
     id: 'set10_dji_sky_city',
     setNumber: '21044',
     shortName: '大疆天空之城',
-    name: '大疆天空之城 DJI Sky City (1:800 典藏版)',
-    englishName: 'DJI Sky City — Foster + Partners (1:800 Collector Edition)',
-    location: '深圳・南山區留仙洞總部基地 (Nanshan, Shenzhen — MOC-244414 Scale)',
-    footprint: '56 × 32',
+    name: '大疆天空之城 DJI Sky City (MOC-244414 1:800 精準還原版)',
+    englishName: 'DJI Sky City — Foster + Partners (MOC-244414 1:800 Scale)',
+    location: '深圳・南山區留仙洞總部基地 (24 × 17 × 27.5 cm · 1:800 Scale)',
+    footprint: '30 × 22',
     age: '18+',
     year: '2026',
-    refImage: 'assets/ref/set10.svg',
-    accentColor: '#28323D',
-    cameraPos: [56, 42, 62],
-    cameraTarget: [0, 17, 0],
-    description: '深度對照 Rebrickable MOC-244414（1:800 比例）與 Foster + Partners 實景建築全面重塑！採用真實「燻黑低反射玻璃（Trans-Black）」搭配啞光曜石黑／深藍灰外露鋼骨，以 56×32 坡地公園底座撐起纖細 4×4 雙核心筒（西塔 195m／40F、東塔 213m／44F），左右大尺度懸挑 12 座上下拉開 11–17 層純淨空隙的浮空玻璃量體、東塔頂層四層挑高 V 型巨型桁架無人機試飛實驗室，以及橫跨寬闊峽谷的 105 米超薄羽翼懸索連橋！',
+    refImage: 'assets/ref/set10.jpg',
+    accentColor: '#0952BD',
+    cameraPos: [36, 28, 56],
+    cameraTarget: [0, 17.5, 0],
+    description: '嚴格對照 Foster + Partners 建築立面／平面設計圖與 SPBrix 經典 MOC-244414（1:800 比例，30×22 凸點、88 層薄板高）像素級精準重製！完整還原：① 雙塔各自環繞垂直格柵核心筒（2412b 連續直向百葉肋條＋南向退台副核心筒）向「外側、內峽谷側、南前側」三向懸挑「各 2 層、每塔 6 座、雙塔共 12 座」縱長比例浮空玻璃量體；② 每座懸挑方盒皆採真實雙色玻璃分層——下段深寶藍（Trans-Dark Blue）水平遮陽百葉辦公層、中段淺灰與純白轉換桁架帶、上段雙層挑高透亮水藍（Trans-Light Blue）桁架冠層與純白中柱、頂層純白光磚收邊與 24866 空中花園綠灌木；③ 跨越雙塔內側下方盒屋頂同高水平面（Y=45）的 105 米超薄弧形連橋，以及中央車道斑馬線、深米棕公園長椅與塔頂 20482 擦窗機吊臂！',
     bags: [
-      { id: 1, title: '第 1 包：56×32 坡地綠化裙樓、燻黑鏡面水池與大廳', subtitle: '56x32 Sloped Park Podium, Smoked Mirror Pool & Lobbies', color: '#184A32' },
-      { id: 2, title: '第 2 包：西塔 (40F) 與東塔 (44F) 纖細雙核心筒',     subtitle: 'Slender 4x4 West (195m) & East (213m) Mega-Cores', color: '#555C63' },
-      { id: 3, title: '第 3 包：西塔 6 座錯落浮空燻黑玻璃量體與空中花園', subtitle: 'West Tower 6 Floating Smoked-Glass Volumes & Sky Gardens', color: '#28323D' },
-      { id: 4, title: '第 4 包：東塔 6 座懸挑方盒與 4F 無人機試飛實驗室', subtitle: 'East Tower 6 Volumes & 4F V-Truss Drone Flight Lab', color: '#1D2024' },
-      { id: 5, title: '第 5 包：105 米超薄羽翼鋼構懸索連橋與拋物線主纜', subtitle: '105m Feather-Light Catenary Suspension Skybridge', color: '#92989F' },
-      { id: 6, title: '第 6 包：雙塔冠頂、無人機起降台與空中黑松完工',   subtitle: 'Tower Crowns, Drone Launch Pads & Sky-Garden Pines', color: '#1D8F44' }
+      { id: 1, title: '第 1 包：30×22 街廓底板、斑馬線車道、雙座綠化裙樓與長椅', subtitle: '30x22 Street Block, Crosswalks, Dual Garden Podiums & Benches', color: '#1D8F44' },
+      { id: 2, title: '第 2 包：東塔 (213m) 與西塔 (195m) 連續垂直格柵主副核心筒', subtitle: 'Continuous Vertical Fluted 2412b Main & Stepped Cores', color: '#A8AEB4' },
+      { id: 3, title: '第 3 包：東塔 (213m) 三向雙層共 6 座雙色藍玻懸挑方盒',   subtitle: 'East Tower (44F) 3-Wing × 2-Tier Two-Tone Blue Glass Volumes', color: '#0952BD' },
+      { id: 4, title: '第 4 包：西塔 (195m) 三向雙層共 6 座錯落懸挑玻璃方盒',   subtitle: 'West Tower (40F) 3-Wing × 2-Tier Staggered Glass Volumes', color: '#3AC5ED' },
+      { id: 5, title: '第 5 包：105 米等高屋頂弧形超薄高空連橋 (Y 46–48)',     subtitle: '105m Ultra-Slim Curved-Haunch Horizontal Skybridge', color: '#92989F' },
+      { id: 6, title: '第 6 包：退台核心筒花園、雙塔機械頂冠與 20482 擦窗機吊臂', subtitle: 'Stepped Core Gardens, Mechanical Crowns & BMU Gondola Cranes', color: '#555C63' }
     ]
   });
 
-  // Helper: Build one crisp Foster + Partners floating cantilevered smoked-glass volume
-  const buildCantileverBox = (x1, x2, z1, z2, yStart, yEnd, hasVTruss = false, hasGarden = true) => {
-    // 1. Matte dark steel cantilever transfer deck anchored flush to the 4x4 mega-core
-    b.fillRect(x1, x2, z1, z2, yStart, 'BLACK', 'plate');
-    b.fillRect(x1, x2, z1, z2, yStart + 1, 'DARK_BLUISH_GRAY', 'plate');
+  // Helper: Plant a 2-plate-high MOC-244414 lush bush using LEGO 24866 flower_1x1
+  const plantBush = (x, y, z, alt = false) => {
+    b.place('flower_1x1', alt ? 'BRIGHT_GREEN' : 'DARK_GREEN', x, y, z);
+    b.place('flower_1x1', alt ? 'DARK_GREEN' : 'BRIGHT_GREEN', x, y + 1, z);
+  };
 
-    const w = x2 - x1;
-    const h = (yEnd - 1) - (yStart + 2);
-
-    // 2. Smoked dark tinted glass curtain wall (TRANS_BLACK) + crisp horizontal steel floor bands
-    for (let y = yStart + 2; y < yEnd; y++) {
-      const ly = y - (yStart + 2);
-      const isFloorBand = (ly % 3 === 0);
-      const bandColor = (ly % 6 === 0) ? 'FLAT_SILVER' : 'DARK_BLUISH_GRAY';
-
-      // Front (z2 - 1) & Rear (z1) facades
+  // Helper: Continuous vertical fluted steel core shaft (matching 282x 2412b SNOT grille cladding)
+  const buildFlutedShaft = (x1, x2, z1, z2, yStart, yEnd) => {
+    let y = yStart;
+    while (y <= yEnd) {
+      const rem = yEnd - y + 1;
+      const useBrick = rem >= 3;
+      const hStep = useBrick ? 3 : 1;
+      const edgePart = useBrick ? 'fluted_brick_1x1' : 'fluted_plate_1x1';
       for (let x = x1; x < x2; x++) {
-        const lx = x - x1;
-        for (const z of [z1, z2 - 1]) {
-          const isCorner = (lx === 0 || lx === w - 1);
-          // Crisp single-stud exposed V-truss mega-bracing on hero volumes (e.g. 4F Drone Lab)
-          const vDiag1 = hasVTruss && h > 0 && Math.abs(lx - Math.round((ly / h) * (w / 2))) === 0;
-          const vDiag2 = hasVTruss && h > 0 && Math.abs((w - 1 - lx) - Math.round((ly / h) * (w / 2))) === 0;
-          const col = (isCorner || vDiag1 || vDiag2) ? 'BLACK'
-            : (isFloorBand ? bandColor : 'TRANS_BLACK');
-          b.place('plate_1x1', col, x, y, z);
+        for (let z = z1; z < z2; z++) {
+          const isEdge = (x === x1 || x === x2 - 1 || z === z1 || z === z2 - 1);
+          if (isEdge) {
+            b.place(edgePart, 'LIGHT_BLUISH_GRAY', x, y, z);
+          }
         }
       }
-
-      // Left (x1) & Right (x2 - 1) end facades
-      for (let z = z1 + 1; z < z2 - 1; z++) {
-        for (const x of [x1, x2 - 1]) {
-          const col = isFloorBand ? bandColor : 'TRANS_BLACK';
-          b.place('plate_1x1', col, x, y, z);
+      // Solid internal structural spine
+      if (x2 - x1 > 2 && z2 - z1 > 2) {
+        if (useBrick) {
+          for (let ix = x1 + 1; ix < x2 - 1; ix++) {
+            b.spanZ(ix, y, z1 + 1, z2 - 1, 'DARK_BLUISH_GRAY', 'brick');
+          }
+        } else {
+          b.fillRect(x1 + 1, x2 - 1, z1 + 1, z2 - 1, y, 'DARK_BLUISH_GRAY', 'plate');
         }
       }
-    }
-
-    // 3. Top structural roof deck (yEnd) + matte black parapet (yEnd + 1) + flat green Sky Garden
-    b.fillRect(x1, x2, z1, z2, yEnd, 'DARK_BLUISH_GRAY', 'plate');
-    b.wallRing(x1, x2, z1, z2, yEnd + 1, 'BLACK', 'tile');
-    if (hasGarden) {
-      for (let x = x1 + 1; x < x2 - 1; x++) {
-        for (let z = z1 + 1; z < z2 - 1; z++) {
-          const col = ((x + z) % 3 === 0) ? 'DARK_GREEN' : (((x * 2 + z) % 7 === 0) ? 'LIME' : 'BRIGHT_GREEN');
-          b.place('plate_1x1', col, x, yEnd + 1, z);
-        }
-      }
+      y += hStep;
     }
   };
 
-  // -------------------------------------------------------------------------
-  // BAG 1: 56 x 32 Architectural Baseplate (-28..28, -16..16) + Sloped Podium & Glass Lobbies
-  // -------------------------------------------------------------------------
-  b.beginStep(1, '拼合 56×32 曜石黑典藏展示底板', '以 6 塊 16×16 與 2 塊 8×16 曜石黑薄板拼出 56×32 寬幅雙塔展示底座，拉開壯闊高空懸索連橋跨距。');
-  for (const x of [-28, -12, 4]) {
-    for (const z of [-16, 0]) {
-      b.place('plate_16x16', 'BLACK', x, 0, z);
-    }
-  }
-  for (const z of [-16, 0]) {
-    b.place('plate_8x16', 'BLACK', 20, 0, z);
-  }
-
-  b.beginStep(1, '鋪設 54×30 深圳南山坡地公園、燻黑鏡面水池與步道', '於雙塔峽谷正下方鋪設低調深邃的燻黑鏡面反射水池，周圍環繞石材廣場與多層次綠化草坪。');
-  b.fillRect(-27, 27, -15, 15, 1, 'DARK_BLUISH_GRAY', 'plate');
-  for (let x = -26; x < 26; x++) {
-    for (let z = -14; z < 14; z++) {
-      if ((x === -1 || x === 0) && (z === 12 || z === 13)) continue; // reserve for plaque
-      const inWestCore = (x >= -19 && x < -15 && z >= -2 && z < 2);
-      const inEastCore = (x >= 15 && x < 19 && z >= -2 && z < 2);
-      const inPool = (x >= -10 && x < 10 && z >= -4 && z < 4);
-      const inPlaza = (Math.abs(z) <= 6 && Math.abs(x) <= 22);
-      if (inWestCore || inEastCore) {
-        b.place('plate_1x1', 'DARK_BLUISH_GRAY', x, 2, z);
-      } else if (inPool) {
-        b.place('tile_1x1', (x === -10 || x === 9 || z === -4 || z === 3) ? 'FLAT_SILVER' : 'TRANS_BLACK', x, 2, z);
-      } else if (inPlaza) {
-        b.place('plate_1x1', 'LIGHT_BLUISH_GRAY', x, 2, z);
+  // Helper: Smooth Light Bluish Gray inner shear base shaft beneath Inner Lower Boxes
+  const buildSmoothBaseShaft = (x1, x2, z1, z2, yStart, yEnd) => {
+    let y = yStart;
+    while (y <= yEnd) {
+      if (yEnd - y + 1 >= 3) {
+        for (let x = x1; x < x2; x++) {
+          b.spanZ(x, y, z1, z2, 'LIGHT_BLUISH_GRAY', 'brick', ((y / 3) % 2) === 1);
+        }
+        y += 3;
       } else {
-        const col = ((x + z) % 3 === 0) ? 'DARK_GREEN' : 'BRIGHT_GREEN';
-        b.place('plate_1x1', col, x, 2, z);
-      }
-    }
-  }
-
-  b.beginStep(1, '建置雙塔燻黑玻璃入口大廳、坡地台地與專屬銘牌', '於西塔與東塔基座立起燻黑玻璃首層挑高大廳，兩側堆疊階梯式綠化坡地並扣上專屬銘牌。', 'dji_plaque');
-  // Sloped green landscaped podium terraces flanking the outer edges
-  b.fillRect(-26, -21, -12, 10, 3, 'DARK_BLUISH_GRAY', 'plate');
-  b.fillRect(-25, -22, -11,  9, 4, 'DARK_GREEN', 'plate');
-  b.fillRect( 21,  26, -10, 12, 3, 'DARK_BLUISH_GRAY', 'plate');
-  b.fillRect( 22,  25,  -9, 11, 4, 'DARK_GREEN', 'plate');
-
-  // Sleek low-rise smoked-glass entrance lobby pavilions around each tower base (Y = 3..6)
-  for (const [lx1, lx2] of [[-20, -14], [14, 20]]) {
-    for (let y = 3; y <= 5; y++) {
-      for (let x = lx1; x < lx2; x++) {
-        for (const z of [-5, 4]) {
-          const isCorner = (x === lx1 || x === lx2 - 1);
-          b.place('plate_1x1', isCorner ? 'BLACK' : 'TRANS_BLACK', x, y, z);
-        }
-      }
-      for (let z = -4; z < 4; z++) {
-        for (const x of [lx1, lx2 - 1]) {
-          b.place('plate_1x1', (z === -2 || z === 1) ? 'DARK_BLUISH_GRAY' : 'TRANS_BLACK', x, y, z);
-        }
-      }
-    }
-    // Roof rim around core (avoid overlapping the 4x4 core X=-19..-15 or 15..19, Z=-2..2)
-    for (let x = lx1; x < lx2; x++) {
-      for (let z = -5; z < 5; z++) {
-        const isCore = (x >= lx1 + 1 && x < lx2 - 1 && z >= -2 && z < 2);
-        if (isCore) continue;
-        b.place('tile_1x1', (x === lx1 || x === lx2 - 1 || z === -5 || z === 4) ? 'BLACK' : 'DARK_BLUISH_GRAY', x, 6, z);
-      }
-    }
-  }
-
-  b.addDecal('dji_plaque', '南側廣場正前方・大疆天空之城銘牌', 'slope_dji_2x2', 'BLACK', -1, 2, 12, 0, [0, 4, 10]);
-  const zenPines = [
-    [-24, 12], [-12, 12], [11, 12], [23, 12],
-    [-24, -13], [-8, -12], [8, -12], [23, -12]
-  ];
-  for (const [tx, tz] of zenPines) {
-    b.place('round_brick_1x1', 'REDDISH_BROWN', tx, 3, tz);
-    b.place('flower_1x1', 'DARK_GREEN', tx, 6, tz);
-    b.place('flower_1x1', 'BRIGHT_GREEN', tx, 7, tz);
-  }
-
-  // -------------------------------------------------------------------------
-  // BAG 2: Slender Twin 4x4 Central Steel Mega-Cores (30-stud open canyon!)
-  // West Core: X = -19..-15, Z = -2..2, Y = 3..80 (40F / 195m)
-  // East Core: X =  15..19,  Z = -2..2, Y = 3..90 (44F / 213m)
-  // -------------------------------------------------------------------------
-  const buildMegaCore = (x1, x2, yStart, yEnd) => {
-    for (let y = yStart; y <= yEnd; y++) {
-      const isAnchorBand = (y % 6 === 0);
-      for (let x = x1; x < x2; x++) {
-        for (let z = -2; z < 2; z++) {
-          const isEdge = (x === x1 || x === x2 - 1 || z === -2 || z === 1);
-          if (!isEdge) continue;
-          const isCorner = (x === x1 || x === x2 - 1) && (z === -2 || z === 1);
-          const isGlassSlit = (x === x1 + 1 || x === x1 + 2) && (z === -2 || z === 1) && !isAnchorBand;
-          const col = isCorner ? 'BLACK'
-            : (isAnchorBand ? 'FLAT_SILVER'
-              : (isGlassSlit ? 'TRANS_BLACK' : 'DARK_BLUISH_GRAY'));
-          b.place('plate_1x1', col, x, y, z);
-        }
-      }
-      if (isAnchorBand) {
-        b.fillRect(x1 + 1, x2 - 1, -1, 1, y, 'DARK_BLUISH_GRAY', 'plate');
+        b.fillRect(x1, x2, z1, z2, y, 'LIGHT_BLUISH_GRAY', 'plate');
+        y += 1;
       }
     }
   };
 
-  b.beginStep(2, '建置西塔 (40F／195m) 下半段 4×4 纖細鋼骨核心筒 (Y 3–41)', '相較肥厚塔身，改以真實纖細 4×4 曜石黑角柱與深藍灰核心筒，凸顯懸挑方盒的驚人浮空感！');
-  buildMegaCore(-19, -15, 3, 41);
+  /**
+   * Helper: Build one authentic MOC-244414 / Foster + Partners cantilevered volume:
+   * - 1p WHITE bottom soffit
+   * - `lowerPlates` of staggered multi-stud TRANS_DARK_BLUE perimeter plates over a BLACK core
+   * - 1p LIGHT_BLUISH_GRAY + 1p WHITE middle mega-truss transfer belt
+   * - 6p (2 bricks) airy TRANS_LIGHT_BLUE upper truss/lab crown with WHITE vertical hanger columns
+   * - 1p WHITE smooth-tile rimmed roof + 24866 sky-garden bushes (or studded bridge landing!)
+   */
+  const buildSkyVolume = (x1, x2, z1, z2, yBot, lowerPlates, whitePosts = [], roofMode = 'garden') => {
+    // 1. Crisp 1-plate WHITE soffit slab
+    b.fillRect(x1, x2, z1, z2, yBot, 'WHITE', 'plate');
 
-  b.beginStep(2, '建置西塔上半段核心筒直達 40 層頂部 (Y 42–80)', '向上延伸西塔核心筒至 80 層薄板高度，每 6 層配置金屬銀桁架錨定帶。');
-  buildMegaCore(-19, -15, 42, 80);
-
-  b.beginStep(2, '建置東塔 (44F／213m) 下半段 4×4 纖細鋼骨核心筒 (Y 3–46)', '於東側 30 格跨距外立起東塔核心筒，預留寬闊壯觀的高空峽谷。');
-  buildMegaCore(15, 19, 3, 46);
-
-  b.beginStep(2, '建置東塔上半段核心筒直達 44 層最高峰 (Y 47–90)', '拉升東塔核心筒至全案最高 90 層薄板，塑造西低東高的俐落天際線。');
-  buildMegaCore(15, 19, 47, 90);
-
-  // -------------------------------------------------------------------------
-  // BAG 3: West Tower — 6 Cleanly Separated Floating Smoked-Glass Volumes (Bottom-to-Top)
-  // Outer-West (X=-27..-19): W1 (11..23), W3 (36..49), W5 (62..75) -> 11p pure air gaps!
-  // Inner-East (X=-15..-7):  W2 (18..30), W4 (43..56), W6 (68..79) -> 10-11p pure air gaps!
-  // -------------------------------------------------------------------------
-  b.beginStep(3, '懸掛西塔低層第 1、2 座浮空燻黑玻璃方盒 (W1／W2)', '從纖細核心筒向西外與東內交錯懸挑兩座大尺度燻黑玻璃辦公盒，底部完全留空！');
-  buildCantileverBox(-27, -19, -6, 3, 11, 23, false, true);
-  buildCantileverBox(-15,  -7, -4, 5, 18, 30, false, true);
-
-  b.beginStep(3, '懸掛西塔中層第 3、4 座懸挑方盒與連橋錨定盒 (W3／W4)', '垂直拉開 11 層純淨空中留白！W3 採外露 V 型鋼構桁架，W4 東側面直接銜接 105 米高空吊橋。');
-  buildCantileverBox(-27, -19, -4, 5, 36, 49, true,  true);
-  buildCantileverBox(-15,  -7, -5, 4, 43, 56, false, true);
-
-  b.beginStep(3, '懸掛西塔頂層第 5、6 座高空懸挑方盒 (W5／W6)', '於 40F 高空再拉開 11 層空隙懸掛雙層頂盒，每層皆鋪設平整翠綠空中花園。');
-  buildCantileverBox(-27, -19, -6, 3, 62, 75, false, true);
-  buildCantileverBox(-15,  -8, -3, 6, 68, 79, false, true);
-
-  // -------------------------------------------------------------------------
-  // BAG 4: East Tower — 6 Floating Volumes + 4F V-Truss Drone Flight Lab (Bottom-to-Top)
-  // Inner-West (X=7..15):  E1 (13..25), E3 (43..56), E5 (69..87, 4F Drone Lab!)
-  // Outer-East (X=19..27): E2 (20..32), E4 (48..61), E6 (74..88)
-  // -------------------------------------------------------------------------
-  b.beginStep(4, '懸掛東塔低層第 1、2 座浮空燻黑玻璃方盒 (E1／E2)', '於東塔低層向西內與東外大尺度懸挑，與西塔形成動態錯位平衡。');
-  buildCantileverBox( 7, 15, -5, 4, 13, 25, false, true);
-  buildCantileverBox(19, 27, -4, 5, 20, 32, false, true);
-
-  b.beginStep(4, '懸掛東塔中層連橋錨定盒 (E3) 與外露桁架方盒 (E4)', 'E3 與西塔 W4 遙遙相對並夾出 14 格寬闊高空峽谷，E4 呈現俐落外露黑鋼 V 型斜撐！');
-  buildCantileverBox( 7, 15, -5, 4, 43, 56, false, true);
-  buildCantileverBox(19, 27, -6, 3, 48, 61, true,  true);
-
-  b.beginStep(4, '懸掛東塔頂層「四層挑高 V 型桁架無人機試飛實驗室」(E5) 與東冠盒 (E6)', '東塔內側最高處打造 19 層薄板高的四層挑高燻黑玻璃無人機試飛空間，搭配經典外露巨型 V 型鋼桁架！');
-  buildCantileverBox( 7, 15, -5, 5, 69, 87, true,  true);
-  buildCantileverBox(19, 27, -4, 5, 74, 88, false, true);
-
-  // -------------------------------------------------------------------------
-  // BAG 5: Iconic 105m Feather-Light Steel Suspension Skybridge (X = -7..7, Z = -1..2)
-  // Ultra-thin 2-plate steel deck + smoked glass rail + sleek parabolic silver catenary cables!
-  // -------------------------------------------------------------------------
-  b.beginStep(5, '架設 105 米超薄羽翼鋼構連橋橋面與燻黑玻璃護欄 (Y 44–46)', '於東西雙塔中段方盒之間（X=-7..7）拉出僅 2 層薄板厚的超纖細鋼構橋面與通透燻黑玻璃護欄！');
-  // Ultra-slim 2-plate-thick structural deck (Y=44..45), Z = -1, 0, 1
-  b.fillRect(-7, 7, -1, 2, 44, 'DARK_BLUISH_GRAY', 'plate');
-  for (let x = -7; x < 7; x++) {
-    b.place('plate_1x1', 'BLACK',       x, 45, -1);
-    b.place('tile_1x1',  'FLAT_SILVER', x, 45,  0);
-    b.place('plate_1x1', 'BLACK',       x, 45,  1);
-    // Thin 1-plate smoked glass wind-screen parapet along North (-1) and South (+1) edges
-    b.place('plate_1x1', 'TRANS_BLACK', x, 46, -1);
-    b.place('plate_1x1', 'TRANS_BLACK', x, 46,  1);
-  }
-
-  b.beginStep(5, '拉設高空懸索連橋雙側纖細拋物線銀索與極簡垂直吊桿 (Y 47–55)', '從雙塔上緣錨點（Y=55）垂墜極細金屬銀拋物線主纜至橋中（Y=47），僅以 4 對極簡圓點吊桿撐起輕盈羽翼感！');
-  const hangerXs = new Set([-5, -2, 1, 4]);
-  // 1. Build sparse vertical tension hanger rods from Y=47 up to cableY - 1
-  for (const hx of hangerXs) {
-    const t = (hx + 0.5) / 6.5;
-    const cableY = Math.round(47 + 8 * t * t);
-    for (const cz of [-1, 1]) {
-      for (let hy = 47; hy < cableY; hy++) {
-        b.place('round_plate_1x1', 'LIGHT_BLUISH_GRAY', hx, hy, cz);
+    // 2. Lower multi-story office section: staggered TRANS_DARK_BLUE plates + solid BLACK core
+    const yLowerEnd = yBot + lowerPlates;
+    for (let y = yBot + 1; y <= yLowerEnd; y++) {
+      b.wallRing(x1, x2, z1, z2, y, 'TRANS_DARK_BLUE', 'plate', (y % 2) === 1);
+    }
+    let iy = yBot + 1;
+    while (iy <= yLowerEnd) {
+      if (yLowerEnd - iy + 1 >= 3) {
+        for (let ix = x1 + 1; ix < x2 - 1; ix++) {
+          b.spanZ(ix, iy, z1 + 1, z2 - 1, 'BLACK', 'brick', (ix % 2) === 1);
+        }
+        iy += 3;
+      } else {
+        b.fillRect(x1 + 1, x2 - 1, z1 + 1, z2 - 1, iy, 'BLACK', 'plate');
+        iy += 1;
       }
     }
-  }
-  // 2. Lay sleek 1-plate-thick parabolic catenary suspension cables in FLAT_SILVER
-  let prevCableY = null;
-  for (let x = -7; x < 7; x++) {
-    const t = (x + 0.5) / 6.5; // -1..1
-    const cableY = Math.round(47 + 8 * t * t); // 55 at tower anchors -> 47 at center
-    for (const cz of [-1, 1]) {
-      b.place('plate_1x1', 'FLAT_SILVER', x, cableY, cz);
-      // Maintain exact 6-way face continuity whenever adjacent cable steps change elevation
-      if (prevCableY !== null && cableY !== prevCableY) {
-        const yMin = Math.min(cableY, prevCableY);
-        const yMax = Math.max(cableY, prevCableY);
-        for (let cy = yMin; cy <= yMax; cy++) {
-          if (cy === cableY) continue;
-          b.place('round_plate_1x1', 'FLAT_SILVER', x, cy, cz);
+
+    // 3. Middle 2-plate structural transfer belt (1p LBG + 1p WHITE)
+    const yMid1 = yLowerEnd + 1;
+    const yMid2 = yLowerEnd + 2;
+    b.fillRect(x1, x2, z1, z2, yMid1, 'LIGHT_BLUISH_GRAY', 'plate');
+    b.fillRect(x1, x2, z1, z2, yMid2, 'WHITE', 'plate');
+
+    // 4. Upper 6-plate (2-brick) airy TRANS_LIGHT_BLUE crown + WHITE vertical hanger mullions
+    const yCrown = yMid2 + 1;
+    for (const cy of [yCrown, yCrown + 3]) {
+      for (const [wx, wz] of whitePosts) {
+        b.place('brick_1x1', 'WHITE', wx, cy, wz);
+      }
+      b.spanX(x1, x2, cy, z1,     'TRANS_LIGHT_BLUE', 'brick');
+      b.spanX(x1, x2, cy, z2 - 1, 'TRANS_LIGHT_BLUE', 'brick');
+      b.spanZ(x1,     cy, z1 + 1, z2 - 1, 'TRANS_LIGHT_BLUE', 'brick');
+      b.spanZ(x2 - 1, cy, z1 + 1, z2 - 1, 'TRANS_LIGHT_BLUE', 'brick');
+      // Slender internal glass mullions supporting the rooftop sky-garden bed while keeping crown transparent
+      b.place('brick_1x1', 'TRANS_LIGHT_BLUE', x1 + 1, cy, z1 + 1);
+      b.place('brick_1x1', 'TRANS_LIGHT_BLUE', x2 - 2, cy, z2 - 2);
+    }
+
+    // 5. Crisp 1-plate WHITE roof cap + rooftop sky-garden bushes (or Skybridge anchor deck)
+    const yRoof = yCrown + 6;
+    if (roofMode === 'bridgeLeft') {
+      // Studded WHITE landing ONLY under Skybridge (X=-5..-2, Z=1..3) & recessed BLACK core neck (X=-6..-4, Z=-1..1)
+      b.fillRect(x1 + 1, x2, 1, 3, yRoof, 'WHITE', 'plate');
+      b.fillRect(x1, x1 + 2, -1, 1, yRoof, 'WHITE', 'plate');
+      b.fillRect(x1, x1 + 1, 1, 3, yRoof, 'WHITE', 'tile');
+      b.fillRect(x1 + 2, x2, -1, 1, yRoof, 'WHITE', 'tile');
+      b.fillRect(x1, x2, 3, 4, yRoof, 'WHITE', 'tile');
+    } else if (roofMode === 'bridgeRight') {
+      // Studded WHITE landing ONLY under Skybridge (X=2..5, Z=1..3) & recessed BLACK core neck (X=4..6, Z=-1..1)
+      b.fillRect(x1, x2 - 1, 1, 3, yRoof, 'WHITE', 'plate');
+      b.fillRect(x2 - 2, x2, -1, 1, yRoof, 'WHITE', 'plate');
+      b.fillRect(x2 - 1, x2, 1, 3, yRoof, 'WHITE', 'tile');
+      b.fillRect(x1, x2 - 2, -1, 1, yRoof, 'WHITE', 'tile');
+      b.fillRect(x1, x2, 3, 4, yRoof, 'WHITE', 'tile');
+    } else {
+      b.wallRing(x1, x2, z1, z2, yRoof, 'WHITE', 'tile');
+      b.fillRect(x1 + 1, x2 - 1, z1 + 1, z2 - 1, yRoof, 'WHITE', 'plate');
+      for (let gx = x1 + 1; gx < x2 - 1; gx++) {
+        for (let gz = z1 + 1; gz < z2 - 1; gz++) {
+          plantBush(gx, yRoof + 1, gz, ((gx + gz) % 2) === 0);
         }
       }
     }
-    prevCableY = cableY;
+  };
+
+  // -------------------------------------------------------------------------
+  // BAG 1: 30 x 22 1:800 Scale Baseplate, Street Crosswalks & Dual Landscaped Podiums
+  // -------------------------------------------------------------------------
+  b.beginStep(1, '拼合 30×22 曜石黑 1:800 比例底板與十字街廓斑馬線', '依循 MOC-244414 實測 24×17cm 尺寸（30×22 凸點），鋪設曜石黑外框、深藍灰環場車道、中央南北向大道與 2412b 格柵斑馬線。');
+  // Y = 0: Exact 30 x 22 BLACK baseplate using 92438 (8x16), 3036 (6x8), 4282 (2x16), 2445 (2x12)
+  b.place('plate_8x16', 'BLACK', -15, 0, -11);
+  b.place('plate_8x16', 'BLACK',   7, 0, -11);
+  b.place('plate_6x8',  'BLACK',  -7, 0, -11, 1);
+  b.place('plate_6x8',  'BLACK',  -7, 0,  -5, 1);
+  b.fillRect(-15, 15, -11, 11, 0, 'BLACK', 'plate');
+
+  // Y = 1: Outer 1-stud BLACK display bezel (reserve X=12..14, Z=9..11 for 2x2 DJI plaque)
+  for (let x = -15; x < 15; x++) {
+    if (!(x >= 12 && x < 14)) {
+      b.place('tile_1x1', 'BLACK', x, 1, 10);
+    }
+    b.place('tile_1x1', 'BLACK', x, 1, -11);
   }
+  b.spanZ(-15, 1, -10, 10, 'BLACK', 'tile');
+  b.spanZ( 14, 1, -10,  9, 'BLACK', 'tile');
 
-  // -------------------------------------------------------------------------
-  // BAG 6: Twin Tower Crowns, Drone Launch Pads & Sky-Garden Pines
-  // -------------------------------------------------------------------------
-  b.beginStep(6, '封頂西塔 (40F) 與東塔 (44F) 啞光黑冠頂、無人機起降台與空中黑松', '加裝雙塔極簡啞光黑機械冠頂、金屬銀無人機停機圓盤與各層空中花園微縮松林，天空之城完美落成！');
-  // West Tower Crown (Y = 81..82)
-  b.fillRect(-19, -15, -2, 2, 81, 'DARK_BLUISH_GRAY', 'plate');
-  b.wallRing(-19, -15, -2, 2, 82, 'BLACK', 'tile');
-  b.place('round_tile_2x2', 'FLAT_SILVER', -18, 82, -1);
+  // Y = 1: Dual Podium Structural Foundations (Left X=-12..-1, Right X=1..12, Z=-8..8)
+  b.fillRect(-12, -1, -8, 8, 1, 'LIGHT_BLUISH_GRAY', 'plate');
+  b.fillRect(  1, 12, -8, 8, 1, 'LIGHT_BLUISH_GRAY', 'plate');
 
-  // East Tower Crown (Y = 91..92) + Drone Launch Pad
-  b.fillRect(15, 19, -2, 2, 91, 'DARK_BLUISH_GRAY', 'plate');
-  b.wallRing(15, 19, -2, 2, 92, 'BLACK', 'tile');
-  b.place('round_tile_2x2', 'FLAT_SILVER', 16, 92, -1);
-
-  // Micro Zen pines on select cantilevered sky gardens (resting on yEnd + 1 garden plates -> yEnd + 2)
-  const skyPines = [
-    [-23, 25, -2], [-11, 32, 0], [-23, 51, 0], [-23, 77, -2],
-    [11, 27, -1],  [23, 34, 0],  [23, 63, -2], [11, 89, 0]
+  // Y = 1: Crosswalks (2412b tile_grille in WHITE) & Curb Stripes matching moc_1 / moc_3 / moc_6
+  // Central Avenue (X=-1..1) North & South crosswalks
+  b.place('tile_grille', 'WHITE', -1, 1,  8, 0);
+  b.place('tile_grille', 'WHITE',  0, 1,  8, 0);
+  b.place('tile_grille', 'WHITE', -1, 1, -10, 0);
+  b.place('tile_grille', 'WHITE',  0, 1, -10, 0);
+  // Corner side-street crosswalks
+  for (const cz of [6, -8]) {
+    b.place('tile_grille', 'WHITE', -14, 1, cz, 1);
+    b.place('tile_grille', 'WHITE', -14, 1, cz + 1, 1);
+    b.place('tile_grille', 'WHITE',  12, 1, cz, 1);
+    b.place('tile_grille', 'WHITE',  12, 1, cz + 1, 1);
+  }
+  // White curb tiles along North (Z=9) & South (Z=-10) avenues
+  for (const cx of [-12, -3, 1, 10]) {
+    if (!(cx === 10)) {
+      b.place('tile_1x2', 'WHITE', cx, 1,  9, 1);
+    } else {
+      b.place('tile_1x2', 'WHITE', 10, 1,  9, 1);
+    }
+    b.place('tile_1x2', 'WHITE', cx, 1, -10, 1);
+  }
+  // Street tree-pit studded plates along Central Avenue & front sidewalks
+  const streetBushCoords = [
+    [-1, 5], [-1, 2], [-1, -2], [-1, -5],
+    [ 0, 5], [ 0, 2], [ 0, -2], [ 0, -5],
+    [-13, 3], [-13, -3], [13, 3], [13, -3]
   ];
-  for (const [px, py, pz] of skyPines) {
-    b.place('round_plate_1x1', 'REDDISH_BROWN', px, py, pz);
-    b.place('flower_1x1', 'DARK_GREEN', px, py + 1, pz);
-    b.place('flower_1x1', 'BRIGHT_GREEN', px, py + 2, pz);
+  // Wait: keep X=-1..1 Central Avenue smooth road in middle, put street bushes on sidewalk curbs!
+  // Fill remaining street surface at Y = 1 with smooth DARK_BLUISH_GRAY road tiles
+  for (let x = -14; x < 14; x++) {
+    for (let z = -10; z < 10; z++) {
+      if (x >= 12 && x < 14 && z >= 9) continue; // reserve for plaque
+      if (!b.isFree(x, 1, z, 1, 1, 1)) continue;
+      // Studded curb pockets for street-level green bushes (moc_3 & moc_6!)
+      const isCurbBush =
+        ((z === 8 || z === -9) && (x === -9 || x === -5 || x === 4 || x === 8)) ||
+        ((x === -13 || x === 12) && (z === 3 || z === 0 || z === -3));
+      if (isCurbBush) {
+        b.place('plate_1x1', 'DARK_BLUISH_GRAY', x, 1, z);
+      }
+    }
   }
+  b.fillRect(-14, 14, -10,  8, 1, 'DARK_BLUISH_GRAY', 'tile');
+  b.fillRect(-14, 12,   8, 10, 1, 'DARK_BLUISH_GRAY', 'tile');
+  b.fillRect( 12, 14,   8,  9, 1, 'DARK_BLUISH_GRAY', 'tile');
+
+  b.beginStep(1, '砌築東西雙座百葉紋裙樓基座、北向車道拱口與南向階梯廣場 (Y 2–4)', '以 2877 百葉紋建築磚打造雙塔裙樓外牆，北側留設地下車道凹口，南側鋪設三層退台灰石大階梯（對應 moc_6 視角）。');
+  for (const [px1, px2] of [[-12, -1], [1, 12]]) {
+    // North & Central raised garden podium block (Z = -4..8, Y = 2..4, 1 brick tall)
+    for (let x = px1; x < px2; x++) {
+      // North wall (Z = 7) with recessed dark archway cutouts like moc_3.jpg!
+      const isArch = (x === px1 + 3 || x === px1 + 4 || x === px1 + 7 || x === px1 + 8);
+      b.place('brick_1x1', isArch ? 'DARK_BLUISH_GRAY' : 'LIGHT_BLUISH_GRAY', x, 2, 7);
+    }
+    // Fluted 2877 vent_brick side walls along outer & central-avenue edges (Z = -4..7)
+    for (let z = -4; z < 6; z += 2) {
+      b.place('vent_brick_1x2', 'LIGHT_BLUISH_GRAY', px1,     2, z, 0);
+      b.place('vent_brick_1x2', 'LIGHT_BLUISH_GRAY', px2 - 1, 2, z, 0);
+    }
+    b.place('brick_1x1', 'LIGHT_BLUISH_GRAY', px1,     2, 6);
+    b.place('brick_1x1', 'LIGHT_BLUISH_GRAY', px2 - 1, 2, 6);
+    // Solid interior fill of podium Y = 2..4
+    for (let y = 2; y <= 4; y++) {
+      b.fillRect(px1, px2, -4, 8, y, 'LIGHT_BLUISH_GRAY', 'plate');
+    }
+
+    // South Stepped Grand Entrance Plaza (Z = -8..-4, matching moc_6.jpg foreground!)
+    // Upper terrace Z = -6..-4 (Y = 2..3 plates + Y = 4 smooth LBG tiles)
+    b.fillRect(px1, px2, -6, -4, 2, 'LIGHT_BLUISH_GRAY', 'plate');
+    b.fillRect(px1, px2, -6, -4, 3, 'LIGHT_BLUISH_GRAY', 'plate');
+    for (const bx of [px1, px2 - 1]) {
+      b.place('plate_1x1', 'LIGHT_BLUISH_GRAY', bx, 4, -5); // side bush stud
+    }
+    b.fillRect(px1, px2, -6, -4, 4, 'LIGHT_BLUISH_GRAY', 'tile');
+
+    // Lower step Z = -8..-6 (Y = 2 plate + Y = 3 smooth LBG tiles + front bush studs)
+    b.fillRect(px1, px2, -8, -6, 2, 'LIGHT_BLUISH_GRAY', 'plate');
+    for (const bx of [px1 + 1, px1 + 4, px1 + 6, px1 + 9]) {
+      b.place('plate_1x1', 'LIGHT_BLUISH_GRAY', bx, 3, -8);
+    }
+    b.fillRect(px1, px2, -8, -6, 3, 'LIGHT_BLUISH_GRAY', 'tile');
+  }
+
+  b.beginStep(1, '鋪設裙樓純白壓頂、深米棕長椅、採光天窗、24866 綠灌木叢與銘牌', '完美重現 moc_1 特寫細節：純白 1 格壓頂邊框、深米棕（Dark Tan）公園長椅、大廳玻璃採光井與雙層翠綠花葉灌木！', 'dji_plaque');
+  b.addDecal('dji_plaque', '街角展示邊框・大疆天空之城 1:800 銘牌', 'slope_dji_2x2', 'BLACK', 12, 1, 9, 0, [0, 3, 8]);
+
+  // Populate both raised podium tops (Y = 5..6) around the tower core footprints
+  const setupPodiumGarden = (px1, px2, isLeft) => {
+    const coreMinX = isLeft ? -9 : 6;
+    const coreMaxX = isLeft ? -6 : 9;
+    const shaftMinX = isLeft ? -6 : 4;
+    const shaftMaxX = isLeft ? -4 : 6;
+
+    // 1. Reserve studded foundation at Y = 5 under Main/Stepped Fluted Core (Z=-4..3) & Inner Base Shaft (Z=-1..3)
+    b.fillRect(coreMinX, coreMaxX, -4, 3, 5, 'DARK_BLUISH_GRAY', 'plate');
+    b.fillRect(shaftMinX, shaftMaxX, -1, 3, 5, 'LIGHT_BLUISH_GRAY', 'plate');
+
+    // 2. Crisp WHITE smooth tile parapet curb along North (Z=7), Outer, and Inner edges of podium
+    b.spanX(px1, px2, 5, 7, 'WHITE', 'tile');
+    b.spanZ(px1,     5, -4, 7, 'WHITE', 'tile');
+    b.spanZ(px2 - 1, 5, -4, 7, 'WHITE', 'tile');
+
+    // 3. Glass lobby skylight court right in front of core (Z = 3..5) — visible in moc_1.jpg!
+    b.fillRect(coreMinX, coreMaxX, 3, 5, 5, 'TRANS_CLEAR', 'tile');
+
+    // 4. Dark Tan wooden park benches (2431 1x4 & 3069b 1x2 tiles from Rebrickable BOM!)
+    const benchX1 = isLeft ? -11 : 7;
+    const benchX2 = isLeft ? -5  : 2;
+    b.place('tile_1x3', 'DARK_TAN', benchX1, 5, 5, 1);
+    b.place('tile_1x3', 'DARK_TAN', benchX2, 5, 5, 1);
+    b.place('tile_1x2', 'DARK_TAN', isLeft ? -11 : 9, 5, 1, 0);
+
+    // 5. Lush 24866 green bushes across remaining garden beds at Y = 5..6
+    for (let x = px1 + 1; x < px2 - 1; x++) {
+      for (let z = -4; z < 7; z++) {
+        if (!b.isFree(x, 5, z, 1, 1, 1)) continue;
+        if ((x + z) % 3 === 0) {
+          b.place('tile_1x1', 'LIGHT_BLUISH_GRAY', x, 5, z);
+        } else {
+          b.place('plate_1x1', 'DARK_BLUISH_GRAY', x, 5, z);
+          plantBush(x, 6, z, ((x * 3 + z) % 2) === 0);
+        }
+      }
+    }
+
+    // 6. Street-level & plaza-edge bushes
+    for (const bx of [px1 + 1, px1 + 4, px1 + 6, px1 + 9]) {
+      plantBush(bx, 4, -8, (bx % 2) === 0);
+    }
+    for (const bx of [px1, px2 - 1]) {
+      plantBush(bx, 5, -5, true);
+    }
+  };
+  setupPodiumGarden(-12, -1, true);
+  setupPodiumGarden(  1, 12, false);
+
+  // Curb bushes placed on Y = 1 studded street pockets
+  for (const [sx, sz] of [
+    [-9, 8], [-5, 8], [4, 8], [8, 8],
+    [-9, -9], [-5, -9], [4, -9], [8, -9],
+    [-13, 3], [-13, 0], [-13, -3], [12, 3], [12, 0], [12, -3]
+  ]) {
+    plantBush(sx, 2, sz, ((sx + sz) % 2) === 0);
+  }
+
+  // -------------------------------------------------------------------------
+  // BAG 2: Twin Continuous Vertical Fluted 2412b Cores & Stepped Secondary Cores
+  // Left Tower  = East Tower (213m / 44F, Taller): Main Core Y=6..85, Stepped Core Y=6..64
+  // Right Tower = West Tower (195m / 40F, Shorter): Main Core Y=6..80, Stepped Core Y=6..59
+  // -------------------------------------------------------------------------
+  b.beginStep(2, '立起東塔 (213m) 連續垂直格柵主核心筒、退台副核心筒與內側基柱 (Y 6–45)', '採用 2412b 垂直格柵工藝，打造毫無水平斷線的銀灰直向百葉鋼骨核心筒與平滑淺灰內側承重基座！');
+  buildSmoothBaseShaft(-6, -4, -1, 3, 6, 17);
+  buildFlutedShaft(-9, -6, -1,  3, 6, 45);
+  buildFlutedShaft(-9, -6, -4, -1, 6, 45);
+
+  b.beginStep(2, '延伸東塔主核心筒至 85 層高峰與南側退台副核心筒至 64 層 (Y 46–85)', '主核心筒直衝 85 層薄板高，南側副核心筒於 64 層優雅退台（對應真實南立面與 moc_6 退台造型）。');
+  buildFlutedShaft(-9, -6, -1,  3, 46, 85);
+  buildFlutedShaft(-9, -6, -4, -1, 46, 64);
+
+  b.beginStep(2, '立起西塔 (195m) 連續垂直格柵主核心筒、退台副核心筒與內側基柱 (Y 6–42)', '於中央大道東側對稱築起西塔垂直格柵核心筒與內側基座，與東塔夾出俐落高空峽谷。');
+  buildSmoothBaseShaft(4, 6, -1, 3, 6, 14);
+  buildFlutedShaft(6, 9, -1,  3, 6, 42);
+  buildFlutedShaft(6, 9, -4, -1, 6, 42);
+
+  b.beginStep(2, '延伸西塔主核心筒至 80 層與南側退台副核心筒至 59 層 (Y 43–80)', '西塔較東塔低 5 層薄板（精準對應 195m : 213m 實景天際線比例）！');
+  buildFlutedShaft(6, 9, -1,  3, 43, 80);
+  buildFlutedShaft(6, 9, -4, -1, 43, 59);
+
+  // -------------------------------------------------------------------------
+  // BAG 3: East Tower (213m, Left X < 0) — 6 Floating Two-Tone Blue Glass Volumes
+  // 3 Directions (Outer, Inner, South) x 2 Vertical Tiers = 6 Volumes!
+  // -------------------------------------------------------------------------
+  b.beginStep(3, '懸掛東塔低層三向懸挑雙色藍玻方盒（外下盒、南下盒、內下盒）', '重現平面圖三向風車懸挑配置！下段採深寶藍（Trans-Dark Blue）疊層遮陽玻璃，上段為雙層挑高透亮水藍冠層與純白立柱。');
+  // 1. South Lower Volume (5x4, X=-11..-6, Z=-8..-4, Y=12..34)
+  buildSkyVolume(-11, -6, -8, -4, 12, 13, [[-9, -8], [-11, -6], [-7, -6]], 'garden');
+  // 2. Outer Lower Volume (4x5, X=-13..-9, Z=-1..4, Y=17..42)
+  buildSkyVolume(-13, -9, -1,  4, 17, 16, [[-13, 1]], 'garden');
+  // 3. Inner Lower Volume (4x5, X=-6..-2, Z=-1..4, Y=18..45 -> Roof at Y=45 for Skybridge!)
+  buildSkyVolume( -6, -2, -1,  4, 18, 18, [[-5, -1], [-5, 3], [-3, 1]], 'bridgeLeft');
+  // Recessed BLACK shadow neck on inner core above Skybridge level (Y=46..51)
+  for (const ny of [46, 49]) {
+    b.place('brick_2x2', 'BLACK', -6, ny, -1);
+  }
+
+  b.beginStep(3, '懸掛東塔高層三向懸挑雙色藍玻方盒與屋頂空中花園（外上、南上、內上）', '上下方盒之間保留真實 3–6 層花園露台間隙（非誇張大破洞），頂層鋪設純白光磚與翠綠灌木叢！');
+  // 4. South Upper Volume (5x4, X=-11..-6, Z=-8..-4, Y=39..61)
+  buildSkyVolume(-11, -6, -8, -4, 39, 13, [[-9, -8], [-11, -6], [-7, -6]], 'garden');
+  // 5. Outer Upper Volume (4x5, X=-13..-9, Z=-1..4, Y=47..74)
+  buildSkyVolume(-13, -9, -1,  4, 47, 18, [[-13, 1]], 'garden');
+  // 6. Inner Upper Volume (4x5, X=-6..-2, Z=-1..4, Y=52..79)
+  buildSkyVolume( -6, -2, -1,  4, 52, 18, [[-5, -1], [-5, 3], [-3, 1]], 'garden');
+
+  // -------------------------------------------------------------------------
+  // BAG 4: West Tower (195m, Right X > 0) — 6 Staggered Two-Tone Blue Glass Volumes
+  // -------------------------------------------------------------------------
+  b.beginStep(4, '懸掛西塔低層三向懸挑雙色藍玻方盒（外下盒、南下盒、內下盒平齊 Y=45）', '西塔內下盒自 Y=15 起算（21 層深藍玻），屋頂精準與東塔內下盒同高對齊於 Y=45，承托水平連橋！');
+  // 1. South Lower Volume (5x4, X=6..11, Z=-8..-4, Y=10..31)
+  buildSkyVolume(6, 11, -8, -4, 10, 12, [[8, -8], [6, -6], [10, -6]], 'garden');
+  // 2. Outer Lower Volume (4x5, X=9..13, Z=-1..4, Y=13..36)
+  buildSkyVolume(9, 13, -1,  4, 13, 14, [[12, 1]], 'garden');
+  // 3. Inner Lower Volume (4x5, X=2..6, Z=-1..4, Y=15..45 -> Exact Y=45 roof alignment!)
+  buildSkyVolume(2,  6, -1,  4, 15, 21, [[4, -1], [4, 3], [2, 1]], 'bridgeRight');
+  // Recessed BLACK shadow neck on inner core above Skybridge level (Y=46..51)
+  for (const ny of [46, 49]) {
+    b.place('brick_2x2', 'BLACK', 4, ny, -1);
+  }
+
+  b.beginStep(4, '懸掛西塔高層三向錯落雙色藍玻方盒與空中花園（外上、南上、內上）', '高層方盒與東塔形成精妙高低錯位，展現 Foster + Partners 非對稱懸挑鋼構張力！');
+  // 4. South Upper Volume (5x4, X=6..11, Z=-8..-4, Y=36..57)
+  buildSkyVolume(6, 11, -8, -4, 36, 12, [[8, -8], [6, -6], [10, -6]], 'garden');
+  // 5. Outer Upper Volume (4x5, X=9..13, Z=-1..4, Y=43..69)
+  buildSkyVolume(9, 13, -1,  4, 43, 17, [[12, 1]], 'garden');
+  // 6. Inner Upper Volume (4x5, X=2..6, Z=-1..4, Y=52..74)
+  buildSkyVolume(2,  6, -1,  4, 52, 13, [[4, -1], [4, 3], [2, 1]], 'garden');
+
+  // -------------------------------------------------------------------------
+  // BAG 5: Iconic 105m Horizontal Curved-Haunch Skybridge (Y = 46..48)
+  // Seated directly on the aligned Y = 45 roofs of both Inner Lower Volumes!
+  // -------------------------------------------------------------------------
+  b.beginStep(5, '架設 105 米高空「弧形肩座超薄水平連橋」(Y 46–48)', '100% 還原 moc_3／真實立面位置：於兩座內下盒平齊屋頂（Y=45）鋪設深寶藍玻璃墊塊、15068 淺灰圓弧橋肩，並以僅 1 層薄板厚的 6636 長條光磚凌空橫跨中央峽谷！');
+  // Y = 46: Deep-blue architectural glazing strip beneath both bridge haunches
+  b.place('plate_2x3', 'TRANS_DARK_BLUE', -5, 46, 1, 1);
+  b.place('plate_2x3', 'TRANS_DARK_BLUE',  2, 46, 1, 1);
+
+  // Y = 47: Aerodynamic curved_slope_2x2 arch haunches + inner 1x2 studded bridge bearings
+  b.place('curved_slope_2x2', 'LIGHT_BLUISH_GRAY', -5, 47, 1, 3); // slopes UP from -5 toward -3
+  b.place('plate_1x2',        'LIGHT_BLUISH_GRAY', -3, 47, 1, 0);
+  b.place('plate_1x2',        'LIGHT_BLUISH_GRAY',  2, 47, 1, 0);
+  b.place('curved_slope_2x2', 'LIGHT_BLUISH_GRAY',  3, 47, 1, 1); // slopes UP from +5 toward +3
+
+  // Y = 48: Razor-thin 1-plate-thick smooth horizontal skybridge span across X = -3..+3!
+  b.place('tile_1x6', 'LIGHT_BLUISH_GRAY', -3, 48, 1, 1);
+  b.place('tile_1x6', 'LIGHT_BLUISH_GRAY', -3, 48, 2, 1);
+
+  // -------------------------------------------------------------------------
+  // BAG 6: Stepped Core Gardens, Mechanical Crowns & 20482 Rooftop BMU Cranes
+  // -------------------------------------------------------------------------
+  b.beginStep(6, '加裝雙塔南側退台核心筒綠植、機械頂冠與 20482 屋頂擦窗機吊臂完工', '於退台副核心筒種上雙株灌木（moc_6 細節），並在雙塔最高峰裝上 20482 圓形轉座與 3L 水平吊臂，1:800 天空之城完美落成！');
+  // Stepped Secondary Core Caps & Twin Bushes (visible in moc_6.jpg!)
+  // Left Stepped Core (Y = 65)
+  b.place('plate_1x2', 'DARK_BLUISH_GRAY', -8, 65, -3, 1);
+  b.fillRect(-9, -6, -4, -1, 65, 'DARK_BLUISH_GRAY', 'tile');
+  plantBush(-8, 66, -3, false);
+  plantBush(-7, 66, -3, true);
+
+  // Right Stepped Core (Y = 60)
+  b.place('plate_1x2', 'DARK_BLUISH_GRAY', 6, 60, -3, 1);
+  b.fillRect(6, 9, -4, -1, 60, 'DARK_BLUISH_GRAY', 'tile');
+  plantBush(6, 61, -3, true);
+  plantBush(7, 61, -3, false);
+
+  // Left Main Core (213m) Mechanical Cap & BMU Gondola Crane (Y = 86..88)
+  b.place('pin_tile_1x1', 'DARK_BLUISH_GRAY', -8, 86, 1);
+  b.fillRect(-9, -6, -1, 3, 86, 'DARK_BLUISH_GRAY', 'tile');
+  b.place('round_plate_1x1', 'LIGHT_BLUISH_GRAY', -8, 87, 1);
+  b.place('bar_1x3',         'LIGHT_BLUISH_GRAY', -9, 88, 1, 1);
+
+  // Right Main Core (195m) Mechanical Cap & BMU Gondola Crane (Y = 81..83)
+  b.place('pin_tile_1x1', 'DARK_BLUISH_GRAY', 7, 81, 1);
+  b.fillRect(6, 9, -1, 3, 81, 'DARK_BLUISH_GRAY', 'tile');
+  b.place('round_plate_1x1', 'LIGHT_BLUISH_GRAY', 7, 82, 1);
+  b.place('bar_1x3',         'LIGHT_BLUISH_GRAY', 6, 83, 1, 1);
 
   return b.finalize();
 }

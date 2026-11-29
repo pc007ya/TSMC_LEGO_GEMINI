@@ -53,6 +53,7 @@ export class LegoEngine {
     this.unitBoxGeo = new THREE.BoxGeometry(1, 1, 1);
     this.studGeom = new THREE.CylinderGeometry(STUD_R, STUD_R, STUD_H, 10);
     this.edgeMat = new THREE.LineBasicMaterial({ color: '#1E242B', transparent: true, opacity: 0.11 });
+    this.glassEdgeMat = new THREE.LineBasicMaterial({ color: '#7DD3FC', transparent: true, opacity: 0.22 });
 
     this.currentSet = null;
     this.brickEntries = [];
@@ -337,7 +338,6 @@ export class LegoEngine {
   }
 
   _addSubtleEdges(mesh, geo, isTransparent, cacheKey = null) {
-    if (isTransparent) return;
     let edges;
     if (cacheKey) {
       if (!this.edgeGeoCache.has(cacheKey)) {
@@ -347,7 +347,7 @@ export class LegoEngine {
     } else {
       edges = new THREE.EdgesGeometry(geo, 32);
     }
-    const line = new THREE.LineSegments(edges, this.edgeMat);
+    const line = new THREE.LineSegments(edges, isTransparent ? this.glassEdgeMat : this.edgeMat);
     mesh.add(line);
   }
 
@@ -542,6 +542,43 @@ export class LegoEngine {
         decal.rotation.x = -Math.PI / 4;
         group.add(decal);
       }
+    } else if (part.shape === 'fluted_pillar') {
+      // Authentic vertical SNOT 2412b grille cladding: recessed dark shaft + 3 continuous vertical steel flutes (2 dark slots per stud)
+      const innerGeo = this._getBoxGeo(w - 0.16, h, d - 0.16);
+      const inner = new THREE.Mesh(innerGeo, this._getMaterial('BLACK'));
+      inner.position.y = h / 2;
+      inner.castShadow = true;
+      inner.receiveShadow = true;
+      group.add(inner);
+
+      const ribThick = 0.10;
+      const ribWidth = 0.19;
+      const faceZ = (d / 2) - GAP - ribThick / 2;
+      const faceX = (w / 2) - GAP - ribThick / 2;
+      const ribZGeo = this._getBoxGeo(ribWidth, h, ribThick);
+      const ribXGeo = this._getBoxGeo(ribThick, h, ribWidth);
+      for (const off of [-0.37, 0, 0.37]) {
+        for (const sgn of [-1, 1]) {
+          const rz = new THREE.Mesh(ribZGeo, mat);
+          rz.position.set(off, h / 2, sgn * faceZ);
+          rz.castShadow = true;
+          rz.receiveShadow = true;
+          group.add(rz);
+
+          const rx = new THREE.Mesh(ribXGeo, mat);
+          rx.position.set(sgn * faceX, h / 2, off);
+          rx.castShadow = true;
+          rx.receiveShadow = true;
+          group.add(rx);
+        }
+      }
+
+      if (part.studs) {
+        const stud = new THREE.Mesh(this.studGeom, mat);
+        stud.position.y = h + STUD_H / 2;
+        stud.castShadow = true;
+        group.add(stud);
+      }
     } else {
       // Standard rectangular brick, plate, tile, grille, or fluted vent_brick
       const bw = w - GAP * 2;
@@ -647,7 +684,7 @@ export class LegoEngine {
     this.currentSet = setData;
     this.explodeFactor = 0;
 
-    const useInstancing = setData.bricks.length > 1200;
+    const useInstancing = setData.bricks.length > 4500;
 
     if (!useInstancing) {
       for (const b of setData.bricks) {
@@ -667,7 +704,7 @@ export class LegoEngine {
       }
     } else {
       // High-performance InstancedMesh path for 6,000+ piece UCS models (30 draw calls, 60 FPS!)
-      const boxShapes = new Set(['brick', 'plate', 'tile', 'grille', 'vent_brick']);
+      const boxShapes = new Set(['brick', 'plate', 'tile']);
       const bodyCounts = new Map();
       const studCounts = new Map();
 

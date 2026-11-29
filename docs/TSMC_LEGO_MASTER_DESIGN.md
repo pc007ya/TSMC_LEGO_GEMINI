@@ -1,4 +1,4 @@
-# TSMC × LEGO Architecture — 全系列設計總覽與總表 BOM (52624 PCS)
+# TSMC × LEGO Architecture — 全系列設計總覽與總表 BOM (47388 PCS)
 
 🌐 **GitHub Pages 3D 互動工坊**：[https://pc007ya.github.io/TSMC_LEGO_GEMINI/](https://pc007ya.github.io/TSMC_LEGO_GEMINI/)
 
@@ -13,10 +13,10 @@
 | **#21041** | 臺中國際會展中心 1・2 期 UCS 典藏版 | 80 × 44 | **9962** | 85 | 6 包 / 25 步 | [MD](./SET07_21041_TAICHUNG_EXPO_MANUAL.md) · [CSV](./SET07_21041_TAICHUNG_EXPO_BOM.csv) · [LDR](./SET07_21041_TAICHUNG_EXPO.ldr) |
 | **#21042** | 臺中綠美圖 UCS 典藏版 | 76 × 52 | **13855** | 28 | 6 包 / 17 步 | [MD](./SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY_MANUAL.md) · [CSV](./SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY_BOM.csv) · [LDR](./SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY.ldr) |
 | **#21043** | 臺中市政府・臺灣大道市政大樓 UCS 典藏版 | 76 × 48 | **8338** | 67 | 6 包 / 16 步 | [MD](./SET09_21043_TAICHUNG_CITY_HALL_MANUAL.md) · [CSV](./SET09_21043_TAICHUNG_CITY_HALL_BOM.csv) · [LDR](./SET09_21043_TAICHUNG_CITY_HALL.ldr) |
-| **#21044** | 大疆天空之城 DJI Sky City (1:800 典藏版) | 56 × 32 | **8717** | 47 | 6 包 / 16 步 | [MD](./SET10_21044_DJI_SKY_CITY_MANUAL.md) · [CSV](./SET10_21044_DJI_SKY_CITY_BOM.csv) · [LDR](./SET10_21044_DJI_SKY_CITY.ldr) |
+| **#21044** | 大疆天空之城 DJI Sky City (MOC-244414 1:800 精準還原版) | 30 × 22 | **3481** | 83 | 6 包 / 13 步 | [MD](./SET10_21044_DJI_SKY_CITY_MANUAL.md) · [CSV](./SET10_21044_DJI_SKY_CITY_BOM.csv) · [LDR](./SET10_21044_DJI_SKY_CITY.ldr) |
 
-- **全系列 10 組合計總零件數**：**52624 PCS**
-- **全系列不重複 (料號 × 顏色) 總數**：**265 項**
+- **全系列 10 組合計總零件數**：**47388 PCS**
+- **全系列不重複 (料號 × 顏色) 總數**：**287 項**
 
 ## 全系列 10 組合併採購 BOM
 
@@ -24,211 +24,237 @@
 | :---: | :--- | :--- | :--- | :---: | :---: |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 透亮水藍 (Trans-Light Blue) | #42 | **7796** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 純白 (White) | #1 | **5962** |
-| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 金屬銀 (Flat Silver) | #315 | **5154** |
-| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 深藍灰 (Dark Bluish Gray) | #199 | **3890** |
-| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 淺藍灰 (Light Bluish Gray) | #194 | **3755** |
-| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 鮮綠 (Bright Green) | #37 | **3733** |
-| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 燻黑透玻 (Trans-Black) | #111 | **2782** |
+| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 金屬銀 (Flat Silver) | #315 | **4266** |
+| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 淺藍灰 (Light Bluish Gray) | #194 | **3374** |
+| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 鮮綠 (Bright Green) | #37 | **2857** |
+| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 深藍灰 (Dark Bluish Gray) | #199 | **2776** |
 | `3023` | 1×2 薄板 | Plate 1 x 2 | 純白 (White) | #1 | **2757** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 透明晶白 (Trans-Clear) | #40 | **1677** |
-| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 曜石黑 (Black) | #26 | **1562** |
-| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 淺藍灰 (Light Bluish Gray) | #194 | **1514** |
-| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 金屬銀 (Flat Silver) | #315 | **1214** |
-| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 深松綠 (Dark Green) | #141 | **1136** |
-| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 純白 (White) | #1 | **812** |
+| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 淺藍灰 (Light Bluish Gray) | #194 | **1563** |
+| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 金屬銀 (Flat Silver) | #315 | **1148** |
+| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 純白 (White) | #1 | **828** |
+| `2412b` | 垂直格柵核心筒組件 (2412b) | Tile 1 x 2 Grille (Vertical Core SNOT) | 淺藍灰 (Light Bluish Gray) | #194 | **788** |
+| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 深松綠 (Dark Green) | #141 | **680** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 沙漠米 (Tan) | #5 | **642** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 透亮水藍 (Trans-Light Blue) | #42 | **618** |
+| `3023` | 1×2 薄板 | Plate 1 x 2 | 透深寶藍 (Trans-Dark Blue) | #33 | **555** |
 | `3623` | 1×3 薄板 | Plate 1 x 3 | 純白 (White) | #1 | **533** |
-| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 嫩芽綠 (Lime) | #119 | **456** |
-| `3022` | 2×2 薄板 | Plate 2 x 2 | 深藍灰 (Dark Bluish Gray) | #199 | **371** |
-| `3005` | 1×1 柱磚 | Brick 1 x 1 | 純白 (White) | #1 | **322** |
+| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 嫩芽綠 (Lime) | #119 | **418** |
+| `3005` | 1×1 柱磚 | Brick 1 x 1 | 純白 (White) | #1 | **378** |
+| `3022` | 2×2 薄板 | Plate 2 x 2 | 深藍灰 (Dark Bluish Gray) | #199 | **343** |
+| `24866` | 1×1 樹冠花葉片 | Plate, Round 1 x 1 Flower | 鮮綠 (Bright Green) | #37 | **316** |
+| `24866` | 1×1 樹冠花葉片 | Plate, Round 1 x 1 Flower | 深松綠 (Dark Green) | #141 | **307** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 海軍深藍 (Dark Blue) | #140 | **306** |
-| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 深藍灰 (Dark Bluish Gray) | #199 | **298** |
+| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 深藍灰 (Dark Bluish Gray) | #199 | **268** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 沙漠米 (Tan) | #5 | **221** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 透海藍 (Trans-Medium Blue) | #43 | **204** |
+| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 曜石黑 (Black) | #26 | **190** |
+| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 透深寶藍 (Trans-Dark Blue) | #33 | **185** |
+| `3623` | 1×3 薄板 | Plate 1 x 3 | 透深寶藍 (Trans-Dark Blue) | #33 | **185** |
+| `3710` | 1×4 薄板 | Plate 1 x 4 | 透深寶藍 (Trans-Dark Blue) | #33 | **185** |
+| `3005` | 1×1 柱磚 | Brick 1 x 1 | 深藍灰 (Dark Bluish Gray) | #199 | **177** |
 | `3004` | 1×2 標準磚 | Brick 1 x 2 | 純白 (White) | #1 | **170** |
-| `24866` | 1×1 樹冠花葉片 | Plate, Round 1 x 1 Flower | 鮮綠 (Bright Green) | #37 | **167** |
-| `24866` | 1×1 樹冠花葉片 | Plate, Round 1 x 1 Flower | 深松綠 (Dark Green) | #141 | **158** |
-| `92438` | 8×16 基礎薄板 | Plate 8 x 16 | 淺藍灰 (Light Bluish Gray) | #194 | **148** |
-| `3005` | 1×1 柱磚 | Brick 1 x 1 | 深藍灰 (Dark Bluish Gray) | #199 | **133** |
-| `3062b` | 1×1 圓柱磚 | Brick, Round 1 x 1 | 紅棕 (Reddish Brown) | #192 | **124** |
+| `92438` | 8×16 基礎薄板 | Plate 8 x 16 | 淺藍灰 (Light Bluish Gray) | #194 | **150** |
+| `3005` | 1×1 柱磚 | Brick 1 x 1 | 透亮水藍 (Trans-Light Blue) | #42 | **144** |
+| `3062b` | 1×1 圓柱磚 | Brick, Round 1 x 1 | 紅棕 (Reddish Brown) | #192 | **116** |
 | `24866` | 1×1 樹冠花葉片 | Plate, Round 1 x 1 Flower | 嫩芽綠 (Lime) | #119 | **111** |
 | `3009` | 1×6 長牆磚 | Brick 1 x 6 | 純白 (White) | #1 | **109** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 透海藍 (Trans-Medium Blue) | #43 | **108** |
-| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 燻黑透玻 (Trans-Black) | #111 | **108** |
 | `3009` | 1×6 長牆磚 | Brick 1 x 6 | 淺藍灰 (Light Bluish Gray) | #194 | **100** |
-| `3023` | 1×2 薄板 | Plate 1 x 2 | 深藍灰 (Dark Bluish Gray) | #199 | **98** |
-| `3004` | 1×2 標準磚 | Brick 1 x 2 | 淺藍灰 (Light Bluish Gray) | #194 | **86** |
+| `3004` | 1×2 標準磚 | Brick 1 x 2 | 淺藍灰 (Light Bluish Gray) | #194 | **98** |
+| `2412bp` | 垂直格柵核心筒收邊件 | Tile 1 x 2 Grille (Vertical Core Trim) | 淺藍灰 (Light Bluish Gray) | #194 | **90** |
 | `2877` | 1×2 百葉紋建築磚 | Brick, Modified 1 x 2 Grille | 曜石黑 (Black) | #26 | **84** |
+| `3023` | 1×2 薄板 | Plate 1 x 2 | 深藍灰 (Dark Bluish Gray) | #199 | **84** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 台積紅 (Bright Red) | #21 | **81** |
-| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 曜石黑 (Black) | #26 | **80** |
 | `3022` | 2×2 薄板 | Plate 2 x 2 | 台積紅 (Bright Red) | #21 | **79** |
 | `3023` | 1×2 薄板 | Plate 1 x 2 | 金屬銀 (Flat Silver) | #315 | **79** |
+| `6636` | 1×6 長條光磚 | Tile 1 x 6 | 純白 (White) | #1 | **79** |
 | `3069b` | 1×2 光磚 | Tile 1 x 2 | 台積紅 (Bright Red) | #21 | **78** |
-| `6636` | 1×6 長條光磚 | Tile 1 x 6 | 純白 (White) | #1 | **73** |
+| `3004` | 1×2 標準磚 | Brick 1 x 2 | 深藍灰 (Dark Bluish Gray) | #199 | **72** |
 | `87079` | 2×4 平面光磚 | Tile 2 x 4 | 沙漠米 (Tan) | #5 | **72** |
+| `3034` | 2×8 長薄板 | Plate 2 x 8 | 淺藍灰 (Light Bluish Gray) | #194 | **71** |
 | `3460` | 1×8 細長薄板 | Plate 1 x 8 | 純白 (White) | #1 | **70** |
+| `3004` | 1×2 標準磚 | Brick 1 x 2 | 曜石黑 (Black) | #26 | **68** |
+| `3622` | 1×3 牆磚 | Brick 1 x 3 | 曜石黑 (Black) | #26 | **66** |
 | `3003` | 2×2 方磚 | Brick 2 x 2 | 沙藍色 (Sand Blue) | #135 | **64** |
 | `3023` | 1×2 薄板 | Plate 1 x 2 | 透亮水藍 (Trans-Light Blue) | #42 | **62** |
-| `3666` | 1×6 細長薄板 | Plate 1 x 6 | 深藍灰 (Dark Bluish Gray) | #199 | **59** |
+| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 曜石黑 (Black) | #26 | **59** |
+| `2412b` | 1×2 散熱格柵光磚 | Tile, Modified 1 x 2 Grille | 純白 (White) | #1 | **56** |
+| `3069b` | 1×2 光磚 | Tile 1 x 2 | 純白 (White) | #1 | **55** |
 | `3460` | 1×8 細長薄板 | Plate 1 x 8 | 透亮水藍 (Trans-Light Blue) | #42 | **55** |
 | `2412b` | 1×2 散熱格柵光磚 | Tile, Modified 1 x 2 Grille | 深藍灰 (Dark Bluish Gray) | #199 | **52** |
-| `91405` | 16×16 基礎薄板 | Plate 16 x 16 | 曜石黑 (Black) | #26 | **52** |
-| `3034` | 2×8 長薄板 | Plate 2 x 8 | 淺藍灰 (Light Bluish Gray) | #194 | **49** |
+| `3004` | 1×2 標準磚 | Brick 1 x 2 | 透亮水藍 (Trans-Light Blue) | #42 | **51** |
+| `3010` | 1×4 牆磚 | Brick 1 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **50** |
 | `3460` | 1×8 細長薄板 | Plate 1 x 8 | 淺藍灰 (Light Bluish Gray) | #194 | **49** |
 | `3009` | 1×6 長牆磚 | Brick 1 x 6 | 深藍灰 (Dark Bluish Gray) | #199 | **48** |
-| `3069b` | 1×2 光磚 | Tile 1 x 2 | 曜石黑 (Black) | #26 | **48** |
+| `87079` | 2×4 平面光磚 | Tile 2 x 4 | 深藍灰 (Dark Bluish Gray) | #199 | **48** |
 | `3009` | 1×6 長牆磚 | Brick 1 x 6 | 沙藍色 (Sand Blue) | #135 | **47** |
-| `3034` | 2×8 長薄板 | Plate 2 x 8 | 深藍灰 (Dark Bluish Gray) | #199 | **45** |
-| `4073` | 1×1 圓薄片 | Plate, Round 1 x 1 | 金屬銀 (Flat Silver) | #315 | **45** |
-| `2412b` | 1×2 散熱格柵光磚 | Tile, Modified 1 x 2 Grille | 純白 (White) | #1 | **44** |
+| `91405` | 16×16 基礎薄板 | Plate 16 x 16 | 曜石黑 (Black) | #26 | **46** |
 | `3003` | 2×2 方磚 | Brick 2 x 2 | 純白 (White) | #1 | **44** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 寶藍 (Bright Blue) | #23 | **44** |
-| `87079` | 2×4 平面光磚 | Tile 2 x 4 | 深藍灰 (Dark Bluish Gray) | #199 | **44** |
 | `11477` | 1×2 弧形立面磚 | Slope, Curved 2 x 1 | 純白 (White) | #1 | **42** |
-| `3010` | 1×4 牆磚 | Brick 1 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **42** |
 | `30374` | 4L 管線圓桿 | Bar 4L (MEP Pipe) | 金屬銀 (Flat Silver) | #315 | **41** |
+| `3005` | 1×1 柱磚 | Brick 1 x 1 | 淺藍灰 (Light Bluish Gray) | #194 | **39** |
+| `3666` | 1×6 細長薄板 | Plate 1 x 6 | 淺藍灰 (Light Bluish Gray) | #194 | **38** |
 | `4073` | 1×1 圓薄片 | Plate, Round 1 x 1 | 沙漠米 (Tan) | #5 | **36** |
-| `6636` | 1×6 長條光磚 | Tile 1 x 6 | 曜石黑 (Black) | #26 | **36** |
 | `3062b` | 1×1 圓柱磚 | Brick, Round 1 x 1 | 金屬銀 (Flat Silver) | #315 | **35** |
+| `6636` | 1×6 長條光磚 | Tile 1 x 6 | 深藍灰 (Dark Bluish Gray) | #199 | **35** |
 | `98138f` | 1×1 冷卻風扇圓磚 | Tile, Round 1 x 1 Cooling Fan | 金屬銀 (Flat Silver) | #315 | **34** |
-| `3036` | 6×8 薄板 | Plate 6 x 8 | 深藍灰 (Dark Bluish Gray) | #199 | **33** |
+| `3069b` | 1×2 光磚 | Tile 1 x 2 | 深藍灰 (Dark Bluish Gray) | #199 | **33** |
+| `3035` | 4×8 薄板 | Plate 4 x 8 | 曜石黑 (Black) | #26 | **32** |
 | `3035` | 4×8 薄板 | Plate 4 x 8 | 沙漠米 (Tan) | #5 | **31** |
-| `3035` | 4×8 薄板 | Plate 4 x 8 | 曜石黑 (Black) | #26 | **31** |
-| `6636` | 1×6 長條光磚 | Tile 1 x 6 | 深藍灰 (Dark Bluish Gray) | #199 | **31** |
 | `87079` | 2×4 平面光磚 | Tile 2 x 4 | 純白 (White) | #1 | **31** |
+| `3666` | 1×6 細長薄板 | Plate 1 x 6 | 深藍灰 (Dark Bluish Gray) | #199 | **29** |
+| `3010` | 1×4 牆磚 | Brick 1 x 4 | 透亮水藍 (Trans-Light Blue) | #42 | **28** |
+| `2431` | 1×4 光磚 | Tile 1 x 4 | 純白 (White) | #1 | **27** |
 | `3010` | 1×4 牆磚 | Brick 1 x 4 | 純白 (White) | #1 | **26** |
 | `3022` | 2×2 薄板 | Plate 2 x 2 | 淺藍灰 (Light Bluish Gray) | #194 | **26** |
+| `3031` | 4×4 薄板 | Plate 4 x 4 | 純白 (White) | #1 | **25** |
 | `3460` | 1×8 細長薄板 | Plate 1 x 8 | 金屬銀 (Flat Silver) | #315 | **25** |
-| `3005` | 1×1 柱磚 | Brick 1 x 1 | 透亮水藍 (Trans-Light Blue) | #42 | **24** |
 | `3009` | 1×6 長牆磚 | Brick 1 x 6 | 沙漠米 (Tan) | #5 | **24** |
+| `3710` | 1×4 薄板 | Plate 1 x 4 | 純白 (White) | #1 | **24** |
 | `3004` | 1×2 標準磚 | Brick 1 x 2 | 沙藍色 (Sand Blue) | #135 | **23** |
 | `3005` | 1×1 柱磚 | Brick 1 x 1 | 台積紅 (Bright Red) | #21 | **23** |
 | `3028` | 6×12 基礎薄板 | Plate 6 x 12 | 淺藍灰 (Light Bluish Gray) | #194 | **23** |
 | `2454` | 1×1×2 高柱磚 | Brick 1 x 1 x 2 | 透亮水藍 (Trans-Light Blue) | #42 | **22** |
-| `3004` | 1×2 標準磚 | Brick 1 x 2 | 深藍灰 (Dark Bluish Gray) | #199 | **22** |
 | `3020` | 2×4 薄板 | Plate 2 x 4 | 深藍灰 (Dark Bluish Gray) | #199 | **22** |
-| `3666` | 1×6 細長薄板 | Plate 1 x 6 | 淺藍灰 (Light Bluish Gray) | #194 | **22** |
-| `3005` | 1×1 柱磚 | Brick 1 x 1 | 淺藍灰 (Light Bluish Gray) | #194 | **21** |
 | `3035` | 4×8 薄板 | Plate 4 x 8 | 淺藍灰 (Light Bluish Gray) | #194 | **21** |
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 純白 (White) | #1 | **21** |
-| `92438` | 8×16 基礎薄板 | Plate 8 x 16 | 深藍灰 (Dark Bluish Gray) | #199 | **21** |
+| `3710` | 1×4 薄板 | Plate 1 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **21** |
 | `2454` | 1×1×2 高柱磚 | Brick 1 x 1 x 2 | 淺藍灰 (Light Bluish Gray) | #194 | **20** |
+| `2877` | 1×2 百葉紋建築磚 | Brick, Modified 1 x 2 Grille | 淺藍灰 (Light Bluish Gray) | #194 | **20** |
+| `3005` | 1×1 柱磚 | Brick 1 x 1 | 曜石黑 (Black) | #26 | **20** |
 | `3022` | 2×2 薄板 | Plate 2 x 2 | 海軍深藍 (Dark Blue) | #140 | **20** |
+| `3034` | 2×8 長薄板 | Plate 2 x 8 | 深藍灰 (Dark Bluish Gray) | #199 | **20** |
 | `3069b` | 1×2 光磚 | Tile 1 x 2 | 海軍深藍 (Dark Blue) | #140 | **20** |
 | `3622` | 1×3 牆磚 | Brick 1 x 3 | 淺藍灰 (Light Bluish Gray) | #194 | **20** |
-| `4073` | 1×1 圓薄片 | Plate, Round 1 x 1 | 淺藍灰 (Light Bluish Gray) | #194 | **20** |
 | `87079` | 2×4 平面光磚 | Tile 2 x 4 | 透亮水藍 (Trans-Light Blue) | #42 | **20** |
-| `3004` | 1×2 標準磚 | Brick 1 x 2 | 透亮水藍 (Trans-Light Blue) | #42 | **19** |
 | `3460` | 1×8 細長薄板 | Plate 1 x 8 | 深藍灰 (Dark Bluish Gray) | #199 | **19** |
+| `6636` | 1×6 長條光磚 | Tile 1 x 6 | 淺藍灰 (Light Bluish Gray) | #194 | **19** |
 | `92438` | 8×16 基礎薄板 | Plate 8 x 16 | 沙漠米 (Tan) | #5 | **19** |
-| `3023` | 1×2 薄板 | Plate 1 x 2 | 曜石黑 (Black) | #26 | **17** |
+| `3622` | 1×3 牆磚 | Brick 1 x 3 | 透亮水藍 (Trans-Light Blue) | #42 | **18** |
+| `2431` | 1×4 光磚 | Tile 1 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **17** |
+| `4073` | 1×1 圓薄片 | Plate, Round 1 x 1 | 金屬銀 (Flat Silver) | #315 | **17** |
 | `15068` | 2×2 圓弧屋頂磚 | Slope, Curved 2 x 2 | 純白 (White) | #1 | **16** |
 | `3741` | 園藝植栽樹苗 | Plant Flower Stem | 鮮綠 (Bright Green) | #37 | **16** |
-| `2431` | 1×4 光磚 | Tile 1 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **15** |
-| `3069b` | 1×2 光磚 | Tile 1 x 2 | 純白 (White) | #1 | **15** |
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 透亮水藍 (Trans-Light Blue) | #42 | **15** |
-| `6636` | 1×6 長條光磚 | Tile 1 x 6 | 淺藍灰 (Light Bluish Gray) | #194 | **15** |
 | `92438` | 8×16 基礎薄板 | Plate 8 x 16 | 曜石黑 (Black) | #26 | **15** |
-| `2431` | 1×4 光磚 | Tile 1 x 4 | 曜石黑 (Black) | #26 | **14** |
 | `3023` | 1×2 薄板 | Plate 1 x 2 | 透海藍 (Trans-Medium Blue) | #43 | **14** |
-| `3034` | 2×8 長薄板 | Plate 2 x 8 | 曜石黑 (Black) | #26 | **14** |
 | `3062b` | 1×1 圓柱磚 | Brick, Round 1 x 1 | 沙漠米 (Tan) | #5 | **14** |
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 透海藍 (Trans-Medium Blue) | #43 | **14** |
-| `4073` | 1×1 圓薄片 | Plate, Round 1 x 1 | 紅棕 (Reddish Brown) | #192 | **14** |
+| `3031` | 4×4 薄板 | Plate 4 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **13** |
 | `2412b` | 1×2 散熱格柵光磚 | Tile, Modified 1 x 2 Grille | 深米棕 (Dark Tan) | #138 | **12** |
 | `2431` | 1×4 光磚 | Tile 1 x 4 | 透亮水藍 (Trans-Light Blue) | #42 | **12** |
 | `2454` | 1×1×2 高柱磚 | Brick 1 x 1 x 2 | 純白 (White) | #1 | **12** |
 | `2877` | 1×2 百葉紋建築磚 | Brick, Modified 1 x 2 Grille | 純白 (White) | #1 | **12** |
 | `3005` | 1×1 柱磚 | Brick 1 x 1 | 珍珠金 (Pearl Gold) | #297 | **12** |
-| `3036` | 6×8 薄板 | Plate 6 x 8 | 曜石黑 (Black) | #26 | **12** |
-| `3666` | 1×6 細長薄板 | Plate 1 x 6 | 曜石黑 (Black) | #26 | **12** |
+| `3021` | 2×3 薄板 | Plate 2 x 3 | 純白 (White) | #1 | **12** |
+| `3036` | 6×8 薄板 | Plate 6 x 8 | 淺藍灰 (Light Bluish Gray) | #194 | **12** |
+| `63864` | 1×3 光磚 | Tile 1 x 3 | 深藍灰 (Dark Bluish Gray) | #199 | **12** |
+| `87079` | 2×4 平面光磚 | Tile 2 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **12** |
+| `92438` | 8×16 基礎薄板 | Plate 8 x 16 | 深藍灰 (Dark Bluish Gray) | #199 | **12** |
 | `3005` | 1×1 柱磚 | Brick 1 x 1 | 沙漠米 (Tan) | #5 | **11** |
 | `87079` | 2×4 平面光磚 | Tile 2 x 4 | 深棕 (Dark Brown) | #308 | **11** |
 | `3010` | 1×4 牆磚 | Brick 1 x 4 | 沙藍色 (Sand Blue) | #135 | **10** |
 | `3020` | 2×4 薄板 | Plate 2 x 4 | 純白 (White) | #1 | **10** |
-| `3028` | 6×12 基礎薄板 | Plate 6 x 12 | 深藍灰 (Dark Bluish Gray) | #199 | **10** |
 | `30374` | 4L 管線圓桿 | Bar 4L (MEP Pipe) | 珍珠金 (Pearl Gold) | #297 | **10** |
 | `3069b` | 1×2 光磚 | Tile 1 x 2 | 透亮水藍 (Trans-Light Blue) | #42 | **10** |
-| `3069b` | 1×2 光磚 | Tile 1 x 2 | 深藍灰 (Dark Bluish Gray) | #199 | **10** |
 | `3245c` | 1×2×2 高牆柱磚 | Brick 1 x 2 x 2 | 曜石黑 (Black) | #26 | **10** |
+| `63864` | 1×3 光磚 | Tile 1 x 3 | 純白 (White) | #1 | **10** |
 | `85984` | 1×2 斜面修飾磚 | Slope 30° 1 x 2 x 2/3 | 純白 (White) | #1 | **10** |
-| `87079` | 2×4 平面光磚 | Tile 2 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **10** |
-| `2431` | 1×4 光磚 | Tile 1 x 4 | 純白 (White) | #1 | **9** |
 | `3035` | 4×8 薄板 | Plate 4 x 8 | 鮮綠 (Bright Green) | #37 | **9** |
+| `3036` | 6×8 薄板 | Plate 6 x 8 | 深藍灰 (Dark Bluish Gray) | #199 | **9** |
 | `87079` | 2×4 平面光磚 | Tile 2 x 4 | 金屬銀 (Flat Silver) | #315 | **9** |
 | `3004v` | 1×2 V型斜撐柱 | Support V-Pillar 1 x 2 | 純白 (White) | #1 | **8** |
 | `3005` | 1×1 柱磚 | Brick 1 x 1 | 寶藍 (Bright Blue) | #23 | **8** |
 | `3010` | 1×4 牆磚 | Brick 1 x 4 | 深藍灰 (Dark Bluish Gray) | #199 | **8** |
-| `3035` | 4×8 薄板 | Plate 4 x 8 | 深藍灰 (Dark Bluish Gray) | #199 | **8** |
+| `3021` | 2×3 薄板 | Plate 2 x 3 | 曜石黑 (Black) | #26 | **8** |
 | `3062b` | 1×1 圓柱磚 | Brick, Round 1 x 1 | 純白 (White) | #1 | **8** |
 | `6636` | 1×6 長條光磚 | Tile 1 x 6 | 沙漠米 (Tan) | #5 | **8** |
 | `3020` | 2×4 薄板 | Plate 2 x 4 | 深棕 (Dark Brown) | #308 | **7** |
+| `3023` | 1×2 薄板 | Plate 1 x 2 | 曜石黑 (Black) | #26 | **7** |
+| `3069b` | 1×2 光磚 | Tile 1 x 2 | 淺藍灰 (Light Bluish Gray) | #194 | **7** |
 | `3460` | 1×8 細長薄板 | Plate 1 x 8 | 透海藍 (Trans-Medium Blue) | #43 | **7** |
+| `3623` | 1×3 薄板 | Plate 1 x 3 | 淺藍灰 (Light Bluish Gray) | #194 | **7** |
 | `3710` | 1×4 薄板 | Plate 1 x 4 | 透亮水藍 (Trans-Light Blue) | #42 | **7** |
 | `3710` | 1×4 薄板 | Plate 1 x 4 | 透海藍 (Trans-Medium Blue) | #43 | **7** |
 | `2454` | 1×1×2 高柱磚 | Brick 1 x 1 x 2 | 深藍灰 (Dark Bluish Gray) | #199 | **6** |
+| `26603` | 2×3 平面光磚 | Tile 2 x 3 | 深藍灰 (Dark Bluish Gray) | #199 | **6** |
+| `3020` | 2×4 薄板 | Plate 2 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **6** |
 | `3020` | 2×4 薄板 | Plate 2 x 4 | 沙漠米 (Tan) | #5 | **6** |
+| `3021` | 2×3 薄板 | Plate 2 x 3 | 淺藍灰 (Light Bluish Gray) | #194 | **6** |
 | `3035` | 4×8 薄板 | Plate 4 x 8 | 純白 (White) | #1 | **6** |
-| `3036` | 6×8 薄板 | Plate 6 x 8 | 淺藍灰 (Light Bluish Gray) | #194 | **6** |
 | `3245c` | 1×2×2 高牆柱磚 | Brick 1 x 2 x 2 | 深藍灰 (Dark Bluish Gray) | #199 | **6** |
-| `3666` | 1×6 細長薄板 | Plate 1 x 6 | 深松綠 (Dark Green) | #141 | **6** |
 | `3795` | 2×6 薄板 | Plate 2 x 6 | 淺藍灰 (Light Bluish Gray) | #194 | **6** |
+| `4073` | 1×1 圓薄片 | Plate, Round 1 x 1 | 紅棕 (Reddish Brown) | #192 | **6** |
+| `4073` | 1×1 圓薄片 | Plate, Round 1 x 1 | 淺藍灰 (Light Bluish Gray) | #194 | **6** |
+| `6636` | 1×6 長條光磚 | Tile 1 x 6 | 曜石黑 (Black) | #26 | **6** |
 | `3023` | 1×2 薄板 | Plate 1 x 2 | 台積紅 (Bright Red) | #21 | **5** |
 | `3032` | 4×6 薄板 | Plate 4 x 6 | 淺藍灰 (Light Bluish Gray) | #194 | **5** |
+| `3069b` | 1×2 光磚 | Tile 1 x 2 | 曜石黑 (Black) | #26 | **5** |
 | `3069b` | 1×2 光磚 | Tile 1 x 2 | 沙藍色 (Sand Blue) | #135 | **5** |
 | `4589b` | 1×1 錐形排氣管 | Cone 1 x 1 | 深藍灰 (Dark Bluish Gray) | #199 | **5** |
 | `92438` | 8×16 基礎薄板 | Plate 8 x 16 | 純白 (White) | #1 | **5** |
-| `3010` | 1×4 牆磚 | Brick 1 x 4 | 透亮水藍 (Trans-Light Blue) | #42 | **4** |
+| `3003` | 2×2 方磚 | Brick 2 x 2 | 曜石黑 (Black) | #26 | **4** |
 | `3020` | 2×4 薄板 | Plate 2 x 4 | 台積紅 (Bright Red) | #21 | **4** |
-| `3020` | 2×4 薄板 | Plate 2 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **4** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 珍珠金 (Pearl Gold) | #297 | **4** |
-| `3032` | 4×6 薄板 | Plate 4 x 6 | 深藍灰 (Dark Bluish Gray) | #199 | **4** |
+| `3028` | 6×12 基礎薄板 | Plate 6 x 12 | 深藍灰 (Dark Bluish Gray) | #199 | **4** |
 | `3034` | 2×8 長薄板 | Plate 2 x 8 | 純白 (White) | #1 | **4** |
-| `3034` | 2×8 長薄板 | Plate 2 x 8 | 深松綠 (Dark Green) | #141 | **4** |
 | `3035` | 4×8 薄板 | Plate 4 x 8 | 深棕 (Dark Brown) | #308 | **4** |
+| `3035` | 4×8 薄板 | Plate 4 x 8 | 深藍灰 (Dark Bluish Gray) | #199 | **4** |
+| `3036` | 6×8 薄板 | Plate 6 x 8 | 曜石黑 (Black) | #26 | **4** |
+| `3068b` | 2×2 平面光磚 | Tile 2 x 2 | 淺藍灰 (Light Bluish Gray) | #194 | **4** |
 | `3622` | 1×3 牆磚 | Brick 1 x 3 | 純白 (White) | #1 | **4** |
+| `63864` | 1×3 光磚 | Tile 1 x 3 | 深米棕 (Dark Tan) | #138 | **4** |
 | `91405` | 16×16 基礎薄板 | Plate 16 x 16 | 深棕 (Dark Brown) | #308 | **4** |
-| `14769` | 2×2 圓形光磚 | Tile, Round 2 x 2 | 金屬銀 (Flat Silver) | #315 | **3** |
 | `2431` | 1×4 光磚 | Tile 1 x 4 | 深藍灰 (Dark Bluish Gray) | #199 | **3** |
 | `3020` | 2×4 薄板 | Plate 2 x 4 | 寶藍 (Bright Blue) | #23 | **3** |
 | `3020` | 2×4 薄板 | Plate 2 x 4 | 珍珠金 (Pearl Gold) | #297 | **3** |
 | `3020` | 2×4 薄板 | Plate 2 x 4 | 沙藍色 (Sand Blue) | #135 | **3** |
-| `3023` | 1×2 薄板 | Plate 1 x 2 | 深松綠 (Dark Green) | #141 | **3** |
+| `3023` | 1×2 薄板 | Plate 1 x 2 | 淺藍灰 (Light Bluish Gray) | #194 | **3** |
 | `3028` | 6×12 基礎薄板 | Plate 6 x 12 | 純白 (White) | #1 | **3** |
-| `3031` | 4×4 薄板 | Plate 4 x 4 | 深藍灰 (Dark Bluish Gray) | #199 | **3** |
+| `3028` | 6×12 基礎薄板 | Plate 6 x 12 | 曜石黑 (Black) | #26 | **3** |
 | `3032` | 4×6 薄板 | Plate 4 x 6 | 鮮綠 (Bright Green) | #37 | **3** |
+| `3034` | 2×8 長薄板 | Plate 2 x 8 | 曜石黑 (Black) | #26 | **3** |
 | `3034` | 2×8 長薄板 | Plate 2 x 8 | 鮮綠 (Bright Green) | #37 | **3** |
 | `3034` | 2×8 長薄板 | Plate 2 x 8 | 金屬銀 (Flat Silver) | #315 | **3** |
 | `3062b` | 1×1 圓柱磚 | Brick, Round 1 x 1 | 淺藍灰 (Light Bluish Gray) | #194 | **3** |
+| `3068b` | 2×2 平面光磚 | Tile 2 x 2 | 深藍灰 (Dark Bluish Gray) | #199 | **3** |
 | `3069b` | 1×2 光磚 | Tile 1 x 2 | 寶藍 (Bright Blue) | #23 | **3** |
 | `3069b` | 1×2 光磚 | Tile 1 x 2 | 珍珠金 (Pearl Gold) | #297 | **3** |
 | `3623` | 1×3 薄板 | Plate 1 x 3 | 深藍灰 (Dark Bluish Gray) | #199 | **3** |
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 深棕 (Dark Brown) | #308 | **3** |
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 金屬銀 (Flat Silver) | #315 | **3** |
 | `3710` | 1×4 薄板 | Plate 1 x 4 | 鮮綠 (Bright Green) | #37 | **3** |
-| `3710` | 1×4 薄板 | Plate 1 x 4 | 深藍灰 (Dark Bluish Gray) | #199 | **3** |
 | `3795` | 2×6 薄板 | Plate 2 x 6 | 深藍灰 (Dark Bluish Gray) | #199 | **3** |
 | `60474` | 4×4 大圓盤 | Plate, Round 4 x 4 | 金屬銀 (Flat Silver) | #315 | **3** |
 | `63864` | 1×3 光磚 | Tile 1 x 3 | 淺藍灰 (Light Bluish Gray) | #194 | **3** |
 | `6636` | 1×6 長條光磚 | Tile 1 x 6 | 深棕 (Dark Brown) | #308 | **3** |
 | `92438` | 8×16 基礎薄板 | Plate 8 x 16 | 金屬銀 (Flat Silver) | #315 | **3** |
+| `15068` | 2×2 圓弧屋頂磚 | Slope, Curved 2 x 2 | 淺藍灰 (Light Bluish Gray) | #194 | **2** |
+| `20482` | 1×1 圓形插銷轉座 (20482) | Tile, Round 1 x 1 with Bar and Pin Holder | 深藍灰 (Dark Bluish Gray) | #199 | **2** |
 | `2431` | 1×4 光磚 | Tile 1 x 4 | 沙漠米 (Tan) | #5 | **2** |
 | `26603` | 2×3 平面光磚 | Tile 2 x 3 | 海軍深藍 (Dark Blue) | #140 | **2** |
+| `26603` | 2×3 平面光磚 | Tile 2 x 3 | 透明晶白 (Trans-Clear) | #40 | **2** |
 | `3009` | 1×6 長牆磚 | Brick 1 x 6 | 透亮水藍 (Trans-Light Blue) | #42 | **2** |
-| `3020` | 2×4 薄板 | Plate 2 x 4 | 深松綠 (Dark Green) | #141 | **2** |
+| `3021` | 2×3 薄板 | Plate 2 x 3 | 透深寶藍 (Trans-Dark Blue) | #33 | **2** |
 | `3022` | 2×2 薄板 | Plate 2 x 2 | 鮮綠 (Bright Green) | #37 | **2** |
+| `3022` | 2×2 薄板 | Plate 2 x 2 | 純白 (White) | #1 | **2** |
 | `3023` | 1×2 薄板 | Plate 1 x 2 | 寶藍 (Bright Blue) | #23 | **2** |
+| `3031` | 4×4 薄板 | Plate 4 x 4 | 曜石黑 (Black) | #26 | **2** |
 | `3032` | 4×6 薄板 | Plate 4 x 6 | 純白 (White) | #1 | **2** |
 | `3034` | 2×8 長薄板 | Plate 2 x 8 | 深棕 (Dark Brown) | #308 | **2** |
 | `3068b` | 2×2 平面光磚 | Tile 2 x 2 | 台積紅 (Bright Red) | #21 | **2** |
+| `3068b` | 2×2 平面光磚 | Tile 2 x 2 | 純白 (White) | #1 | **2** |
+| `3069b` | 1×2 光磚 | Tile 1 x 2 | 深米棕 (Dark Tan) | #138 | **2** |
 | `3069bpr01` | 1×2 立面印刷磚 (tsmc 紅標) | Tile 1 x 2 SNOT (Printed TSMC) | 純白 (White) | #1 | **2** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 台積紅 (Bright Red) | #21 | **2** |
-| `3622` | 1×3 牆磚 | Brick 1 x 3 | 透亮水藍 (Trans-Light Blue) | #42 | **2** |
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 沙漠米 (Tan) | #5 | **2** |
 | `4032` | 2×2 圓薄板 | Plate, Round 2 x 2 | 深藍灰 (Dark Bluish Gray) | #199 | **2** |
 | `60474` | 4×4 大圓盤 | Plate, Round 4 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **2** |
 | `6636` | 1×6 長條光磚 | Tile 1 x 6 | 沙藍色 (Sand Blue) | #135 | **2** |
+| `87994` | 3L 塔頂吊臂圓桿 | Bar 3L (Crane Boom) | 淺藍灰 (Light Bluish Gray) | #194 | **2** |
+| `14769` | 2×2 圓形光磚 | Tile, Round 2 x 2 | 金屬銀 (Flat Silver) | #315 | **1** |
 | `14769pr01` | 2×2 圓形立面印刷磚 (TSMC 徽) | Tile Round 2 x 2 SNOT (TSMC Emblem) | 純白 (White) | #1 | **1** |
 | `14769pr01` | 2×2 圓形立面印刷磚 (TSMC 徽) | Tile Round 2 x 2 SNOT (TSMC Emblem) | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
 | `2431` | 1×4 光磚 | Tile 1 x 4 | 台積紅 (Bright Red) | #21 | **1** |
@@ -243,15 +269,14 @@
 | `3010` | 1×4 牆磚 | Brick 1 x 4 | 海軍深藍 (Dark Blue) | #140 | **1** |
 | `3020` | 2×4 薄板 | Plate 2 x 4 | 鮮綠 (Bright Green) | #37 | **1** |
 | `3021` | 2×3 薄板 | Plate 2 x 3 | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
-| `3023` | 1×2 薄板 | Plate 1 x 2 | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
+| `3022` | 2×2 薄板 | Plate 2 x 2 | 曜石黑 (Black) | #26 | **1** |
+| `3023` | 1×2 薄板 | Plate 1 x 2 | 深松綠 (Dark Green) | #141 | **1** |
 | `3023` | 1×2 薄板 | Plate 1 x 2 | 深棕 (Dark Brown) | #308 | **1** |
-| `3028` | 6×12 基礎薄板 | Plate 6 x 12 | 曜石黑 (Black) | #26 | **1** |
 | `3031` | 4×4 薄板 | Plate 4 x 4 | 鮮綠 (Bright Green) | #37 | **1** |
-| `3031` | 4×4 薄板 | Plate 4 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
-| `3031` | 4×4 薄板 | Plate 4 x 4 | 純白 (White) | #1 | **1** |
+| `3031` | 4×4 薄板 | Plate 4 x 4 | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
 | `3031` | 4×4 薄板 | Plate 4 x 4 | 沙漠米 (Tan) | #5 | **1** |
-| `3031` | 4×4 薄板 | Plate 4 x 4 | 曜石黑 (Black) | #26 | **1** |
 | `3032` | 4×6 薄板 | Plate 4 x 6 | 曜石黑 (Black) | #26 | **1** |
+| `3032` | 4×6 薄板 | Plate 4 x 6 | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
 | `3034` | 2×8 長薄板 | Plate 2 x 8 | 紅棕 (Reddish Brown) | #192 | **1** |
 | `3035` | 4×8 薄板 | Plate 4 x 8 | 深松綠 (Dark Green) | #141 | **1** |
 | `3036` | 6×8 薄板 | Plate 6 x 8 | 紅棕 (Reddish Brown) | #192 | **1** |
@@ -263,17 +288,14 @@
 | `3039pr05` | 2×2 斜面印刷磚 (臺中市政府) | Slope 2 x 2 (臺中市政府 銘牌) | 曜石黑 (Black) | #26 | **1** |
 | `3039pr06` | 2×2 斜面印刷磚 (大疆天空之城) | Slope 2 x 2 (大疆天空之城 銘牌) | 曜石黑 (Black) | #26 | **1** |
 | `3068bpr01` | 2×2 立面印刷磚 (TSMC 晶圓標) | Tile 2 x 2 SNOT (TSMC Wafer Logo) | 純白 (White) | #1 | **1** |
-| `3069b` | 1×2 光磚 | Tile 1 x 2 | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
 | `3069b` | 1×2 光磚 | Tile 1 x 2 | 深棕 (Dark Brown) | #308 | **1** |
 | `3069bpr02` | 1×2 立面印刷磚 (Jasm 標誌) | Tile 1 x 2 SNOT (Printed JASM) | 純白 (White) | #1 | **1** |
 | `3623` | 1×3 薄板 | Plate 1 x 3 | 鮮綠 (Bright Green) | #37 | **1** |
-| `3623` | 1×3 薄板 | Plate 1 x 3 | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
 | `3623` | 1×3 薄板 | Plate 1 x 3 | 台積紅 (Bright Red) | #21 | **1** |
-| `3623` | 1×3 薄板 | Plate 1 x 3 | 曜石黑 (Black) | #26 | **1** |
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 鮮綠 (Bright Green) | #37 | **1** |
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 台積紅 (Bright Red) | #21 | **1** |
 | `3710` | 1×4 薄板 | Plate 1 x 4 | 深棕 (Dark Brown) | #308 | **1** |
-| `3710` | 1×4 薄板 | Plate 1 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
+| `3710` | 1×4 薄板 | Plate 1 x 4 | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
 | `3710` | 1×4 薄板 | Plate 1 x 4 | 金屬銀 (Flat Silver) | #315 | **1** |
 | `3795` | 2×6 薄板 | Plate 2 x 6 | 深松綠 (Dark Green) | #141 | **1** |
 | `3795` | 2×6 薄板 | Plate 2 x 6 | 曜石黑 (Black) | #26 | **1** |

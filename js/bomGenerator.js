@@ -120,7 +120,7 @@ export function renderPartSVG(item) {
   const isSlope = item.shape === 'slope' || item.shape === 'curved_slope';
   const boxH = isPlate ? 8 : (item.h >= 6 ? 20 : 14);
   const topY = 26 - boxH;
-  const hasStuds = item.shape === 'brick' || item.shape === 'plate';
+  const hasStuds = item.shape === 'brick' || item.shape === 'plate' || item.shape === 'fluted_pillar';
 
   return `
     <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
@@ -134,7 +134,7 @@ export function renderPartSVG(item) {
         <rect x="11" y="${topY - 3.2}" width="6" height="3.2" rx="1" fill="${fill}" stroke="${stroke}" stroke-width="1"/>
         <rect x="27" y="${topY - 3.2}" width="6" height="3.2" rx="1" fill="${fill}" stroke="${stroke}" stroke-width="1"/>
       ` : ''}
-      ${item.shape === 'grille' ? `
+      ${item.shape === 'grille' || item.shape === 'fluted_pillar' ? `
         <line x1="13" y1="${topY + 2}" x2="13" y2="${topY + boxH - 2}" stroke="${stroke}" stroke-width="1.4"/>
         <line x1="22" y1="${topY + 2}" x2="22" y2="${topY + boxH - 2}" stroke="${stroke}" stroke-width="1.4"/>
         <line x1="31" y1="${topY + 2}" x2="31" y2="${topY + boxH - 2}" stroke="${stroke}" stroke-width="1.4"/>

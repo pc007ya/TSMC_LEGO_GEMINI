@@ -25,8 +25,9 @@ export const COLORS = {
   LIME:              { id: '119', name: 'Lime',              zh: '嫩芽綠',     hex: '#9FC33A', roughness: 0.24, metalness: 0.02 },
   FLAT_SILVER:       { id: '315', name: 'Flat Silver',       zh: '金屬銀',     hex: '#92989F', roughness: 0.22, metalness: 0.68 },
   PEARL_GOLD:        { id: '297', name: 'Pearl Gold',        zh: '珍珠金',     hex: '#C8A35A', roughness: 0.24, metalness: 0.58 },
-  TRANS_LIGHT_BLUE:  { id: '42',  name: 'Trans-Light Blue',  zh: '透亮水藍',   hex: '#3AC5ED', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.72 },
+  TRANS_LIGHT_BLUE:  { id: '42',  name: 'Trans-Light Blue',  zh: '透亮水藍',   hex: '#3AC5ED', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.68 },
   TRANS_MEDIUM_BLUE: { id: '43',  name: 'Trans-Medium Blue', zh: '透海藍',     hex: '#0D8ECF', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.78 },
+  TRANS_DARK_BLUE:   { id: '33',  name: 'Trans-Dark Blue',   zh: '透深寶藍',   hex: '#0952BD', roughness: 0.06, metalness: 0.10, transparent: true, opacity: 0.80 },
   TRANS_BLACK:       { id: '111', name: 'Trans-Black',       zh: '燻黑透玻',   hex: '#28323D', roughness: 0.07, metalness: 0.14, transparent: true, opacity: 0.76 },
   TRANS_CLEAR:       { id: '40',  name: 'Trans-Clear',       zh: '透明晶白',   hex: '#E6F4FA', roughness: 0.05, metalness: 0.05, transparent: true, opacity: 0.52 }
 };
@@ -35,6 +36,9 @@ export const PARTS = {
   // Plates
   plate_16x16:   { partId: '91405', name: 'Plate 16 x 16',          zh: '16×16 基礎薄板',     w: 16, d: 16, h: 1, shape: 'plate', studs: true },
   plate_8x16:    { partId: '92438', name: 'Plate 8 x 16',           zh: '8×16 基礎薄板',      w: 8,  d: 16, h: 1, shape: 'plate', studs: true },
+  plate_2x16:    { partId: '4282',  name: 'Plate 2 x 16',           zh: '2×16 長薄板',        w: 2,  d: 16, h: 1, shape: 'plate', studs: true },
+  plate_2x12:    { partId: '2445',  name: 'Plate 2 x 12',           zh: '2×12 長薄板',        w: 2,  d: 12, h: 1, shape: 'plate', studs: true },
+  plate_2x10:    { partId: '3832',  name: 'Plate 2 x 10',           zh: '2×10 長薄板',        w: 2,  d: 10, h: 1, shape: 'plate', studs: true },
   plate_6x12:    { partId: '3028',  name: 'Plate 6 x 12',           zh: '6×12 基礎薄板',      w: 6,  d: 12, h: 1, shape: 'plate', studs: true },
   plate_6x8:     { partId: '3036',  name: 'Plate 6 x 8',            zh: '6×8 薄板',           w: 6,  d: 8,  h: 1, shape: 'plate', studs: true },
   plate_4x8:     { partId: '3035',  name: 'Plate 4 x 8',            zh: '4×8 薄板',           w: 4,  d: 8,  h: 1, shape: 'plate', studs: true },
@@ -56,6 +60,7 @@ export const PARTS = {
   tile_2x4:      { partId: '87079', name: 'Tile 2 x 4',             zh: '2×4 平面光磚',       w: 2,  d: 4,  h: 1, shape: 'tile', studs: false },
   tile_2x3:      { partId: '26603', name: 'Tile 2 x 3',             zh: '2×3 平面光磚',       w: 2,  d: 3,  h: 1, shape: 'tile', studs: false },
   tile_2x2:      { partId: '3068b', name: 'Tile 2 x 2',             zh: '2×2 平面光磚',       w: 2,  d: 2,  h: 1, shape: 'tile', studs: false },
+  tile_1x8:      { partId: '4162',  name: 'Tile 1 x 8',             zh: '1×8 長條光磚',       w: 1,  d: 8,  h: 1, shape: 'tile', studs: false },
   tile_1x6:      { partId: '6636',  name: 'Tile 1 x 6',             zh: '1×6 長條光磚',       w: 1,  d: 6,  h: 1, shape: 'tile', studs: false },
   tile_1x4:      { partId: '2431',  name: 'Tile 1 x 4',             zh: '1×4 光磚',           w: 1,  d: 4,  h: 1, shape: 'tile', studs: false },
   tile_1x3:      { partId: '63864', name: 'Tile 1 x 3',             zh: '1×3 光磚',           w: 1,  d: 3,  h: 1, shape: 'tile', studs: false },
@@ -76,12 +81,15 @@ export const PARTS = {
   brick_1x2x2:   { partId: '3245c', name: 'Brick 1 x 2 x 2',        zh: '1×2×2 高牆柱磚',     w: 1,  d: 2,  h: 6, shape: 'brick', studs: true },
   brick_1x1x2:   { partId: '2454',  name: 'Brick 1 x 1 x 2',        zh: '1×1×2 高柱磚',       w: 1,  d: 1,  h: 6, shape: 'brick', studs: true },
   vent_brick_1x2:{ partId: '2877',  name: 'Brick, Modified 1 x 2 Grille', zh: '1×2 百葉紋建築磚', w: 1, d: 2, h: 3, shape: 'vent_brick', studs: true },
+  fluted_brick_1x1: { partId: '2412b', name: 'Tile 1 x 2 Grille (Vertical Core SNOT)', zh: '垂直格柵核心筒組件 (2412b)', w: 1, d: 1, h: 3, shape: 'fluted_pillar', studs: true },
+  fluted_plate_1x1: { partId: '2412bp', name: 'Tile 1 x 2 Grille (Vertical Core Trim)', zh: '垂直格柵核心筒收邊件', w: 1, d: 1, h: 1, shape: 'fluted_pillar', studs: true },
   v_pillar_1x2:  { partId: '3004v', name: 'Support V-Pillar 1 x 2', zh: '1×2 V型斜撐柱',      w: 1,  d: 2,  h: 3, shape: 'v_pillar', studs: false },
 
   // Round / Cylindrical / Piping / Cooling Fans
   round_brick_1x1: { partId: '3062b', name: 'Brick, Round 1 x 1',   zh: '1×1 圓柱磚',         w: 1,  d: 1,  h: 3, shape: 'round', studs: true },
   round_brick_2x2: { partId: '3941',  name: 'Brick, Round 2 x 2',   zh: '2×2 圓塔磚',         w: 2,  d: 2,  h: 3, shape: 'round', studs: true },
   round_plate_1x1: { partId: '4073',  name: 'Plate, Round 1 x 1',   zh: '1×1 圓薄片',         w: 1,  d: 1,  h: 1, shape: 'round_plate', studs: true },
+  pin_tile_1x1:    { partId: '20482', name: 'Tile, Round 1 x 1 with Bar and Pin Holder', zh: '1×1 圓形插銷轉座 (20482)', w: 1, d: 1, h: 1, shape: 'round_plate', studs: true },
   round_plate_2x2: { partId: '4032',  name: 'Plate, Round 2 x 2',   zh: '2×2 圓薄板',         w: 2,  d: 2,  h: 1, shape: 'round_plate', studs: true },
   round_plate_4x4: { partId: '60474', name: 'Plate, Round 4 x 4',   zh: '4×4 大圓盤',         w: 4,  d: 4,  h: 1, shape: 'round_plate', studs: true },
   round_tile_2x2:  { partId: '14769', name: 'Tile, Round 2 x 2',    zh: '2×2 圓形光磚',       w: 2,  d: 2,  h: 1, shape: 'round_tile', studs: false },
@@ -89,6 +97,7 @@ export const PARTS = {
   cooling_fan_1x1: { partId: '98138f',name: 'Tile, Round 1 x 1 Cooling Fan', zh: '1×1 冷卻風扇圓磚', w: 1, d: 1, h: 1, shape: 'cooling_fan', studs: false },
   dish_4x4:        { partId: '3960',  name: 'Dish 4 x 4 Inverted',  zh: '4×4 圓弧穹頂蓋',     w: 4,  d: 4,  h: 2, shape: 'dish', studs: false },
   cone_1x1:        { partId: '4589b', name: 'Cone 1 x 1',           zh: '1×1 錐形排氣管',     w: 1,  d: 1,  h: 3, shape: 'cone', studs: true },
+  bar_1x3:         { partId: '87994', name: 'Bar 3L (Crane Boom)',  zh: '3L 塔頂吊臂圓桿',    w: 1,  d: 3,  h: 1, shape: 'bar', studs: false },
   bar_1x4:         { partId: '30374', name: 'Bar 4L (MEP Pipe)',    zh: '4L 管線圓桿',        w: 1,  d: 4,  h: 1, shape: 'bar', studs: false },
 
   // Slopes & Curved Architectural Bricks
