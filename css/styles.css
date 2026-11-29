@@ -1302,11 +1302,59 @@ html, body {
 @media (max-width: 1024px) {
   .brand-sub { display: none; }
   .btn-label { display: none; }
+  .topbar { padding: 0 12px; gap: 10px; }
   .bags-grid { grid-template-columns: repeat(2, 1fr); }
   .info-card { width: 270px; padding: 16px; }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
+  :root {
+    --topbar-h: 56px;
+  }
+  .topbar {
+    padding: 0 8px;
+    gap: 6px;
+  }
+  .brand-text {
+    display: none;
+  }
+  .lego-badge {
+    width: 34px;
+    height: 34px;
+    font-size: 10px;
+    border-radius: 7px;
+  }
+  .set-switcher-wrap {
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+  }
+  .switcher-nav-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 15px;
+  }
+  .set-switcher {
+    gap: 4px;
+    padding: 3px 2px;
+  }
+  .set-tab {
+    padding: 6px 10px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .set-tab-no {
+    font-size: 10px;
+    padding: 1px 4px;
+  }
+  .topbar-actions {
+    gap: 4px;
+  }
+  .topbar-actions .btn {
+    padding: 7px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
   .info-card { display: none; }
   .manual-panel {
     top: auto;

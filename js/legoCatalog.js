@@ -27,6 +27,7 @@ export const COLORS = {
   PEARL_GOLD:        { id: '297', name: 'Pearl Gold',        zh: '珍珠金',     hex: '#C8A35A', roughness: 0.24, metalness: 0.58 },
   TRANS_LIGHT_BLUE:  { id: '42',  name: 'Trans-Light Blue',  zh: '透亮水藍',   hex: '#3AC5ED', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.72 },
   TRANS_MEDIUM_BLUE: { id: '43',  name: 'Trans-Medium Blue', zh: '透海藍',     hex: '#0D8ECF', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.78 },
+  TRANS_BLACK:       { id: '111', name: 'Trans-Black',       zh: '燻黑透玻',   hex: '#28323D', roughness: 0.07, metalness: 0.14, transparent: true, opacity: 0.76 },
   TRANS_CLEAR:       { id: '40',  name: 'Trans-Clear',       zh: '透明晶白',   hex: '#E6F4FA', roughness: 0.05, metalness: 0.05, transparent: true, opacity: 0.52 }
 };
 
