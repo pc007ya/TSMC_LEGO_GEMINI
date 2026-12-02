@@ -107,11 +107,47 @@ export function renderPartSVG(item) {
       </svg>`;
   }
 
-  if (item.shape === 'bar') {
+  if (item.shape === 'bike_tyre' || item.shape === 'disc_rotor' || item.shape === 'gear_64t' || item.shape === 'gear_20t' || item.shape === 'stand_roller') {
+    const innerR = item.shape === 'bike_tyre' ? 12 : (item.shape === 'gear_64t' ? 10 : 5);
     return `
       <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
-        <rect x="6" y="19" width="32" height="6" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>
-        <line x1="10" y1="21" x2="34" y2="21" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+        <circle cx="22" cy="22" r="16" fill="none" stroke="${fill}" stroke-width="${16 - innerR}" opacity="${opacity}"/>
+        <circle cx="22" cy="22" r="16" fill="none" stroke="${stroke}" stroke-width="1.1"/>
+        ${item.shape !== 'bike_tyre' ? `<line x1="8" y1="22" x2="36" y2="22" stroke="${fill}" stroke-width="2.4"/><line x1="22" y1="8" x2="22" y2="36" stroke="${fill}" stroke-width="2.4"/><circle cx="22" cy="22" r="3.2" fill="${fill}" stroke="${stroke}" stroke-width="1"/>` : ''}
+      </svg>`;
+  }
+
+  if (item.shape === 'bike_rim_seg' || item.shape === 'macaroni_arc' || item.shape === 'drop_hook') {
+    return `
+      <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
+        <path d="M 9,30 A 18,18 0 0,1 35,14" fill="none" stroke="${fill}" stroke-width="6" stroke-linecap="round"/>
+        <path d="M 9,30 A 18,18 0 0,1 35,14" fill="none" stroke="${stroke}" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>`;
+  }
+
+  if (item.shape === 'chain_link') {
+    return `
+      <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
+        <rect x="10" y="17" width="24" height="10" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>
+        <circle cx="16" cy="22" r="2.5" fill="#FFFFFF" stroke="${stroke}" stroke-width="0.9"/>
+        <circle cx="28" cy="22" r="2.5" fill="#FFFFFF" stroke="${stroke}" stroke-width="0.9"/>
+      </svg>`;
+  }
+
+  if (item.shape === 'water_bottle' || item.shape === 'bottle_cap') {
+    return `
+      <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
+        <rect x="14" y="13" width="16" height="22" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>
+        <rect x="18" y="8" width="8" height="5" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1.1"/>
+      </svg>`;
+  }
+
+  if (item.shape === 'bar' || item.shape === 'bike_spoke' || item.shape === 'technic_pin' || item.shape === 'aero_beam') {
+    const bh = item.shape === 'aero_beam' ? 9 : 5;
+    return `
+      <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
+        <rect x="6" y="${22 - bh / 2}" width="32" height="${bh}" rx="${bh / 2}" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>
+        <line x1="10" y1="21" x2="34" y2="21" stroke="rgba(255,255,255,0.40)" stroke-width="1.1"/>
       </svg>`;
   }
 

@@ -579,6 +579,383 @@ export class LegoEngine {
         stud.castShadow = true;
         group.add(stud);
       }
+    } else if (part.shape === 'bike_tyre') {
+      // LEGO 7970 Tyre 241 x 12mm: outer radius ~15.08 studs, seats around 224mm aero rim (r=13.98)
+      const tyreGeo = new THREE.TorusGeometry(14.42, 0.66, 22, 96);
+      const tyre = new THREE.Mesh(tyreGeo, mat);
+      tyre.scale.set(1, 1, 1.16);
+      tyre.castShadow = true;
+      tyre.receiveShadow = true;
+      group.add(tyre);
+
+      const beadGeo = new THREE.RingGeometry(13.84, 14.12, 72);
+      const beadMat = this._getMaterial('BLACK');
+      for (const sgn of [-1, 1]) {
+        const bead = new THREE.Mesh(beadGeo, beadMat);
+        bead.position.z = sgn * 0.66;
+        if (sgn < 0) bead.rotation.y = Math.PI;
+        group.add(bead);
+      }
+    } else if (part.shape === 'bike_rim_seg') {
+      // LEGO 7978 224 x 12mm Deep-Section Aero Rim Segment (1/12th of 360° wheel, centered at rMid = 12.55 along +X)
+      const rMid = 12.55;
+      const rIn = 11.15;
+      const rOut = 13.98;
+      const halfAng = (29.62 * Math.PI / 180) / 2;
+      const segs = 12;
+      const rimShape = new THREE.Shape();
+      for (let i = 0; i <= segs; i++) {
+        const a = -halfAng + (2 * halfAng * i) / segs;
+        const px = -rMid + rOut * Math.cos(a);
+        const py = rOut * Math.sin(a);
+        if (i === 0) rimShape.moveTo(px, py);
+        else rimShape.lineTo(px, py);
+      }
+      for (let i = segs; i >= 0; i--) {
+        const a = -halfAng + (2 * halfAng * i) / segs;
+        rimShape.lineTo(-rMid + rIn * Math.cos(a), rIn * Math.sin(a));
+      }
+      rimShape.closePath();
+
+      const rimDepth = 1.06;
+      const rimGeo = new THREE.ExtrudeGeometry(rimShape, {
+        depth: rimDepth,
+        bevelEnabled: true,
+        bevelThickness: 0.08,
+        bevelSize: 0.06,
+        bevelSegments: 2
+      });
+      rimGeo.translate(0, 0, -rimDepth / 2);
+      const rimMesh = new THREE.Mesh(rimGeo, mat);
+      rimMesh.castShadow = true;
+      rimMesh.receiveShadow = true;
+      this._addSubtleEdges(rimMesh, rimGeo, false);
+      group.add(rimMesh);
+
+      // Inner spoke nipple eyelet lug at r = 10.96 (signature #11380 detail)
+      const lugX = -rMid + 10.96;
+      const lugGeo = new THREE.CylinderGeometry(0.44, 0.44, 0.72, 16);
+      lugGeo.rotateX(Math.PI / 2);
+      const lug = new THREE.Mesh(lugGeo, mat);
+      lug.position.set(lugX, 0, 0);
+      lug.castShadow = true;
+      group.add(lug);
+
+      const collarGeo = new THREE.CylinderGeometry(0.30, 0.30, 0.80, 14);
+      collarGeo.rotateX(Math.PI / 2);
+      const collar = new THREE.Mesh(collarGeo, this._getMaterial('LIGHT_BLUISH_GRAY'));
+      collar.position.set(lugX, 0, 0);
+      group.add(collar);
+
+      const holeGeo = new THREE.CylinderGeometry(0.15, 0.15, 0.86, 12);
+      holeGeo.rotateX(Math.PI / 2);
+      const hole = new THREE.Mesh(holeGeo, this._getMaterial('BLACK'));
+      hole.position.set(lugX, 0, 0);
+      group.add(hole);
+    } else if (part.shape === 'bike_spoke') {
+      // LEGO 7967 Tensioned Wheel Spoke Link along local +X
+      const span = (b.len || part.w) * STUD;
+      const rodGeo = new THREE.CylinderGeometry(0.105, 0.105, Math.max(0.4, span - 0.55), 10);
+      rodGeo.rotateZ(Math.PI / 2);
+      const rod = new THREE.Mesh(rodGeo, mat);
+      rod.castShadow = true;
+      group.add(rod);
+
+      const eyeGeo = new THREE.CylinderGeometry(0.28, 0.28, 0.26, 14);
+      eyeGeo.rotateX(Math.PI / 2);
+      for (const sgn of [-1, 1]) {
+        const eye = new THREE.Mesh(eyeGeo, mat);
+        eye.position.x = sgn * (span / 2);
+        group.add(eye);
+      }
+    } else if (part.shape === 'disc_rotor') {
+      // Ventilated Flat Silver Road Disc Brake Rotor in X-Y plane
+      const rOut = 2.72;
+      const rIn = 1.88;
+      const rotorShape = new THREE.Shape();
+      rotorShape.absarc(0, 0, rOut, 0, Math.PI * 2, false);
+      const rotorHole = new THREE.Path();
+      rotorHole.absarc(0, 0, rIn, 0, Math.PI * 2, true);
+      rotorShape.holes.push(rotorHole);
+
+      const rotorGeo = new THREE.ExtrudeGeometry(rotorShape, { depth: 0.14, bevelEnabled: false, curveSegments: 36 });
+      rotorGeo.translate(0, 0, -0.07);
+      const rotor = new THREE.Mesh(rotorGeo, mat);
+      rotor.castShadow = true;
+      group.add(rotor);
+
+      // 6 angled spider struts + center mounting ring
+      const hubGeo = new THREE.CylinderGeometry(1.05, 1.05, 0.18, 24);
+      hubGeo.rotateX(Math.PI / 2);
+      group.add(new THREE.Mesh(hubGeo, this._getMaterial('DARK_BLUISH_GRAY')));
+
+      const armGeo = new THREE.BoxGeometry(1.15, 0.20, 0.12);
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3;
+        const arm = new THREE.Mesh(armGeo, mat);
+        arm.position.set(Math.cos(a) * 1.42, Math.sin(a) * 1.42, 0);
+        arm.rotation.z = a + 0.32;
+        group.add(arm);
+      }
+      const ventGeo = new THREE.CylinderGeometry(0.11, 0.11, 0.18, 8);
+      ventGeo.rotateX(Math.PI / 2);
+      const ventMat = this._getMaterial('BLACK');
+      for (let i = 0; i < 12; i++) {
+        const a = (i * Math.PI) / 6;
+        const v = new THREE.Mesh(ventGeo, ventMat);
+        v.position.set(Math.cos(a) * 2.30, Math.sin(a) * 2.30, 0);
+        group.add(v);
+      }
+    } else if (part.shape === 'gear_64t') {
+      // LEGO 7861 64-Tooth Spur Chainring (outer radius 4.05 studs, 4-arm spider)
+      const rOut = 3.88;
+      const rIn = 3.22;
+      const ringShape = new THREE.Shape();
+      ringShape.absarc(0, 0, rOut, 0, Math.PI * 2, false);
+      const hole = new THREE.Path();
+      hole.absarc(0, 0, rIn, 0, Math.PI * 2, true);
+      ringShape.holes.push(hole);
+
+      const ringGeo = new THREE.ExtrudeGeometry(ringShape, { depth: 0.30, bevelEnabled: false, curveSegments: 48 });
+      ringGeo.translate(0, 0, -0.15);
+      const ring = new THREE.Mesh(ringGeo, mat);
+      ring.castShadow = true;
+      group.add(ring);
+
+      // Perimeter gear teeth
+      const toothGeo = new THREE.BoxGeometry(0.24, 0.20, 0.28);
+      for (let i = 0; i < 32; i++) {
+        const a = (i * Math.PI * 2) / 32;
+        const t = new THREE.Mesh(toothGeo, mat);
+        t.position.set(Math.cos(a) * 3.96, Math.sin(a) * 3.96, 0);
+        t.rotation.z = a;
+        group.add(t);
+      }
+
+      // 4 orthogonal Technic cross-spider arms + hub boss
+      const spiderH = new THREE.Mesh(new THREE.BoxGeometry(6.55, 0.64, 0.26), mat);
+      const spiderV = new THREE.Mesh(new THREE.BoxGeometry(0.64, 6.55, 0.26), mat);
+      spiderH.castShadow = true;
+      spiderV.castShadow = true;
+      group.add(spiderH, spiderV);
+
+      const bossGeo = new THREE.CylinderGeometry(0.95, 0.95, 0.34, 24);
+      bossGeo.rotateX(Math.PI / 2);
+      group.add(new THREE.Mesh(bossGeo, mat));
+    } else if (part.shape === 'gear_20t') {
+      // LEGO 7161 20-Tooth Freewheel Ratchet Rear Cassette
+      const cogs = [
+        [1.56, 0.16, -0.16, mat],
+        [1.24, 0.16,  0.02, this._getMaterial('LIGHT_BLUISH_GRAY')],
+        [0.94, 0.16,  0.18, mat]
+      ];
+      for (const [r, th, zOff, cMat] of cogs) {
+        const cg = new THREE.CylinderGeometry(r, r, th, 24);
+        cg.rotateX(Math.PI / 2);
+        const cm = new THREE.Mesh(cg, cMat);
+        cm.position.z = zOff;
+        cm.castShadow = true;
+        group.add(cm);
+      }
+      const toothGeo = new THREE.BoxGeometry(0.22, 0.16, 0.16);
+      for (let i = 0; i < 16; i++) {
+        const a = (i * Math.PI * 2) / 16;
+        const t = new THREE.Mesh(toothGeo, mat);
+        t.position.set(Math.cos(a) * 1.62, Math.sin(a) * 1.62, -0.16);
+        t.rotation.z = a;
+        group.add(t);
+      }
+      const pawlGeo = new THREE.CylinderGeometry(0.56, 0.56, 0.54, 16);
+      pawlGeo.rotateX(Math.PI / 2);
+      group.add(new THREE.Mesh(pawlGeo, this._getMaterial('BRIGHT_GREEN')));
+    } else if (part.shape === 'chain_link') {
+      // LEGO 14696 Beveled Chain Link along local +X
+      const plateGeo = this._getBoxGeo(0.92, 0.34, 0.08);
+      for (const sgn of [-1, 1]) {
+        const pl = new THREE.Mesh(plateGeo, mat);
+        pl.position.z = sgn * 0.15;
+        pl.castShadow = true;
+        group.add(pl);
+      }
+      const rollerGeo = new THREE.CylinderGeometry(0.16, 0.16, 0.36, 10);
+      rollerGeo.rotateX(Math.PI / 2);
+      for (const rxOff of [-0.28, 0.28]) {
+        const rl = new THREE.Mesh(rollerGeo, mat);
+        rl.position.x = rxOff;
+        group.add(rl);
+      }
+    } else if (part.shape === 'aero_beam') {
+      // Rounded-end Technic Liftarm (32278..32523) or sculpted aerodynamic frame tube (79756/77850/2431a) centered at (0,0,0)
+      const bw = (b.len || part.w) * STUD - GAP * 2;
+      const bh = h - 0.012;
+      const bd = d - GAP * 2;
+      const isTechnicBeam = part.partId.startsWith('32');
+
+      if (isTechnicBeam) {
+        const r = Math.min(bh / 2, bw / 2);
+        const halfSpan = Math.max(0, bw / 2 - r);
+        const stShape = new THREE.Shape();
+        stShape.absarc(halfSpan, 0, r, -Math.PI / 2, Math.PI / 2, false);
+        stShape.absarc(-halfSpan, 0, r, Math.PI / 2, Math.PI * 1.5, false);
+        stShape.closePath();
+
+        const beamGeo = new THREE.ExtrudeGeometry(stShape, { depth: bd, bevelEnabled: false, curveSegments: 14 });
+        beamGeo.translate(0, 0, -bd / 2);
+        const beam = new THREE.Mesh(beamGeo, mat);
+        beam.castShadow = true;
+        beam.receiveShadow = true;
+        this._addSubtleEdges(beam, beamGeo, false);
+        group.add(beam);
+
+        // Authentic Technic pin-hole recesses every 1 stud
+        const nHoles = Math.max(1, Math.round(b.len || part.w));
+        const holeGeo = new THREE.CylinderGeometry(0.24, 0.24, bd + 0.02, 10);
+        holeGeo.rotateX(Math.PI / 2);
+        const darkMat = this._getMaterial('BLACK');
+        for (let i = 0; i < nHoles; i++) {
+          const hx = (i - (nHoles - 1) / 2) * STUD;
+          if (Math.abs(hx) <= halfSpan + 0.05) {
+            const hm = new THREE.Mesh(holeGeo, darkMat);
+            hm.position.x = hx;
+            group.add(hm);
+          }
+        }
+      } else if (part.partId === '79756') {
+        // Sculpted Kamm-tail / oval aero road-frame tube section extruded along +X
+        const ry = bh / 2;
+        const rz = bd / 2;
+        const cylGeo = new THREE.CylinderGeometry(1, 1, bw, 20);
+        cylGeo.rotateZ(Math.PI / 2);
+        cylGeo.scale(1, ry, rz * 0.88);
+        const tube = new THREE.Mesh(cylGeo, mat);
+        tube.castShadow = true;
+        tube.receiveShadow = true;
+        group.add(tube);
+
+        const spineGeo = this._getBoxGeo(bw, bh * 0.72, bd * 0.68);
+        const spine = new THREE.Mesh(spineGeo, mat);
+        spine.castShadow = true;
+        spine.receiveShadow = true;
+        this._addSubtleEdges(spine, spineGeo, false);
+        group.add(spine);
+      } else {
+        const boxGeo = this._getBoxGeo(bw, bh, bd);
+        const box = new THREE.Mesh(boxGeo, mat);
+        box.castShadow = true;
+        box.receiveShadow = true;
+        this._addSubtleEdges(box, boxGeo, !!cDef.transparent);
+        group.add(box);
+      }
+    } else if (part.shape === 'technic_pin') {
+      const span = (b.len || part.w) * STUD - 0.06;
+      const pinGeo = new THREE.CylinderGeometry(0.23, 0.23, Math.max(0.3, span), 12);
+      pinGeo.rotateZ(Math.PI / 2);
+      const pin = new THREE.Mesh(pinGeo, mat);
+      pin.castShadow = true;
+      group.add(pin);
+
+      const colGeo = new THREE.CylinderGeometry(0.30, 0.30, 0.16, 12);
+      colGeo.rotateZ(Math.PI / 2);
+      group.add(new THREE.Mesh(colGeo, mat));
+    } else if (part.shape === 'macaroni_arc') {
+      // LEGO 79393 3x3 90° Curved Macaroni Tile centered at arc midpoint
+      const rIn = 1.65;
+      const rOut = 2.65;
+      const rMid = 2.15;
+      const arcShape = new THREE.Shape();
+      const segs = 14;
+      for (let i = 0; i <= segs; i++) {
+        const a = -Math.PI / 4 + (Math.PI / 2 * i) / segs;
+        const px = -rMid + rOut * Math.cos(a);
+        const py = rOut * Math.sin(a);
+        if (i === 0) arcShape.moveTo(px, py);
+        else arcShape.lineTo(px, py);
+      }
+      for (let i = segs; i >= 0; i--) {
+        const a = -Math.PI / 4 + (Math.PI / 2 * i) / segs;
+        arcShape.lineTo(-rMid + rIn * Math.cos(a), rIn * Math.sin(a));
+      }
+      arcShape.closePath();
+      const arcGeo = new THREE.ExtrudeGeometry(arcShape, { depth: h, bevelEnabled: false });
+      arcGeo.translate(0, 0, -h / 2);
+      const arcMesh = new THREE.Mesh(arcGeo, mat);
+      arcMesh.castShadow = true;
+      this._addSubtleEdges(arcMesh, arcGeo, false);
+      group.add(arcMesh);
+    } else if (part.shape === 'drop_hook') {
+      // Forward-facing C-curved road drop handlebar bend in X-Y plane (-95° to +95° around +X)
+      const R = 2.75;
+      const tubeR = 0.44;
+      const hookGeo = new THREE.TorusGeometry(R, tubeR, 16, 28, Math.PI * 1.06);
+      hookGeo.rotateZ(-Math.PI * 0.53);
+      const hook = new THREE.Mesh(hookGeo, mat);
+      hook.castShadow = true;
+      hook.receiveShadow = true;
+      group.add(hook);
+
+      const capGeo = new THREE.SphereGeometry(tubeR * 0.98, 12, 10);
+      for (const a of [-Math.PI * 0.53, Math.PI * 0.53]) {
+        const cap = new THREE.Mesh(capGeo, mat);
+        cap.position.set(R * Math.cos(a), R * Math.sin(a), 0);
+        group.add(cap);
+      }
+    } else if (part.shape === 'water_bottle') {
+      // LEGO 6473422 3x3 Cycling Bidon Water Bottle oriented along local +X
+      const bodyGeo = new THREE.CylinderGeometry(1.32, 1.32, 3.15, 24);
+      bodyGeo.rotateZ(Math.PI / 2);
+      const bodyMesh = new THREE.Mesh(bodyGeo, mat);
+      bodyMesh.position.x = -0.35;
+      bodyMesh.castShadow = true;
+      bodyMesh.receiveShadow = true;
+      group.add(bodyMesh);
+
+      const neckGeo = new THREE.CylinderGeometry(1.08, 1.24, 0.65, 24);
+      neckGeo.rotateZ(-Math.PI / 2);
+      const neck = new THREE.Mesh(neckGeo, mat);
+      neck.position.x = 1.48;
+      group.add(neck);
+
+      const shoulderGeo = new THREE.CylinderGeometry(1.30, 1.10, 0.50, 24);
+      shoulderGeo.rotateZ(-Math.PI / 2);
+      const shoulder = new THREE.Mesh(shoulderGeo, mat);
+      shoulder.position.x = 1.95;
+      group.add(shoulder);
+    } else if (part.shape === 'bottle_cap') {
+      // LEGO 3584 Domed Bottle Cap & Pull Nozzle along local +X
+      const domeGeo = new THREE.SphereGeometry(1.28, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.52);
+      domeGeo.rotateZ(-Math.PI / 2);
+      const dome = new THREE.Mesh(domeGeo, mat);
+      dome.position.x = -0.35;
+      dome.castShadow = true;
+      group.add(dome);
+
+      const collarGeo = new THREE.CylinderGeometry(1.30, 1.30, 0.36, 22);
+      collarGeo.rotateZ(Math.PI / 2);
+      const collar = new THREE.Mesh(collarGeo, mat);
+      collar.position.x = -0.45;
+      group.add(collar);
+
+      const nipGeo = new THREE.CylinderGeometry(0.32, 0.38, 0.62, 14);
+      nipGeo.rotateZ(Math.PI / 2);
+      const nip = new THREE.Mesh(nipGeo, mat);
+      nip.position.x = 0.98;
+      group.add(nip);
+    } else if (part.shape === 'stand_roller') {
+      // Grooved Rubber Roller Wheel for Rear Training/Display Stand (axis along local Z)
+      const tyreGeo = new THREE.CylinderGeometry(1.08, 1.08, 0.92, 24);
+      tyreGeo.rotateX(Math.PI / 2);
+      const tyre = new THREE.Mesh(tyreGeo, mat);
+      tyre.castShadow = true;
+      tyre.receiveShadow = true;
+      group.add(tyre);
+
+      const hubGeo = new THREE.CylinderGeometry(0.62, 0.62, 0.98, 18);
+      hubGeo.rotateX(Math.PI / 2);
+      group.add(new THREE.Mesh(hubGeo, this._getMaterial('LIGHT_BLUISH_GRAY')));
+
+      const pinGeo = new THREE.CylinderGeometry(0.24, 0.24, 1.06, 12);
+      pinGeo.rotateX(Math.PI / 2);
+      group.add(new THREE.Mesh(pinGeo, this._getMaterial('BLACK')));
     } else {
       // Standard rectangular brick, plate, tile, grille, or fluted vent_brick
       const bw = w - GAP * 2;
@@ -625,9 +1002,18 @@ export class LegoEngine {
       }
     }
 
-    group.rotation.y = (b.rotDeg !== undefined)
-      ? (b.rotDeg * Math.PI / 180)
-      : (b.rot || 0) * (Math.PI / 2);
+    if (b.rx !== undefined || b.ry !== undefined || b.rz !== undefined) {
+      group.rotation.order = 'ZYX';
+      group.rotation.set(
+        ((b.rx || 0) * Math.PI) / 180,
+        ((b.ry || 0) * Math.PI) / 180,
+        ((b.rz || 0) * Math.PI) / 180
+      );
+    } else {
+      group.rotation.y = (b.rotDeg !== undefined)
+        ? (b.rotDeg * Math.PI / 180)
+        : (b.rot || 0) * (Math.PI / 2);
+    }
     const basePos = new THREE.Vector3(b.x * STUD, b.y * PLATE, b.z * STUD);
     group.position.copy(basePos);
 
@@ -866,14 +1252,23 @@ export class LegoEngine {
     for (const entry of this.brickEntries) {
       if (entry.data.step === stepNum) {
         const p = PARTS[entry.data.part];
-        const isRot = ((entry.data.rot || 0) % 2) === 1;
-        const w = (isRot ? p.d : p.w) * STUD;
-        const d = (isRot ? p.w : p.d) * STUD;
-        const h = p.h * PLATE;
-        const bmin = new THREE.Vector3(entry.basePos.x - w / 2, entry.basePos.y, entry.basePos.z - d / 2);
-        const bmax = new THREE.Vector3(entry.basePos.x + w / 2, entry.basePos.y + h, entry.basePos.z + d / 2);
-        box.expandByPoint(bmin);
-        box.expandByPoint(bmax);
+        if (entry.kind === 'mesh' && (p.centerOrigin || entry.data.rx !== undefined || entry.data.ry !== undefined || entry.data.rz !== undefined)) {
+          const prevY = entry.mesh.position.y;
+          entry.mesh.position.y = entry.basePos.y;
+          entry.mesh.updateMatrixWorld(true);
+          box.expandByObject(entry.mesh);
+          entry.mesh.position.y = prevY;
+          entry.mesh.updateMatrixWorld(true);
+        } else {
+          const isRot = ((entry.data.rot || 0) % 2) === 1;
+          const w = (isRot ? p.d : p.w) * STUD;
+          const d = (isRot ? p.w : p.d) * STUD;
+          const h = p.h * PLATE;
+          const bmin = new THREE.Vector3(entry.basePos.x - w / 2, entry.basePos.y, entry.basePos.z - d / 2);
+          const bmax = new THREE.Vector3(entry.basePos.x + w / 2, entry.basePos.y + h, entry.basePos.z + d / 2);
+          box.expandByPoint(bmin);
+          box.expandByPoint(bmax);
+        }
         found = true;
       }
     }

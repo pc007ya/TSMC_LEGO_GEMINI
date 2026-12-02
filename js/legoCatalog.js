@@ -23,8 +23,12 @@ export const COLORS = {
   BRIGHT_GREEN:      { id: '37',  name: 'Bright Green',      zh: '鮮綠',       hex: '#1D8F44', roughness: 0.26, metalness: 0.02 },
   DARK_GREEN:        { id: '141', name: 'Dark Green',        zh: '深松綠',     hex: '#184A32', roughness: 0.28, metalness: 0.02 },
   LIME:              { id: '119', name: 'Lime',              zh: '嫩芽綠',     hex: '#9FC33A', roughness: 0.24, metalness: 0.02 },
-  FLAT_SILVER:       { id: '315', name: 'Flat Silver',       zh: '金屬銀',     hex: '#92989F', roughness: 0.22, metalness: 0.68 },
+  FLAT_SILVER:       { id: '315', name: 'Flat Silver',       zh: '金屬銀',     hex: '#BCC4CC', roughness: 0.28, metalness: 0.24 },
+  TITANIUM_METALLIC: { id: '87',  name: 'Titanium Metallic', zh: '鈦金屬深灰', hex: '#687079', roughness: 0.32, metalness: 0.22 },
+  RUBBER_BLACK:      { id: '256', name: 'Rubber Black',      zh: '霧黑橡膠',   hex: '#1B1E22', roughness: 0.62, metalness: 0.03 },
+  ORANGE:            { id: '25',  name: 'Orange',            zh: '亮橘',       hex: '#FE8A18', roughness: 0.24, metalness: 0.02 },
   PEARL_GOLD:        { id: '297', name: 'Pearl Gold',        zh: '珍珠金',     hex: '#C8A35A', roughness: 0.24, metalness: 0.58 },
+  TRANS_RED:         { id: '36',  name: 'Trans-Red',         zh: '透亮尾燈紅', hex: '#E01A1A', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.84 },
   TRANS_LIGHT_BLUE:  { id: '42',  name: 'Trans-Light Blue',  zh: '透亮水藍',   hex: '#3AC5ED', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.68 },
   TRANS_MEDIUM_BLUE: { id: '43',  name: 'Trans-Medium Blue', zh: '透海藍',     hex: '#0D8ECF', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.78 },
   TRANS_DARK_BLUE:   { id: '33',  name: 'Trans-Dark Blue',   zh: '透深寶藍',   hex: '#0952BD', roughness: 0.06, metalness: 0.10, transparent: true, opacity: 0.80 },
@@ -122,7 +126,32 @@ export const PARTS = {
   slope_ticec_2x2:     { partId: '3039pr03',  name: 'Slope 2 x 2 (臺中國際會展中心 銘牌)',    zh: '2×2 斜面印刷磚 (臺中國際會展中心)', w: 2, d: 2, h: 3, shape: 'slope', studs: false, print: 'TICEC_PLAQUE' },
   slope_tgm_2x2:       { partId: '3039pr04',  name: 'Slope 2 x 2 (臺中綠美圖 銘牌)',          zh: '2×2 斜面印刷磚 (臺中綠美圖)',      w: 2, d: 2, h: 3, shape: 'slope', studs: false, print: 'TGM_PLAQUE' },
   slope_tch_2x2:       { partId: '3039pr05',  name: 'Slope 2 x 2 (臺中市政府 銘牌)',          zh: '2×2 斜面印刷磚 (臺中市政府)',      w: 2, d: 2, h: 3, shape: 'slope', studs: false, print: 'TCH_PLAQUE' },
-  slope_dji_2x2:       { partId: '3039pr06',  name: 'Slope 2 x 2 (大疆天空之城 銘牌)',        zh: '2×2 斜面印刷磚 (大疆天空之城)',    w: 2, d: 2, h: 3, shape: 'slope', studs: false, print: 'DJI_PLAQUE' }
+  slope_dji_2x2:       { partId: '3039pr06',  name: 'Slope 2 x 2 (大疆天空之城 銘牌)',        zh: '2×2 斜面印刷磚 (大疆天空之城)',    w: 2, d: 2, h: 3, shape: 'slope', studs: false, print: 'DJI_PLAQUE' },
+
+  // LEGO Icons #11380 Road Bike Dedicated Elements (Verified from Official Manual 6650287.pdf)
+  bike_tyre_241:       { partId: '7970',    name: 'Tyre 241 x 12 Road Bike',                  zh: '241×12 公路車巨型橡膠外胎 (7970)', w: 30, d: 2,  h: 75, shape: 'bike_tyre',    studs: false, centerOrigin: true },
+  bike_rim_seg:        { partId: '7978',    name: 'Wheel 224 x 12 Aero Rim Segment',          zh: '224×12 破風輪圈弧段 (7978)',       w: 7,  d: 2,  h: 7,  shape: 'bike_rim_seg', studs: false, centerOrigin: true },
+  bike_spoke_11:       { partId: '7967',    name: 'Technic Link 1 x 11 x 2 Angled Spoke',     zh: '1×11×2 雙彎張力輪輻連桿 (7967)',   w: 10, d: 1,  h: 1,  shape: 'bike_spoke',   studs: false, centerOrigin: true },
+  disc_rotor_6x6:      { partId: '6285654', name: 'Technic Disc Brake Rotor',                 zh: '公路車通風碟煞盤',                 w: 5,  d: 1,  h: 13, shape: 'disc_rotor',   studs: false, centerOrigin: true },
+  gear_64t:            { partId: '7861',    name: 'Technic Gear 64 Tooth Spur Chainring',     zh: '64齒大型大盤齒輪 (7861)',          w: 8,  d: 1,  h: 20, shape: 'gear_64t',     studs: false, centerOrigin: true },
+  gear_20t_ratchet:    { partId: '7161',    name: 'Technic Gear 20 Tooth Freewheel Ratchet',  zh: '20齒單向棘輪飛輪 (7161)',          w: 3,  d: 1,  h: 7,  shape: 'gear_20t',     studs: false, centerOrigin: true },
+  chain_link_1x1:      { partId: '14696',   name: 'Technic Link Reinforced Beveled (Chain)',  zh: '金屬銀強化傳動鏈條目 (14696)',     w: 1,  d: 1,  h: 1,  shape: 'chain_link',   studs: false, centerOrigin: true },
+  technic_beam_15:     { partId: '32278',   name: 'Technic Liftarm Thick 1 x 15',             zh: '1×15 科技厚連桿',                  w: 15, d: 1,  h: 2,  shape: 'aero_beam',    studs: false, centerOrigin: true },
+  technic_beam_11:     { partId: '32525',   name: 'Technic Liftarm Thick 1 x 11',             zh: '1×11 科技厚連桿',                  w: 11, d: 1,  h: 2,  shape: 'aero_beam',    studs: false, centerOrigin: true },
+  technic_beam_7:      { partId: '32524',   name: 'Technic Liftarm Thick 1 x 7',              zh: '1×7 科技厚連桿',                   w: 7,  d: 1,  h: 2,  shape: 'aero_beam',    studs: false, centerOrigin: true },
+  technic_beam_5:      { partId: '32316',   name: 'Technic Liftarm Thick 1 x 5',              zh: '1×5 科技厚連桿',                   w: 5,  d: 1,  h: 2,  shape: 'aero_beam',    studs: false, centerOrigin: true },
+  technic_beam_3:      { partId: '32523',   name: 'Technic Liftarm Thick 1 x 3',              zh: '1×3 科技厚連桿',                   w: 3,  d: 1,  h: 2,  shape: 'aero_beam',    studs: false, centerOrigin: true },
+  aero_tube_4:         { partId: '79756',   name: 'Brick Curved 1 x 4 x 2/3 Double No Studs', zh: '1×4 雙側流線破風車架磚 (79756)',   w: 4,  d: 2,  h: 3,  shape: 'aero_beam',    studs: false, centerOrigin: true },
+  aero_plate_1x3:      { partId: '77850',   name: 'Plate Special 1 x 3 Rounded Open Studs',   zh: '1×3 圓端流線連接板 (77850)',       w: 3,  d: 1,  h: 1,  shape: 'aero_beam',    studs: false, centerOrigin: true },
+  aero_tile_1x4:       { partId: '2431a',   name: 'Tile 1 x 4 Smooth Frame Cladding',         zh: '1×4 車架平滑飾板 (2431)',          w: 4,  d: 1,  h: 1,  shape: 'aero_beam',    studs: false, centerOrigin: true },
+  aero_tile_1x2:       { partId: '3069ba',  name: 'Tile 1 x 2 Smooth Frame Cladding',         zh: '1×2 車架平滑飾板 (3069b)',         w: 2,  d: 1,  h: 1,  shape: 'aero_beam',    studs: false, centerOrigin: true },
+  technic_pin:         { partId: '2780',    name: 'Technic Pin with Friction Ridges',         zh: '科技摩擦插銷 (2780)',              w: 1,  d: 1,  h: 2,  shape: 'technic_pin',  studs: false, centerOrigin: true },
+  technic_axle_4:      { partId: '3705',    name: 'Technic Axle 4L',                          zh: '4L 科技十字軸 (3705)',             w: 4,  d: 1,  h: 1,  shape: 'technic_pin',  studs: false, centerOrigin: true },
+  macaroni_3x3:        { partId: '79393',   name: 'Tile 3 x 3 Curved Macaroni (Derailleur)',  zh: '3×3 彎月弧形前變速導板 (79393)',   w: 3,  d: 3,  h: 1,  shape: 'macaroni_arc', studs: false, centerOrigin: true },
+  drop_bar_hook:       { partId: '6535446', name: 'Bar Curved Drop Handlebar Bend',           zh: '公路車彎把下把位彎管',             w: 5,  d: 1,  h: 12, shape: 'drop_hook',    studs: false, centerOrigin: true },
+  water_bottle_body:   { partId: '6473422', name: 'Cylinder 3 x 3 Cycling Water Bottle',      zh: '可拆卸運動水壺瓶身 (6473422)',     w: 4,  d: 3,  h: 7,  shape: 'water_bottle', studs: false, centerOrigin: true },
+  bottle_cap_shifter:  { partId: '3584',    name: 'Gear Shifter Dome (Bottle Cap)',           zh: '運動水壺吸嘴蓋 (3584)',            w: 2,  d: 2,  h: 5,  shape: 'bottle_cap',   studs: false, centerOrigin: true },
+  stand_roller_wheel:  { partId: '4617848', name: 'Wheel & Rubber Roller (Display Stand)',    zh: '訓練展示架防滑滾輪',               w: 2,  d: 2,  h: 5,  shape: 'stand_roller', studs: false, centerOrigin: true }
 };
 
 export function brick(part, color, x, y, z, rot = 0, bag = 1, step = 1) {

@@ -256,7 +256,8 @@ export class UIController {
         set07_ticec: 'docs/SET07_21041_TAICHUNG_EXPO.ldr',
         set08_green_museumbrary: 'docs/SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY.ldr',
         set09_taichung_cityhall: 'docs/SET09_21043_TAICHUNG_CITY_HALL.ldr',
-        set10_dji_sky_city: 'docs/SET10_21044_DJI_SKY_CITY.ldr'
+        set10_dji_sky_city: 'docs/SET10_21044_DJI_SKY_CITY.ldr',
+        set11_road_bike: 'docs/SET11_11380_ROAD_BIKE.ldr'
       };
       const href = ldrMap[this.currentSet.id];
       if (!href) return;
@@ -273,7 +274,13 @@ export class UIController {
         set02_jasm: 'SET02_21036_JASM_BOM.csv',
         set03_arizona: 'SET03_21037_ARIZONA_BOM.csv',
         set04_morris: 'SET04_21038_MORRIS_BOM.csv',
-        set05_rd: 'SET05_21039_RD_BOM.csv'
+        set05_rd: 'SET05_21039_RD_BOM.csv',
+        set06_ntt: 'SET06_21040_TAICHUNG_OPERA_BOM.csv',
+        set07_ticec: 'SET07_21041_TAICHUNG_EXPO_BOM.csv',
+        set08_green_museumbrary: 'SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY_BOM.csv',
+        set09_taichung_cityhall: 'SET09_21043_TAICHUNG_CITY_HALL_BOM.csv',
+        set10_dji_sky_city: 'SET10_21044_DJI_SKY_CITY_BOM.csv',
+        set11_road_bike: 'SET11_11380_ROAD_BIKE_BOM.csv'
       };
       const filename = files[this.currentSet.id];
       if (!filename) return;
@@ -651,7 +658,7 @@ export class UIController {
       this.el.milestoneBanner.classList.remove('hidden');
       this.el.milestoneEmoji.textContent = '🏆';
       this.el.milestoneTitle.textContent = `恭喜完成 ${this.currentSet.name}！`;
-      this.el.milestoneSub.textContent = `4 包零件共 ${this.currentSet.bricks.length} 塊積木已全部精準組裝。`;
+      this.el.milestoneSub.textContent = `${this.currentSet.bags.length} 包零件共 ${this.currentSet.bricks.length} 塊積木已全部精準組裝。`;
       this.el.btnNextBagAction.textContent = '✨ 進入 3D 典藏展示';
     } else if (bagCompleted) {
       this.el.milestoneBanner.classList.remove('hidden');
