@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>提案分析｜2020–2026 樂高母公司財報與建築・交通工具積木策略報告</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #F4F6FA;
+      --card: #FFFFFF;
+      --foreground: #14181F;
+      --muted-foreground: #5B6472;
+      --placeholder: #8B95A5;
+      --border: #DCE2EB;
+      --primary: #C91A09;
+      --primary-foreground: #FFFFFF;
+      --link: #006CB7;
+      --success: #15803D;
+      --warning: #D97706;
+      --error: #DC2626;
+      --chart-1: #006CB7;
+      --chart-2: #C91A09;
+      --chart-3: #10B981;
+      --chart-4: #F59E0B;
+      --chart-5: #8B5CF6;
+      --chart-6: #64748B;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .pill-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { height: 6px; width: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    .chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Floating Tooltip -->
+  <div id="global-tooltip" class="chart-tooltip bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs shadow-lg max-w-xs"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+            <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]">6 年深度產業研究</span>
+            <span class="px-2.5 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">2020 – H1 2026 實績</span>
+            <span class="px-2.5 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">建築類 × 交通工具類 (含 11380)</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+            樂高母公司 2020–2026 財報全景與建築・交通工具積木策略報告
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            內含動態可篩選「年份 × 區域」營收長條圖、「各產品類別」年度營收折線圖、44 款建築與交通工具重點盒組（含 11380 公路自行車專題），以及定價與毛利結構模擬。
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 shrink-0 text-right">
+          <div class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-xs text-[var(--muted-foreground)]">2025 全年營收</div>
+            <div class="text-base sm:text-lg font-bold tabular-nums text-[var(--foreground)]">DKK 83.5B</div>
+            <div class="text-xs text-[var(--success)]">+12% YoY</div>
+          </div>
+          <div class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-xs text-[var(--muted-foreground)]">H1 2026 營收</div>
+            <div class="text-base sm:text-lg font-bold tabular-nums text-[var(--foreground)]">DKK 41.9B</div>
+            <div class="text-xs text-[var(--success)]">+21% YoY</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Navigation -->
+      <nav aria-label="報告分頁導覽" class="mt-5 pt-4 border-t border-[var(--border)] flex gap-2 overflow-x-auto whitespace-nowrap pb-1">
+        <button data-tab="exec" class="tab-btn active px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border border-[var(--border)] transition-colors cursor-pointer">
+          1. 一頁式簡報大綱
+        </button>
+        <button data-tab="financials" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
+          2. 財報總覽與區域長條圖
+        </button>
+        <button data-tab="categories" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
+          3. 產品類別折線圖與區域動能
+        </button>
+        <button data-tab="sets" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
+          4. 建築與交通工具清單 (44款・含11380)
+        </button>
+        <button data-tab="pricing" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
+          5. 定價與毛利結構分析
+        </button>
+        <button data-tab="sources" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
+          6. 資料來源與方法論
+        </button>
+      </nav>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: EXECUTIVE SUMMARY -->
+    <!-- ========================================================= -->
+    <section id="tab-exec" class="tab-panel active space-y-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">2020–2025 營收複合成長</div>
+          <div class="text-2xl font-bold tabular-nums mt-1 text-[var(--foreground)]">+13.9% <span class="text-xs font-normal text-[var(--muted-foreground)]">CAGR</span></div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">DKK 43.7B → 83.5B (+91.3%)</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">2025 營業利益 / 淨利</div>
+          <div class="text-2xl font-bold tabular-nums mt-1 text-[var(--foreground)]">22.0B / 16.7B</div>
+          <div class="text-xs text-[var(--success)] mt-1">營業利益率 26.4% · ROE 36.7%</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">2025 區域成長分化</div>
+          <div class="text-2xl font-bold tabular-nums mt-1 text-[var(--foreground)]">EMEA +20.3%</div>
+          <div class="text-xs text-[var(--warning)] mt-1">APAC 佔比 11.5% · 僅貢獻 2.7% 增量</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">2026 兩大焦點新品</div>
+          <div class="text-xl font-bold tabular-nums mt-1 text-[var(--foreground)]">21065 &amp; 11380</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">聖家堂 12,060片 · 公路車 1,015片</div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-lg font-bold text-[var(--foreground)]">一頁式簡報大綱（Executive Summary）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">2020–H1 2026 母公司財報、區域版圖、建築與交通工具產品策略核心濃縮</p>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">截至 2026 年 12 月實績</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">01 · 母公司財務與零負債護城河</span>
+              <span class="text-xs font-mono text-[var(--success)]">H1 2026 +21%</span>
+            </div>
+            <h3 class="text-sm font-bold text-[var(--foreground)]">六年營收近倍增，2025 淨利創 DKK 16.7B 新高</h3>
+            <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong class="text-[var(--foreground)]">股權重組</strong>：2025 年 KIRKBI A/S 設立全資子公司 LEGO Holding A/S 持有 The LEGO Group 75%（LEGO Foundation 持 25%）；KIRKBI 2025 年稅前淨利 DKK 22.6B、總資產 DKK 189B。</li>
+              <li><strong class="text-[var(--foreground)]">獲利領跑全業</strong>：2025 年毛利率 67.8%、營益率 26.4%，大幅甩開 Mattel (調整後 11.6%) 與 Hasbro 玩具部 (4.6%)；期末零借款，自由現金流 DKK 10.8B。</li>
+              <li><strong class="text-[var(--foreground)]">2026 加速成長</strong>：H1 2026 營收 DKK 41.9B (+21%，固定匯率 +26%)、淨利 DKK 8.6B (+32%)，並斥資 DKK 1.9B 收購 29 座 Discovery Centres。</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">02 · 區域結構與在地化供應鏈</span>
+              <span class="text-xs font-mono text-[var(--warning)]">歐美主導 · 亞太重整</span>
+            </div>
+            <h3 class="text-sm font-bold text-[var(--foreground)]">EMEA 與美洲撐起近 9 成營收，越南廠啟用重啟亞太佈局</h3>
+            <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong class="text-[var(--foreground)]">區域分化</strong>：2025 年 EMEA 商品銷售年增 +20.3%、美洲穩健擴張；亞太（含中國）佔商品銷售 11.5%，僅貢獻 2.7% 增量，受中國消費放緩與布魯可 (Bloks) 低價積木競爭影響。</li>
+              <li><strong class="text-[var(--foreground)]">抗關稅六廠佈局</strong>：丹麥、匈牙利、捷克、墨西哥、中國與 2025 年 4 月啟用的越南廠，加上 2027 年美國維吉尼亞廠，實現近市場供貨。</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">03 · 建築與交通工具雙引擎演進</span>
+              <span class="text-xs font-mono text-[var(--foreground)]">18+ 成人市場主導</span>
+            </div>
+            <h3 class="text-sm font-bold text-[var(--foreground)]">建築邁向破萬片殿堂級，交通工具憑 F1 與無授權單車 (11380) 破圈</h3>
+            <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong class="text-[var(--foreground)]">建築類極致化</strong>：從 2020 天際線 ($59.99) 演進至 2024 巴黎聖母院 (4,383片, $0.052/片) 與 2026 聖家堂 (12,060片, $799.99)，街景系列則穩步上調至 $249.99。</li>
+              <li><strong class="text-[var(--foreground)]">交通工具類雙軌突破</strong>：一方面靠 F1 全面合作推升 Speed Champions 與 Technic 1:8 賽車擠進 H1 2026 前五大暢銷主題；另一方面 2026 年 6 月推出 <strong class="text-[var(--primary)]">11380 Road Bike (1,015片, $129.99)</strong>，刻意採「無外部車廠授權」策略，免付 IP 權利金且避免單車族品牌情結。</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">04 · 定價權與毛利差異</span>
+              <span class="text-xs font-mono text-[var(--success)]">IP 權利金為關鍵分水嶺</span>
+            </div>
+            <h3 class="text-sm font-bold text-[var(--foreground)]">建築與無授權載具毛利居冠，授權超跑靠高單片價轉嫁權利金</h3>
+            <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong class="text-[var(--foreground)]">單片價對比</strong>：建築類單片價集中於 $0.052–$0.095（大量微縮零件、零外部 IP）；授權交通工具（Technic 超跑/F1）單片價高達 $0.110–$0.169，用以吸收車廠授權費與大型特殊輪胎/面板模具成本。</li>
+              <li><strong class="text-[var(--foreground)]">11380 啟示</strong>：11380 公路車雖定價 $0.128/片（含新開模窄版橡膠車胎與鏈條飛輪件），但免除外部車廠權利金，推估毛利率比同價位授權車款高出 6–10 個百分點。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: FINANCIALS + DYNAMIC YEAR x REGION BAR CHART -->
+    <!-- ========================================================= -->
+    <section id="tab-financials" class="tab-panel space-y-5">
+      <!-- Dynamic Filterable Bar Chart: Revenue by Year & Region -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-[var(--foreground)]">動態可篩選長條圖：樂高營收拆解（年份 × 區域，bDKK）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              自由勾選年份與區域，或切換「堆疊」與「分組」模式；滑鼠移至長條可檢視精確金額、佔比與年增率。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-[var(--muted-foreground)]">模式：</span>
+            <button id="bar-mode-stacked" class="pill-btn active px-2.5 py-1 rounded-md border border-[var(--border)] cursor-pointer">堆疊長條</button>
+            <button id="bar-mode-grouped" class="pill-btn px-2.5 py-1 rounded-md border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">區域分組</button>
+          </div>
+        </div>
+
+        <!-- Interactive Filter Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs">
+          <div class="space-y-1.5">
+            <div class="font-semibold text-[var(--muted-foreground)]">篩選區域（可複選）：</div>
+            <div class="flex flex-wrap gap-3">
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" class="reg-check accent-[var(--primary)]" value="emea" checked />
+                <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:var(--chart-1)"></span>
+                <span>EMEA (歐洲/中東/非洲)</span>
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" class="reg-check accent-[var(--primary)]" value="americas" checked />
+                <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:var(--chart-2)"></span>
+                <span>Americas (美洲)</span>
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" class="reg-check accent-[var(--primary)]" value="apac" checked />
+                <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:var(--chart-3)"></span>
+                <span>Asia &amp; Pacific (亞太與中國)</span>
+              </label>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-[var(--muted-foreground)]">篩選年份（可複選）：</span>
+              <button id="yr-select-all" class="text-[var(--link)] hover:underline cursor-pointer">全選 / 重置</button>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="yr-check accent-[var(--primary)]" value="2020" checked />2020</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="yr-check accent-[var(--primary)]" value="2021" checked />2021</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="yr-check accent-[var(--primary)]" value="2022" checked />2022</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="yr-check accent-[var(--primary)]" value="2023" checked />2023</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="yr-check accent-[var(--primary)]" value="2024" checked />2024</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="yr-check accent-[var(--primary)]" value="2025" checked />2025</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="yr-check accent-[var(--primary)]" value="H1 2026*" checked />H1 2026*</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic KPI Readout for Selected Filters -->
+        <div id="regional-bar-kpi" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs tabular-nums"></div>
+
+        <!-- SVG Container -->
+        <div id="regional-bar-chart" class="w-full overflow-x-auto"></div>
+
+        <p class="text-xs text-[var(--muted-foreground)]">
+          口徑說明：各年度總營收為樂高官方年報實績（2020: 43.7B → 2025: 83.5B，H1 2026: 41.9B）；三大區域金額係錨定官方揭露之 2025 區域商品銷售佔比與增速（EMEA +20.3%、APAC 佔 11.5% / +2.7% / +DKK 248M）及 2021 區域增速（Americas +34.7%、APAC +26%、EMEA +20%）建構之歷年拆解序列。
+        </p>
+      </div>
+
+      <!-- Ownership Governance Box -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5">
+        <h2 class="text-base font-bold text-[var(--foreground)] mb-3">樂高母公司股權與治理架構（2025 重組後最新版）</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold text-[var(--primary)] mb-1">KIRKBI A/S（最終母公司）</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Kirk Kristiansen 家族第四代掌舵。2025 年合併營收 <strong class="text-[var(--foreground)]">DKK 86.4B</strong>、稅前淨利 <strong class="text-[var(--foreground)]">DKK 22.6B</strong>、淨利 <strong class="text-[var(--foreground)]">DKK 16.9B</strong>、總資產 <strong class="text-[var(--foreground)]">DKK 189B</strong>、股東權益 <strong class="text-[var(--foreground)]">DKK 151.9B</strong>。
+            </p>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold text-[var(--primary)] mb-1">LEGO Holding A/S（持有 75%）</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              2025 年由原 LEGO Juris A/S 更名並整合所有樂高品牌股權，由 KIRKBI 100% 持有。2025 年 The LEGO Group 向其支付 <strong class="text-[var(--foreground)]">DKK 3.0B</strong> 商標權利金（佔營收 3.5%，+11% YoY）。
+            </p>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold text-[var(--primary)] mb-1">LEGO Foundation（持有 25%）</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              透過 LEGO Foundation Investments A/S 持有 25% 股權。2025 年認列樂高集團獲利份額 <strong class="text-[var(--foreground)]">DKK 4.18B</strong>，承諾捐贈全球兒童遊戲教育專案 <strong class="text-[var(--foreground)]">DKK 1.7B</strong>。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Financial Highlights Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5">
+        <h2 class="text-base font-bold text-[var(--foreground)] mb-1">The LEGO Group 歷年核心財報明細表 (2020–H1 2026)</h2>
+        <p class="text-xs text-[var(--muted-foreground)] mb-4">單位：十億丹麥克朗 (bDKK)，資料來源：The LEGO Group 官方年報與 H1 2026 財報新聞稿</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-right border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 px-3 text-left font-semibold">財務指標</th>
+                <th class="py-2.5 px-3 font-semibold">2020</th>
+                <th class="py-2.5 px-3 font-semibold">2021</th>
+                <th class="py-2.5 px-3 font-semibold">2022</th>
+                <th class="py-2.5 px-3 font-semibold">2023</th>
+                <th class="py-2.5 px-3 font-semibold">2024</th>
+                <th class="py-2.5 px-3 font-semibold text-[var(--primary)]">2025</th>
+                <th class="py-2.5 px-3 font-semibold text-[var(--primary)]">H1 2026*</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)] tabular-nums">
+              <tr class="font-semibold">
+                <td class="py-2.5 px-3 text-left">營收 Revenue (bDKK)</td>
+                <td class="py-2.5 px-3">43.7</td>
+                <td class="py-2.5 px-3">55.3</td>
+                <td class="py-2.5 px-3">64.6</td>
+                <td class="py-2.5 px-3">65.9</td>
+                <td class="py-2.5 px-3">74.3</td>
+                <td class="py-2.5 px-3 text-[var(--primary)]">83.5</td>
+                <td class="py-2.5 px-3 text-[var(--primary)]">41.9</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 text-left text-[var(--muted-foreground)]">營收年增率 (帳面 / 固定匯率)</td>
+                <td class="py-2.5 px-3">+13% / +16%</td>
+                <td class="py-2.5 px-3">+27% / +28%</td>
+                <td class="py-2.5 px-3">+17% / +11%</td>
+                <td class="py-2.5 px-3">+2% / +3%</td>
+                <td class="py-2.5 px-3">+13% / +14%</td>
+                <td class="py-2.5 px-3">+12% / +14%</td>
+                <td class="py-2.5 px-3 text-[var(--success)]">+21% / +26%</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 text-left text-[var(--muted-foreground)]">終端消費者銷售成長</td>
+                <td class="py-2.5 px-3">+21%</td>
+                <td class="py-2.5 px-3">+22%</td>
+                <td class="py-2.5 px-3">+12%</td>
+                <td class="py-2.5 px-3">+4%</td>
+                <td class="py-2.5 px-3">+12%</td>
+                <td class="py-2.5 px-3">+16%</td>
+                <td class="py-2.5 px-3 text-[var(--success)]">+22%</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 text-left">毛利率 Gross Margin (%)</td>
+                <td class="py-2.5 px-3">69.7%</td>
+                <td class="py-2.5 px-3">69.6%</td>
+                <td class="py-2.5 px-3">68.8%</td>
+                <td class="py-2.5 px-3">68.1%</td>
+                <td class="py-2.5 px-3">68.3%</td>
+                <td class="py-2.5 px-3 font-semibold">67.8%</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">未揭露</td>
+              </tr>
+              <tr class="font-semibold">
+                <td class="py-2.5 px-3 text-left">營業利益 Operating Profit (bDKK)</td>
+                <td class="py-2.5 px-3">12.9</td>
+                <td class="py-2.5 px-3">17.0</td>
+                <td class="py-2.5 px-3">17.9</td>
+                <td class="py-2.5 px-3">17.1</td>
+                <td class="py-2.5 px-3">18.7</td>
+                <td class="py-2.5 px-3 text-[var(--primary)]">22.0</td>
+                <td class="py-2.5 px-3 text-[var(--primary)]">10.9</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 text-left text-[var(--muted-foreground)]">營業利益率 Operating Margin (%)</td>
+                <td class="py-2.5 px-3">29.6%</td>
+                <td class="py-2.5 px-3">30.8%</td>
+                <td class="py-2.5 px-3">27.7%</td>
+                <td class="py-2.5 px-3">26.0%</td>
+                <td class="py-2.5 px-3">25.2%</td>
+                <td class="py-2.5 px-3">26.4%</td>
+                <td class="py-2.5 px-3">26.0%</td>
+              </tr>
+              <tr class="font-semibold">
+                <td class="py-2.5 px-3 text-left">稅後淨利 Net Profit (bDKK)</td>
+                <td class="py-2.5 px-3">9.9</td>
+                <td class="py-2.5 px-3">13.3</td>
+                <td class="py-2.5 px-3">13.8</td>
+                <td class="py-2.5 px-3">13.1</td>
+                <td class="py-2.5 px-3">13.8</td>
+                <td class="py-2.5 px-3 text-[var(--primary)]">16.7</td>
+                <td class="py-2.5 px-3 text-[var(--primary)]">8.6</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 text-left text-[var(--muted-foreground)]">營業現金流 / 自由現金流 (bDKK)</td>
+                <td class="py-2.5 px-3">13.4 / 11.5</td>
+                <td class="py-2.5 px-3">16.0 / 12.9</td>
+                <td class="py-2.5 px-3">15.3 / 9.3</td>
+                <td class="py-2.5 px-3">15.4 / 6.9</td>
+                <td class="py-2.5 px-3">19.2 / 10.2</td>
+                <td class="py-2.5 px-3">19.9 / 10.8</td>
+                <td class="py-2.5 px-3">8.6 / 2.1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Competitive Benchmark -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5">
+        <h2 class="text-base font-bold text-[var(--foreground)] mb-3">2025 全球玩具巨頭財務對標（LEGO vs. Mattel / Hasbro / 布魯可）</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 px-3">企業</th>
+                <th class="py-2 px-3 text-right">2025 營收</th>
+                <th class="py-2 px-3 text-right">2025 年增率</th>
+                <th class="py-2 px-3 text-right">毛利率</th>
+                <th class="py-2 px-3 text-right">營業利益率</th>
+                <th class="py-2 px-3">商業模式定位</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)] tabular-nums">
+              <tr class="font-semibold">
+                <td class="py-2.5 px-3 text-[var(--primary)]">The LEGO Group</td>
+                <td class="py-2.5 px-3 text-right">~$12.6B (DKK 83.5B)</td>
+                <td class="py-2.5 px-3 text-right text-[var(--success)]">+12%</td>
+                <td class="py-2.5 px-3 text-right">67.8%</td>
+                <td class="py-2.5 px-3 text-right">26.4%</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)] font-normal">自有積木系統 + 原創/授權雙軌 + 區域自建工廠</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3">Mattel</td>
+                <td class="py-2.5 px-3 text-right">$5.35B</td>
+                <td class="py-2.5 px-3 text-right text-[var(--error)]">-1%</td>
+                <td class="py-2.5 px-3 text-right">48.7%</td>
+                <td class="py-2.5 px-3 text-right">11.6% (調整後)</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Barbie/Hot Wheels 自有品牌 + 外部授權</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3">Hasbro</td>
+                <td class="py-2.5 px-3 text-right">$4.70B</td>
+                <td class="py-2.5 px-3 text-right text-[var(--success)]">+14%</td>
+                <td class="py-2.5 px-3 text-right">—</td>
+                <td class="py-2.5 px-3 text-right">24.2% (玩具部 4.6%)</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">遊戲部門主導獲利，傳統玩具利潤低</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3">Bloks Group (布魯可)</td>
+                <td class="py-2.5 px-3 text-right">~$0.41B (RMB 2.91B)</td>
+                <td class="py-2.5 px-3 text-right text-[var(--success)]">+30%</td>
+                <td class="py-2.5 px-3 text-right">46.8%</td>
+                <td class="py-2.5 px-3 text-right">23.2% (調整後淨利率)</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">低價授權積木人偶，H1 2026 年增 +32.7%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: CATEGORY REVENUE LINE CHART & REGIONAL DYNAMICS -->
+    <!-- ========================================================= -->
+    <section id="tab-categories" class="tab-panel space-y-5">
+      <!-- Category Revenue Line Chart (X=Year, Y=Revenue) -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-[var(--foreground)]">各產品類別年度營收折線圖（X 軸：年份 ｜ Y 軸：營收 bDKK）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              比較六大產品類別（含建築類與交通工具類）在 2020–2026 的成長軌跡；可點擊類別開關獨立聚焦，並切換是否納入 2026E 年化推估。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button id="line-mode-dkk" class="pill-btn active px-2.5 py-1 rounded-md border border-[var(--border)] cursor-pointer">營收金額 (bDKK)</button>
+            <button id="line-mode-pct" class="pill-btn px-2.5 py-1 rounded-md border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">營收佔比 (%)</button>
+            <label class="flex items-center gap-1.5 ml-1 px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+              <input id="line-inc-2026" type="checkbox" class="accent-[var(--primary)]" checked />
+              <span>含 2026E (依 H1 +21% 年化)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Category Toggles -->
+        <div id="cat-toggles" class="flex flex-wrap gap-2 text-xs p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]"></div>
+
+        <!-- SVG Line Chart -->
+        <div id="category-line-chart" class="w-full overflow-x-auto"></div>
+
+        <p class="text-xs text-[var(--muted-foreground)]">
+          透明註記：樂高官方財報不單獨揭露各主題營收金額。本折線圖總和嚴格錨定官方集團營收（2020: 43.7B → 2025: 83.5B；2026E 虛線段依官方 H1 2026 年增 +21% 推算為 ~101.0B），各類別佔比係綜合官方歷年前五大暢銷主題名次、SKU 數量（734 → 868）、授權權利金支出（2025 年 DKK 6.8B / 8.1%）與 Circana 成人消費佔比（55%）建立之結構推估模型。
+        </p>
+      </div>
+
+      <!-- Regional Growth Dynamics Summary -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <h2 class="text-base font-bold text-[var(--foreground)]">五大商業市場動能與供應鏈佈局總覽 (2020–H1 2026)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm text-[var(--foreground)]">EMEA (西歐 + CEEMEA)</span>
+              <span class="font-mono text-[var(--success)]">2025 +20.3%</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              2025 成長最強引擎。西歐 18+ 成人收藏與 F1 聯名熱銷；CEEMEA 維持高雙位數擴張。比利時新配送中心 (2024/06) 與匈牙利廠擴產 +30% 支撐高周轉。
+            </p>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm text-[var(--foreground)]">Americas (北美 + 拉美)</span>
+              <span class="font-mono text-[var(--success)]">成人佔比 55%</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              穿越 2023 低谷的主力支撐。波士頓美洲總部 (800人) 啟用，墨西哥蒙特雷廠供應美國避開關稅衝擊，美國維吉尼亞碳中和工廠 (投資逾 US$15 億) 將於 2027 投產。
+            </p>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm text-[var(--foreground)]">Asia Pacific &amp; China</span>
+              <span class="font-mono text-[var(--warning)]">2025 +2.7%</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              2025 亞太佔商品銷售 11.5%、僅貢獻 2.7% 增量（中國放緩 + 布魯可低價分流）。2025 年 4 月越南第六廠與 9 月配送中心啟用，2026 年起直供印度與印尼，H1 2026 亞太已重拾動能。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Themes Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5">
+        <h2 class="text-base font-bold text-[var(--foreground)] mb-3">官方年報「前五大暢銷主題」演變 (2020–H1 2026)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 px-3">年度</th>
+                <th class="py-2 px-3">官方點名最暢銷主題 (Top Themes)</th>
+                <th class="py-2 px-3 text-right">在售 SKU</th>
+                <th class="py-2 px-3">品類結構關鍵事件</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><td class="py-2 px-3 font-semibold">2020</td><td class="py-2 px-3">City, Technic, Star Wars, Friends, Classic</td><td class="py-2 px-3 text-right tabular-nums">~700</td><td class="py-2 px-3 text-[var(--muted-foreground)]">啟動 18+ 黑盒成人體系；10276 羅馬競技場與 42115 藍寶堅尼超跑引領大盒潮</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">2022</td><td class="py-2 px-3">City, Technic, <strong class="text-[var(--primary)]">Icons</strong>, Harry Potter, Star Wars</td><td class="py-2 px-3 text-right tabular-nums">732</td><td class="py-2 px-3 text-[var(--muted-foreground)]">Icons 正式入榜前五大；10307 艾菲爾鐵塔與 42141 首款 Technic F1 賽車大賣</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">2024</td><td class="py-2 px-3">City, Technic, <strong class="text-[var(--primary)]">Icons</strong>, Star Wars, Harry Potter</td><td class="py-2 px-3 text-right tabular-nums">840</td><td class="py-2 px-3 text-[var(--muted-foreground)]">Botanicals 獨立成線；21061 巴黎聖母院與 42172 McLaren P1 帶動成人客單價</td></tr>
+              <tr><td class="py-2 px-3 font-semibold text-[var(--primary)]">2025</td><td class="py-2 px-3">City, Technic, Star Wars, <strong class="text-[var(--primary)]">Icons</strong>, <strong class="text-[var(--primary)]">Botanicals</strong></td><td class="py-2 px-3 text-right tabular-nums font-semibold">868</td><td class="py-2 px-3 text-[var(--muted-foreground)]">Formula 1 跨主題全車隊聯名上市；Botanicals 擠下 Harry Potter 進前五</td></tr>
+              <tr><td class="py-2 px-3 font-semibold text-[var(--primary)]">H1 2026</td><td class="py-2 px-3"><strong class="text-[var(--primary)]">Speed Champions</strong>, <strong class="text-[var(--primary)]">Botanicals</strong>, Technic, <strong class="text-[var(--primary)]">Icons</strong>, Star Wars</td><td class="py-2 px-3 text-right tabular-nums">半年 330+ 新品</td><td class="py-2 px-3 text-[var(--muted-foreground)]">交通工具雙系列 (Speed Champions + Technic) 齊登前五；推出 11380 公路車與 21065 聖家堂</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: ARCHITECTURAL & VEHICLE SETS (44 SETS + 11380 SPOTLIGHT) -->
+    <!-- ========================================================= -->
+    <section id="tab-sets" class="tab-panel space-y-5">
+      <!-- Featured Spotlight: 11380 Road Bike -->
+      <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">交通工具焦點專題</span>
+            <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)]">LEGO Icons 11380 Road Bike（公路自行車）深度解析</h2>
+          </div>
+          <span class="text-xs font-mono text-[var(--muted-foreground)]">2026 年 6 月 1 日上市 · 18+ 成人運動生活線</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs tabular-nums">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">零件片數</div>
+            <div class="text-base font-bold mt-0.5">1,015 片</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">美國官方定價</div>
+            <div class="text-base font-bold mt-0.5 text-[var(--primary)]">$129.99</div>
+            <div class="text-[var(--muted-foreground)]">€119.99 / £109.99</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">單片定價 (PPP)</div>
+            <div class="text-base font-bold mt-0.5">$0.128 / 片</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">成品展示尺寸</div>
+            <div class="text-base font-bold mt-0.5">60 × 36 × 19 cm</div>
+            <div class="text-[var(--muted-foreground)]">附後輪舉升展示架</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">IP 權利金結構</div>
+            <div class="text-base font-bold mt-0.5 text-[var(--success)]">0% 無品牌授權</div>
+            <div class="text-[var(--muted-foreground)]">原創紅黑公路車</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-[var(--muted-foreground)] leading-relaxed pt-1">
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <strong class="text-[var(--foreground)] block mb-1">機械與新開模亮點</strong>
+            內建可實際轉動的踏板與鏈條傳動系統，具備真實公路車的「單向飛輪（Freewheel）」空轉滑行與反向空踩手感；前叉支援平順轉向，並首度導入全新開模的細窄跑車橡膠車胎與運動輪框，另附可拆式水壺與尾燈配件，精準鎖定歐美與亞洲高消費力單車族群作為居家/辦公室擺設。
+          </div>
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <strong class="text-[var(--foreground)] block mb-1">商業策略與定價毛利啟示</strong>
+            有別於 Ferrari、McLaren 等車廠聯名，樂高刻意不與 Trek、Specialized、Canyon 或 Giant 等單一車廠聯名，一舉達成兩大效益：(1) <strong class="text-[var(--foreground)]">消除車友的品牌派系排斥</strong>（各牌車主皆可購買，甚至可透過 Pick a Brick 自行改色車架）；(2) <strong class="text-[var(--foreground)]">省下 8%–12% 外部授權費</strong>，即使含新開模輪胎與鏈條件，在 $129.99 定價下毛利率仍顯著優於同價位授權車款。
+          </div>
+        </div>
+      </div>
+
+      <!-- Design Evolution Comparison -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <h3 class="text-sm font-bold text-[var(--foreground)]">建築類設計風格演變 (2020–2026)</h3>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            2020–2021 天際線與 18+ 黑盒轉型 ($59.99–$119.99) → 2022–2023 剖面歷史敘事與地形基座（金字塔、姬路城）→ 2024–2025 超高密度微縮與時序拼砌（聖母院 4,383 片、新天鵝堡）→ 2026 雙極化（壁掛畫框 21064 與 12,060 片聖家堂 21065）。
+          </p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <h3 class="text-sm font-bold text-[var(--foreground)]">交通工具類設計風格演變 (2020–2026)</h3>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            2020–2022 鎖定 1:8 超跑旗艦（藍寶堅尼、法拉利 Daytona）與 9,090 片鐵達尼號 → 2024–2025 全面引爆 Formula 1 跨系列三階佈局（$26.99 Speed Champions / $79.99 Icons 傳奇車手 / $229.99 Technic 1:8）→ 2026 拓展至無授權運動載具（11380 公路車）與 4,104 片 Koenigsegg 頂級超跑。
+          </p>
+        </div>
+      </div>
+
+      <!-- Master Filterable Table (44 Sets) -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-[var(--foreground)]">2020–2026 建築類與交通工具類重點盒組總表（共 44 款）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">可一鍵切換「建築類」或「交通工具類」，並依系列、年份、片數規模與單片價排序</p>
+          </div>
+          <div id="sets-summary" class="text-xs font-mono text-[var(--muted-foreground)]"></div>
+        </div>
+
+        <!-- Category Quick Switch + Filters -->
+        <div class="flex flex-wrap gap-2 items-center text-xs">
+          <div class="flex gap-1.5 mr-2">
+            <button data-cat="all" class="cat-switch pill-btn active px-3 py-1.5 rounded-lg border border-[var(--border)] cursor-pointer">全部 (44)</button>
+            <button data-cat="建築類" class="cat-switch pill-btn px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">建築類 (28)</button>
+            <button data-cat="交通工具類" class="cat-switch pill-btn px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">交通工具類 (16)</button>
+          </div>
+
+          <input id="set-search" type="text" placeholder="搜尋編號或名稱 (如 11380, 21065, F1)..." class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] w-full sm:w-56" />
+          <select id="filter-series" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+            <option value="all">全部子系列</option>
+            <option value="Architecture">Architecture 建築</option>
+            <option value="Icons 地標/庭園">Icons 地標/庭園</option>
+            <option value="Icons 街景">Icons 街景 Modular</option>
+            <option value="Ideas 建築">Ideas 建築</option>
+            <option value="Icons 交通工具">Icons 交通工具 (含 11380)</option>
+            <option value="Technic 超跑/F1">Technic 超跑與 F1</option>
+            <option value="Speed Champions">Speed Champions</option>
+          </select>
+          <select id="filter-year" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+            <option value="all">全部年份</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+          </select>
+          <select id="sort-by" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+            <option value="year-desc">排序：年份（新到舊）</option>
+            <option value="pieces-desc">排序：片數（多到少）</option>
+            <option value="price-desc">排序：定價（高到低）</option>
+            <option value="ppp-asc">排序：單片價（低到高）</option>
+            <option value="ppp-desc">排序：單片價（高到低）</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 px-2.5">編號</th>
+                <th class="py-2.5 px-2.5">盒組名稱</th>
+                <th class="py-2.5 px-2.5">大類 / 系列</th>
+                <th class="py-2.5 px-2.5 text-center">年份</th>
+                <th class="py-2.5 px-2.5 text-right">片數</th>
+                <th class="py-2.5 px-2.5 text-right">美國定價</th>
+                <th class="py-2.5 px-2.5 text-right">單片價 (PPP)</th>
+                <th class="py-2.5 px-2.5">設計風格與結構特色</th>
+              </tr>
+            </thead>
+            <tbody id="sets-tbody" class="divide-y divide-[var(--border)] tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: PRICING & COST STRUCTURE -->
+    <!-- ========================================================= -->
+    <section id="tab-pricing" class="tab-panel space-y-5">
+      <!-- Group P&L Cost Breakdown -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-[var(--foreground)]">樂高集團 2025 年報成本結構拆解（每 100 元營收去向）</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">總毛利率 67.8%、營業利益率 26.4%、淨利率 20.0%；原料成本佔比因永續塑料達 52% 而微升至 14.7%。</p>
+        </div>
+        <div class="space-y-2">
+          <div class="w-full h-8 rounded-lg overflow-hidden flex text-xs font-mono font-semibold">
+            <div class="flex items-center justify-center text-[var(--primary-foreground)]" style="width:14.7%;background:var(--chart-1)">14.7%</div>
+            <div class="flex items-center justify-center text-[var(--primary-foreground)]" style="width:17.5%;background:var(--chart-2)">17.5%</div>
+            <div class="flex items-center justify-center text-[var(--primary-foreground)]" style="width:20.5%;background:var(--chart-3)">20.5%</div>
+            <div class="flex items-center justify-center text-[var(--primary-foreground)]" style="width:12.2%;background:var(--chart-4)">12.2%</div>
+            <div class="flex items-center justify-center text-[var(--primary-foreground)]" style="width:8.7%;background:var(--chart-5)">8.7%</div>
+            <div class="flex items-center justify-center text-[var(--primary-foreground)]" style="width:26.4%;background:var(--chart-6)">EBIT 26.4%</div>
+          </div>
+          <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[var(--muted-foreground)]">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:var(--chart-1)"></span>原料與耗材 14.7% (DKK 12.3B)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:var(--chart-2)"></span>其他製造/模具/權利金分攤 17.5% (COGS 合計 32.2%)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:var(--chart-3)"></span>員工成本 20.5%</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:var(--chart-4)"></span>行銷促銷 12.2%</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:var(--chart-5)"></span>其他管理 8.7%</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:var(--chart-6)"></span>營業利益 26.4% (DKK 22.0B)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Architecture vs Vehicles Pricing Matrix -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5">
+        <h2 class="text-base font-bold text-[var(--foreground)] mb-1">建築積木 vs. 交通工具積木：四階片數規模、市場接受度與毛利結構比較</h2>
+        <p class="text-xs text-[var(--muted-foreground)] mb-4">同為 18+ 成人收藏兩大支柱，但因「外部 IP 權利金」與「零件單克重量」差異，定價與毛利邏輯截然不同。</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 px-3">規模分層</th>
+                <th class="py-2.5 px-3">片數 / 定價帶</th>
+                <th class="py-2.5 px-3">建築類 PPP / 代表作</th>
+                <th class="py-2.5 px-3">交通工具類 PPP / 代表作</th>
+                <th class="py-2.5 px-3">市場接受度觀察</th>
+                <th class="py-2.5 px-3 text-right">推估毛利區間</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="py-3 px-3 font-bold">Tier 1 · 入門禮品</td>
+                <td class="py-3 px-3 tabular-nums">&lt; 1,000 片<br/>$26.99 – $89.99</td>
+                <td class="py-3 px-3 text-[var(--muted-foreground)]">$0.073–$0.110<br/>21057 新加坡、21064 巴黎</td>
+                <td class="py-3 px-3 text-[var(--muted-foreground)]">$0.100–$0.122<br/>Speed Champions F1 ($27.99)、11375 F2004 ($89.99)</td>
+                <td class="py-3 px-3 text-[var(--muted-foreground)]">高周轉與送禮首選；Speed Champions F1 靠全車隊集郵效應成為 H1 2026 爆款。</td>
+                <td class="py-3 px-3 text-right font-semibold tabular-nums">建築 64%–68%<br/>授權車 56%–62%</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-bold text-[var(--primary)]">Tier 2 · 中階展示</td>
+                <td class="py-3 px-3 tabular-nums">1,000 – 2,500 片<br/>$99.99 – $229.99</td>
+                <td class="py-3 px-3 text-[var(--muted-foreground)]">$0.059–$0.095<br/>21060 姬路城、21062 特萊維</td>
+                <td class="py-3 px-3 text-[var(--muted-foreground)]">$0.128–$0.169<br/><strong class="text-[var(--primary)]">11380 公路車 ($129.99)</strong>、42207 SF-24 ($229.99)</td>
+                <td class="py-3 px-3 text-[var(--muted-foreground)]">最大甜蜜點；11380 免車廠授權費且切中單車生活風格，毛利結構顯著優於同級授權 F1。</td>
+                <td class="py-3 px-3 text-right font-semibold tabular-nums text-[var(--success)]">建築/11380 68%–73%<br/>授權F1 60%–66%</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-bold text-[var(--primary)]">Tier 3 · 大型收藏</td>
+                <td class="py-3 px-3 tabular-nums">2,500 – 4,500 片<br/>$199.99 – $449.99</td>
+                <td class="py-3 px-3 text-[var(--muted-foreground)]">$0.052–$0.093<br/>21061 聖母院、街景全系、21067 塔橋</td>
+                <td class="py-3 px-3 text-[var(--muted-foreground)]">$0.103–$0.119<br/>42143 Daytona、42172 P1、42232 Koenigsegg ($449.99)</td>
+                <td class="py-3 px-3 text-[var(--muted-foreground)]">建築類玩家對 PPP 敏感度高；Technic 1:8 超跑雖高達 $449.99，但靠機械變速箱與全印刷件支撐高溢價。</td>
+                <td class="py-3 px-3 text-right font-semibold tabular-nums text-[var(--success)]">建築 70%–75%<br/>超跑 64%–70%</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-bold">Tier 4 · 殿堂旗艦</td>
+                <td class="py-3 px-3 tabular-nums">&gt; 4,500 片<br/>$549.99 – $799.99</td>
+                <td class="py-3 px-3 text-[var(--muted-foreground)]">$0.061–$0.066<br/>10276 競技場、10307 鐵塔、21065 聖家堂</td>
+                <td class="py-3 px-3 text-[var(--muted-foreground)]">$0.075<br/>10294 鐵達尼號 (9,090片, $679.99)</td>
+                <td class="py-3 px-3 text-[var(--muted-foreground)]">近 100% DTC 直營獨賣，公有領域題材免外部權利金，為集團毛利率最高峰。</td>
+                <td class="py-3 px-3 text-right font-semibold tabular-nums text-[var(--success)]">73% – 78%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Scatter Plot + Interactive Margin Simulator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5">
+          <h3 class="text-sm font-bold text-[var(--foreground)]">44 款建築與交通工具盒組：片數 vs. 美國定價 (USD) 散佈對比</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5 mb-3">明顯可見交通工具類（橘/紫點）普遍位於 $0.10/片 基準線上方，建築類（藍/綠點）集中於 $0.08/片 以下</p>
+          <div id="scatter-chart" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div>
+              <h3 class="text-sm font-bold text-[var(--foreground)]">建築・交通工具定價與毛利試算模擬器</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">內建快速預設（如 11380 公路車、聖母院、授權 F1），或自行拉動參數試算</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button type="button" data-preset="11380" class="sim-preset px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">帶入 11380 公路車</button>
+              <button type="button" data-preset="21061" class="sim-preset px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">帶入 21061 聖母院</button>
+              <button type="button" data-preset="42207" class="sim-preset px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">帶入 42207 授權 F1</button>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label for="sim-pieces" class="text-[var(--muted-foreground)]">盒組片數 (Pieces)</label>
+                  <span id="sim-pieces-val" class="font-mono font-bold text-[var(--foreground)]">1,015 片</span>
+                </div>
+                <input id="sim-pieces" type="range" min="300" max="12000" step="50" value="1000" class="w-full accent-[var(--primary)]" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label for="sim-ppp" class="text-[var(--muted-foreground)]">目標單片定價 (USD / Piece)</label>
+                  <span id="sim-ppp-val" class="font-mono font-bold text-[var(--foreground)]">$0.128</span>
+                </div>
+                <input id="sim-ppp" type="range" min="0.05" max="0.17" step="0.002" value="0.128" class="w-full accent-[var(--primary)]" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <div>
+                  <label for="sim-channel" class="block text-[var(--muted-foreground)] mb-1">銷售通路組合</label>
+                  <select id="sim-channel" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                    <option value="dtc">純直營 DTC (100%)</option>
+                    <option value="hybrid" selected>混合通路 (50/50)</option>
+                    <option value="wholesale">批發零售為主 (75%)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="sim-ip" class="block text-[var(--muted-foreground)] mb-1">IP 授權類型</label>
+                  <select id="sim-ip" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                    <option value="own" selected>原創 / 無品牌授權 (0%)</option>
+                    <option value="corp">企業/車廠聯名 (~8%)</option>
+                    <option value="ent">大型影視/F1 IP (~12%)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2 text-xs tabular-nums">
+            <div class="flex justify-between items-baseline border-b border-[var(--border)] pb-2">
+              <span class="text-[var(--muted-foreground)]">推估美國建議售價 (MSRP)</span>
+              <span id="sim-msrp" class="text-lg font-bold text-[var(--primary)]">$129.99</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[var(--muted-foreground)]">製造商實收淨額 (扣通路讓利)</span>
+              <span id="sim-netrev" class="font-mono font-semibold">$98.79</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[var(--muted-foreground)]">推估總生產與授權成本</span>
+              <span id="sim-cogs" class="font-mono">$21.90</span>
+            </div>
+            <div class="flex justify-between items-center pt-1 border-t border-[var(--border)]">
+              <span class="font-semibold text-[var(--foreground)]">推估產品毛利率 (Gross Margin)</span>
+              <span id="sim-gm" class="text-base font-bold text-[var(--success)]">77.8%</span>
+            </div>
+            <div id="sim-tier-note" class="text-[var(--muted-foreground)] pt-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: SOURCES & METHODOLOGY -->
+    <!-- ========================================================= -->
+    <section id="tab-sources" class="tab-panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4 text-xs">
+        <h2 class="text-base font-bold text-[var(--foreground)]">資料來源與研究方法說明</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">1. 官方財報與母公司文件</h3>
+            <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+              <li><a href="https://www.lego.com/en-us/aboutus/news/2026/march/the-lego-group-delivers-record-results-in-2025-driven-by-strong-brand-and-innovative-portfolio" target="_blank" class="text-[var(--link)] underline">The LEGO Group 2025 Full Year Results (2026/03/10)</a></li>
+              <li><a href="https://www.lego.com/cdn/cs/aboutus/assets/blte543dd46714c9226/The_LEGO_Group_2025_Annual_Report.pdf" target="_blank" class="text-[var(--link)] underline">The LEGO Group 2025 Annual Report (PDF)</a> &amp; <a href="https://www.lego.com/cdn/cs/aboutus/assets/bltfcc5213b1a38d85b/2025_Financial_Highlights.pdf" target="_blank" class="text-[var(--link)] underline">2025 Financial Highlights</a></li>
+              <li><a href="https://www.lego.com/en-us/aboutus/news/2026/august/strong-demand-and-brand-relevance-drive-lego-group-revenue-up-21-operating-profit-up-22-in-h1-2026" target="_blank" class="text-[var(--link)] underline">The LEGO Group H1 2026 Financial Results (2026/08/25)</a></li>
+              <li><a href="https://www.kirkbi.com/press-releases/2026/annual-report-2025-1/" target="_blank" class="text-[var(--link)] underline">KIRKBI A/S 2025 Annual Report (2026/03/26)</a></li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">2. 建築與交通工具盒組規格來源</h3>
+            <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+              <li><a href="https://www.lego.com/en-us/product/road-bike-11380" target="_blank" class="text-[var(--link)] underline">LEGO.com Official — 11380 Road Bike (1,015 pcs, $129.99)</a> &amp; <a href="https://www.dcrainmaker.com/2026/06/lego-icons-road-bike-review-vs-real-bike-set-11380.html" target="_blank" class="text-[var(--link)] underline">DC Rainmaker In-Depth Review</a></li>
+              <li><a href="https://www.lego.com/en-us/product/koenigsegg-sadairs-spear-megacar-42232" target="_blank" class="text-[var(--link)] underline">LEGO.com Official — 42232 Koenigsegg &amp; 42228 McLaren MCL39 F1</a></li>
+              <li><a href="https://jaysbrickblog.com/news/12060-piece-lego-21065-sagrada-familia-biggest-lego-set-of-all-time/" target="_blank" class="text-[var(--link)] underline">Jay's Brick Blog — 21065 Sagrada Família (12,060 pcs, $799.99)</a></li>
+              <li><a href="https://businessmodelanalyst.com/lego-swot-analysis/" target="_blank" class="text-[var(--link)] underline">Business Model Analyst — 2025 Regional Breakdown &amp; Cost Lines</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] leading-relaxed">
+          <strong class="text-[var(--foreground)]">模型推估邊界聲明：</strong>
+          (1) 2020–2025 全年與 H1 2026 集團總營收、毛利率、營業利益、淨利與現金流皆為官方揭露實績；(2) 分頁 2 之區域長條圖總和嚴格對齊官方營收，區域金額係依年報揭露之區域增幅（2021 美洲 +34.7% / 亞太 +26% / EMEA +20%；2025 EMEA +20.3% / 亞太佔比 11.5% 與 +2.7%）回推建構；(3) 分頁 3 之產品類別折線圖係因樂高不揭露單一主題營收，改以集團總營收為總量約束，依官方年度暢銷主題榜、SKU 佔比、授權權利金比例與 Circana 成人消費數據進行結構推估，2026E 虛線段係以 H1 2026 +21% 增速年化呈現。
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================
+    // GLOBAL TOOLTIP HELPER
+    // =========================================================
+    const tooltip = document.getElementById('global-tooltip');
+    function showTip(evt, html) {
+      tooltip.innerHTML = html;
+      tooltip.style.display = 'block';
+      const pad = 12;
+      let left = evt.clientX + pad;
+      let top = evt.clientY + pad;
+      if (left + tooltip.offsetWidth > window.innerWidth - 10) left = evt.clientX - tooltip.offsetWidth - pad;
+      if (top + tooltip.offsetHeight > window.innerHeight - 10) top = evt.clientY - tooltip.offsetHeight - pad;
+      tooltip.style.left = left + 'px';
+      tooltip.style.top = top + 'px';
+    }
+    function hideTip() { tooltip.style.display = 'none'; }
+
+    // =========================================================
+    // 1. TAB SWITCHING
+    // =========================================================
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.classList.add('text-[var(--muted-foreground)]');
+        });
+        btn.classList.add('active');
+        btn.classList.remove('text-[var(--muted-foreground)]');
+        tabPanels.forEach(p => p.classList.remove('active'));
+        document.getElementById('tab-' + target).classList.add('active');
+        if (target === 'financials') renderRegionalBarChart();
+        if (target === 'categories') renderCategoryLineChart();
+        if (target === 'pricing') renderScatterChart();
+      });
+    });
+
+    // =========================================================
+    // 2. DYNAMIC REGIONAL REVENUE BAR CHART (TAB 2)
+    // =========================================================
+    // Anchored to official totals (43.7, 55.3, 64.6, 65.9, 74.3, 83.5, H1 2026: 41.9)
+    // Calibrated with official 2021 YoY (Americas +34.7%, APAC +26%, EMEA +20%) & 2025 (EMEA +20.3%, APAC 11.5% / +2.7%)
+    const regionalData = [
+      { year: '2020',     total: 43.7, emea: 19.8, americas: 17.4, apac: 6.5 },
+      { year: '2021',     total: 55.3, emea: 23.7, americas: 23.4, apac: 8.2 },
+      { year: '2022',     total: 64.6, emea: 27.1, americas: 27.8, apac: 9.7 },
+      { year: '2023',     total: 65.9, emea: 28.0, americas: 29.1, apac: 8.8 },
+      { year: '2024',     total: 74.3, emea: 32.3, americas: 32.7, apac: 9.3 },
+      { year: '2025',     total: 83.5, emea: 38.9, americas: 35.0, apac: 9.6 },
+      { year: 'H1 2026*', total: 41.9, emea: 19.6, americas: 17.5, apac: 4.8 }
+    ];
+    const regionMeta = {
+      emea:     { name: 'EMEA (歐/中東/非)', color: 'var(--chart-1)' },
+      americas: { name: 'Americas (美洲)',   color: 'var(--chart-2)' },
+      apac:     { name: 'APAC (亞太與中國)', color: 'var(--chart-3)' }
+    };
+    let barMode = 'stacked';
+
+    function renderRegionalBarChart() {
+      const activeRegs = Array.from(document.querySelectorAll('.reg-check:checked')).map(c => c.value);
+      const activeYrs = Array.from(document.querySelectorAll('.yr-check:checked')).map(c => c.value);
+      const filtered = regionalData.filter(d => activeYrs.includes(d.year));
+      const container = document.getElementById('regional-bar-chart');
+      const kpiBox = document.getElementById('regional-bar-kpi');
+
+      if (!filtered.length || !activeRegs.length) {
+        container.innerHTML = `<div class="p-8 text-center text-xs text-[var(--muted-foreground)] border border-dashed border-[var(--border)] rounded-lg">請至少勾選一個區域與一個年份以顯示長條圖</div>`;
+        kpiBox.innerHTML = '';
+        return;
+      }
+
+      // Compute KPIs for selected scope (exclude H1 2026 from full-year sum if full years exist)
+      const fullYrs = filtered.filter(d => !d.year.includes('H1'));
+      const sumSelected = filtered.reduce((acc, d) => acc + activeRegs.reduce((s, r) => s + d[r], 0), 0);
+      const latest = filtered[filtered.length - 1];
+      const latestVal = activeRegs.reduce((s, r) => s + latest[r], 0);
+      const firstFull = fullYrs[0], lastFull = fullYrs[fullYrs.length - 1];
+      let growthTxt = '—';
+      if (firstFull && lastFull && firstFull.year !== lastFull.year) {
+        const v0 = activeRegs.reduce((s, r) => s + firstFull[r], 0);
+        const v1 = activeRegs.reduce((s, r) => s + lastFull[r], 0);
+        growthTxt = '+' + (((v1 - v0) / v0) * 100).toFixed(1) + '%';
+      }
+
+      kpiBox.innerHTML = `
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">已選區間累計營收</div>
+          <div class="text-sm font-bold text-[var(--foreground)] mt-0.5">DKK ${sumSelected.toFixed(1)}B</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">最新選取期 (${latest.year})</div>
+          <div class="text-sm font-bold text-[var(--primary)] mt-0.5">DKK ${latestVal.toFixed(1)}B</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">區間累積增幅 (${firstFull ? firstFull.year : ''}→${lastFull ? lastFull.year : ''})</div>
+          <div class="text-sm font-bold text-[var(--success)] mt-0.5">${growthTxt}</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">已選區域 / 年份數</div>
+          <div class="text-sm font-bold text-[var(--foreground)] mt-0.5">${activeRegs.length} 區 / ${filtered.length} 期</div>
+        </div>
+      `;
+
+      const W = 780, H = 310, padL = 48, padR = 24, padT = 28, padB = 40;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+
+      let maxY = 0;
+      filtered.forEach(d => {
+        if (barMode === 'stacked') {
+          maxY = Math.max(maxY, activeRegs.reduce((s, r) => s + d[r], 0));
+        } else {
+          activeRegs.forEach(r => { maxY = Math.max(maxY, d[r]); });
+        }
+      });
+      maxY = Math.ceil((maxY * 1.15) / 10) * 10 || 10;
+      const yPos = v => padT + plotH - (v / maxY) * plotH;
+      const step = plotW / filtered.length;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[560px] h-auto select-none">`;
+      // Grid
+      const ticks = 5;
+      for (let t = 0; t <= ticks; t++) {
+        const val = (maxY / ticks) * t;
+        const y = yPos(val);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" />`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${val.toFixed(0)}</text>`;
+      }
+      svg += `<text x="${padL}" y="14" font-size="12" fill="var(--muted-foreground)">單位：bDKK</text>`;
+
+      filtered.forEach((d, i) => {
+        const cx = padL + step * i + step / 2;
+        const isHalf = d.year.includes('H1');
+        const op = isHalf ? '0.72' : '0.94';
+
+        if (barMode === 'stacked') {
+          const bw = Math.min(48, step * 0.56);
+          let cum = 0;
+          activeRegs.forEach(r => {
+            const v = d[r];
+            const yTop = yPos(cum + v);
+            const h = yPos(cum) - yTop;
+            const share = ((v / d.total) * 100).toFixed(1);
+            const tip = `<strong>${d.year} · ${regionMeta[r].name}</strong><br/>推估營收：DKK ${v.toFixed(1)}B<br/>佔該期總營收：${share}%`;
+            svg += `<rect x="${cx - bw/2}" y="${yTop}" width="${bw}" height="${Math.max(1, h)}" rx="2" fill="${regionMeta[r].color}" opacity="${op}" class="cursor-pointer transition-opacity hover:opacity-100" data-tip="${tip.replace(/"/g, '&quot;')}" />`;
+            cum += v;
+          });
+          svg += `<text x="${cx}" y="${yPos(cum) - 6}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">${cum.toFixed(1)}</text>`;
+        } else {
+          const gap = 4;
+          const bw = Math.min(24, (step * 0.72 - gap * (activeRegs.length - 1)) / activeRegs.length);
+          const groupW = activeRegs.length * bw + (activeRegs.length - 1) * gap;
+          const startX = cx - groupW / 2;
+          activeRegs.forEach((r, ri) => {
+            const v = d[r];
+            const x = startX + ri * (bw + gap);
+            const yTop = yPos(v);
+            const h = yPos(0) - yTop;
+            const share = ((v / d.total) * 100).toFixed(1);
+            const tip = `<strong>${d.year} · ${regionMeta[r].name}</strong><br/>推估營收：DKK ${v.toFixed(1)}B<br/>佔該期總營收：${share}%`;
+            svg += `<rect x="${x}" y="${yTop}" width="${bw}" height="${Math.max(1, h)}" rx="2" fill="${regionMeta[r].color}" opacity="${op}" class="cursor-pointer" data-tip="${tip.replace(/"/g, '&quot;')}" />`;
+            if (filtered.length <= 5 || activeRegs.length <= 2) {
+              svg += `<text x="${x + bw/2}" y="${yTop - 5}" text-anchor="middle" font-size="11" fill="var(--foreground)">${v.toFixed(1)}</text>`;
+            }
+          });
+        }
+        svg += `<text x="${cx}" y="${H - 14}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${d.year}</text>`;
+      });
+
+      svg += `</svg>`;
+      container.innerHTML = svg;
+      container.querySelectorAll('[data-tip]').forEach(el => {
+        el.addEventListener('mousemove', e => showTip(e, el.getAttribute('data-tip')));
+        el.addEventListener('mouseleave', hideTip);
+      });
+    }
+
+    document.querySelectorAll('.reg-check, .yr-check').forEach(el => el.addEventListener('change', renderRegionalBarChart));
+    document.getElementById('bar-mode-stacked').addEventListener('click', () => {
+      barMode = 'stacked';
+      document.getElementById('bar-mode-stacked').classList.add('active');
+      document.getElementById('bar-mode-stacked').classList.remove('text-[var(--muted-foreground)]');
+      document.getElementById('bar-mode-grouped').classList.remove('active');
+      document.getElementById('bar-mode-grouped').classList.add('text-[var(--muted-foreground)]');
+      renderRegionalBarChart();
+    });
+    document.getElementById('bar-mode-grouped').addEventListener('click', () => {
+      barMode = 'grouped';
+      document.getElementById('bar-mode-grouped').classList.add('active');
+      document.getElementById('bar-mode-grouped').classList.remove('text-[var(--muted-foreground)]');
+      document.getElementById('bar-mode-stacked').classList.remove('active');
+      document.getElementById('bar-mode-stacked').classList.add('text-[var(--muted-foreground)]');
+      renderRegionalBarChart();
+    });
+    document.getElementById('yr-select-all').addEventListener('click', () => {
+      document.querySelectorAll('.yr-check').forEach(c => c.checked = true);
+      renderRegionalBarChart();
+    });
+
+    // =========================================================
+    // 3. PRODUCT CATEGORY REVENUE LINE CHART (TAB 3)
+    // =========================================================
+    // Model-estimated category revenue (bDKK) anchored strictly to official annual revenue totals
+    // 2026E = annualized pace based on official H1 2026 +21% YoY (~101.0B), drawn dashed
+    const catYears = ['2020', '2021', '2022', '2023', '2024', '2025', '2026E*'];
+    const catTotals = [43.7, 55.3, 64.6, 65.9, 74.3, 83.5, 101.0];
+    const catSeries = [
+      { key: 'licensed',  name: '授權娛樂 IP (Star Wars/HP/Gaming)', color: 'var(--chart-1)', values: [12.7, 16.0, 18.7, 19.1, 21.6, 24.6, 30.8], active: true },
+      { key: 'core',      name: '經典兒童核心 (City/Friends/DUPLO)',  color: 'var(--chart-2)', values: [15.3, 18.2, 19.7, 19.2, 20.1, 21.3, 23.8], active: true },
+      { key: 'vehicles',  name: '交通工具與機械 (Technic/Speed/F1/11380)', color: 'var(--chart-3)', values: [7.4,  9.7,  11.9, 12.5, 14.5, 17.5, 22.4], active: true },
+      { key: 'arch',      name: '成人建築與地標 (Arch/Modular/Landmarks)', color: 'var(--chart-4)', values: [4.2,  5.6,  7.1,  7.4,  8.5,  9.6,  11.6], active: true },
+      { key: 'botanical', name: '植物花藝與藝術擺設 (Botanicals/Art)',  color: 'var(--chart-5)', values: [1.3,  2.5,  3.6,  4.2,  5.8,  7.1,  8.8],  active: true },
+      { key: 'other',     name: '其他主題與體驗館/授權收入',            color: 'var(--chart-6)', values: [2.8,  3.3,  3.6,  3.5,  3.8,  3.4,  3.6],  active: true }
+    ];
+    let lineMode = 'dkk';
+
+    function initCatToggles() {
+      const box = document.getElementById('cat-toggles');
+      box.innerHTML = catSeries.map((s, idx) => `
+        <label class="flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer select-none">
+          <input type="checkbox" class="cat-line-check accent-[var(--primary)]" data-idx="${idx}" ${s.active ? 'checked' : ''} />
+          <span class="w-3 h-1 rounded inline-block" style="background:${s.color}"></span>
+          <span>${s.name}</span>
+        </label>
+      `).join('');
+      box.querySelectorAll('.cat-line-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+          catSeries[Number(cb.dataset.idx)].active = cb.checked;
+          renderCategoryLineChart();
+        });
+      });
+    }
+    initCatToggles();
+
+    function renderCategoryLineChart() {
+      const inc2026 = document.getElementById('line-inc-2026').checked;
+      const nCols = inc2026 ? 7 : 6;
+      const years = catYears.slice(0, nCols);
+      const activeList = catSeries.filter(s => s.active);
+      const container = document.getElementById('category-line-chart');
+
+      if (!activeList.length) {
+        container.innerHTML = `<div class="p-8 text-center text-xs text-[var(--muted-foreground)] border border-dashed border-[var(--border)] rounded-lg">請至少勾選一個產品類別以顯示折線圖</div>`;
+        return;
+      }
+
+      const W = 780, H = 330, padL = 50, padR = 110, padT = 26, padB = 38;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+
+      const getVal = (s, i) => lineMode === 'dkk' ? s.values[i] : (s.values[i] / catTotals[i]) * 100;
+      let maxY = 0;
+      activeList.forEach(s => {
+        for (let i = 0; i < nCols; i++) maxY = Math.max(maxY, getVal(s, i));
+      });
+      maxY = lineMode === 'dkk' ? Math.ceil((maxY * 1.15) / 5) * 5 : Math.ceil((maxY * 1.15) / 5) * 5;
+      const xPos = i => padL + (i / (nCols - 1)) * plotW;
+      const yPos = v => padT + plotH - (v / maxY) * plotH;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[580px] h-auto select-none">`;
+      // Grid
+      for (let t = 0; t <= 5; t++) {
+        const v = (maxY / 5) * t;
+        const y = yPos(v);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" />`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${lineMode === 'dkk' ? v.toFixed(0) : v.toFixed(0) + '%'}</text>`;
+      }
+      svg += `<text x="${padL}" y="14" font-size="12" fill="var(--muted-foreground)">Y 軸：${lineMode === 'dkk' ? '推估年度營收 (bDKK)' : '集團營收佔比 (%)'}</text>`;
+
+      // X-axis labels
+      years.forEach((yr, i) => {
+        const x = xPos(i);
+        svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="var(--border)" opacity="0.35" />`;
+        svg += `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="12" fill="${yr.includes('2026') ? 'var(--primary)' : 'var(--muted-foreground)'}" font-weight="${yr.includes('2026') ? '600' : '400'}">${yr}</text>`;
+      });
+
+      // Lines
+      activeList.forEach(s => {
+        const solidCount = Math.min(6, nCols);
+        const solidPts = [];
+        for (let i = 0; i < solidCount; i++) solidPts.push(`${xPos(i)},${yPos(getVal(s, i))}`);
+        svg += `<polyline fill="none" stroke="${s.color}" stroke-width="2.6" stroke-linejoin="round" points="${solidPts.join(' ')}" />`;
+
+        if (inc2026) {
+          svg += `<line x1="${xPos(5)}" y1="${yPos(getVal(s, 5))}" x2="${xPos(6)}" y2="${yPos(getVal(s, 6))}" stroke="${s.color}" stroke-width="2.4" stroke-dasharray="5 4" />`;
+        }
+
+        for (let i = 0; i < nCols; i++) {
+          const val = getVal(s, i);
+          const dkk = s.values[i];
+          const pct = ((dkk / catTotals[i]) * 100).toFixed(1);
+          const yoy = i > 0 ? (((dkk - s.values[i - 1]) / s.values[i - 1]) * 100).toFixed(1) : null;
+          const tip = `<strong>${years[i]} · ${s.name}</strong><br/>推估營收：DKK ${dkk.toFixed(1)}B (${pct}%)` + (yoy !== null ? `<br/>較前年：${Number(yoy) >= 0 ? '+' : ''}${yoy}%` : '');
+          svg += `<circle cx="${xPos(i)}" cy="${yPos(val)}" r="4.5" fill="${s.color}" stroke="var(--card)" stroke-width="1.5" class="cursor-pointer" data-tip="${tip.replace(/"/g, '&quot;')}" />`;
+        }
+
+        // End label
+        const lastIdx = nCols - 1;
+        const lastVal = getVal(s, lastIdx);
+        const shortName = s.name.split(' ')[0];
+        svg += `<text x="${xPos(lastIdx) + 8}" y="${yPos(lastVal) + 4}" font-size="11.5" font-weight="600" fill="${s.color}">${shortName} ${lineMode === 'dkk' ? lastVal.toFixed(1) + 'B' : lastVal.toFixed(0) + '%'}</text>`;
+      });
+
+      svg += `</svg>`;
+      container.innerHTML = svg;
+      container.querySelectorAll('[data-tip]').forEach(el => {
+        el.addEventListener('mousemove', e => showTip(e, el.getAttribute('data-tip')));
+        el.addEventListener('mouseleave', hideTip);
+      });
+    }
+
+    document.getElementById('line-mode-dkk').addEventListener('click', () => {
+      lineMode = 'dkk';
+      document.getElementById('line-mode-dkk').classList.add('active');
+      document.getElementById('line-mode-dkk').classList.remove('text-[var(--muted-foreground)]');
+      document.getElementById('line-mode-pct').classList.remove('active');
+      document.getElementById('line-mode-pct').classList.add('text-[var(--muted-foreground)]');
+      renderCategoryLineChart();
+    });
+    document.getElementById('line-mode-pct').addEventListener('click', () => {
+      lineMode = 'pct';
+      document.getElementById('line-mode-pct').classList.add('active');
+      document.getElementById('line-mode-pct').classList.remove('text-[var(--muted-foreground)]');
+      document.getElementById('line-mode-dkk').classList.remove('active');
+      document.getElementById('line-mode-dkk').classList.add('text-[var(--muted-foreground)]');
+      renderCategoryLineChart();
+    });
+    document.getElementById('line-inc-2026').addEventListener('change', renderCategoryLineChart);
+
+    // =========================================================
+    // 4. MASTER SETS DATASET (28 ARCHITECTURE + 16 VEHICLES = 44)
+    // =========================================================
+    const allSets = [
+      // --- 建築類 (28) ---
+      { id: '21065', name: 'Sagrada Família (聖家堂)', cat: '建築類', series: 'Architecture', year: 2026, pieces: 12060, price: 799.99, style: '史上最大片數殿堂旗艦、18座高塔與哥德式森林內部空間' },
+      { id: '21067', name: 'Tower Bridge (倫敦塔橋)', cat: '建築類', series: 'Architecture', year: 2026, pieces: 3745, price: 349.99, style: '16年後高階重製、大型展示級結構與泰晤士河場景' },
+      { id: '21066', name: 'New York City – The Big Apple (紐約大蘋果)', cat: '建築類', series: 'Architecture', year: 2026, pieces: 1465, price: 139.99, style: '升級版城市地標拼貼、立體深度強化' },
+      { id: '21064', name: 'Paris – City of Love (巴黎：愛之城)', cat: '建築類', series: 'Architecture', year: 2026, pieces: 958, price: 79.99, style: '跨界 3D 畫框壁掛/桌立兩用，融合 Art 與 Skyline 美學' },
+      { id: '11371', name: 'Shopping Street (商業購物街)', cat: '建築類', series: 'Icons 街景', year: 2026, pieces: 3456, price: 249.99, style: '斜牆幾何雙棟建築街景，標準街景定價上移至 $250' },
+      { id: '11372', name: 'Autumn Cottage Garden (秋日小屋庭園)', cat: '建築類', series: 'Icons 地標/庭園', year: 2026, pieces: 1102, price: 119.99, style: '世界庭園系列延續、歐式秋色小屋與可重組景觀' },
+      { id: '21063', name: 'Neuschwanstein Castle (新天鵝堡)', cat: '建築類', series: 'Architecture', year: 2025, pieces: 3455, price: 279.99, style: '歐陸童話堡壘、陡峭岩壁地形與夏/秋植被替換' },
+      { id: '21062', name: 'Trevi Fountain (特萊維噴泉)', cat: '建築類', series: 'Architecture', year: 2025, pieces: 1880, price: 159.99, style: '巴洛克立面重製、首度融入 3 尊人偶雕塑化表現' },
+      { id: '10350', name: 'Tudor Corner (都鐸轉角)', cat: '建築類', series: 'Icons 街景', year: 2025, pieces: 3266, price: 229.99, style: '英式都鐸半木結構、高難度斜屋頂與酒館細節' },
+      { id: '21061', name: 'Notre-Dame de Paris (巴黎聖母院)', cat: '建築類', series: 'Architecture', year: 2024, pieces: 4383, price: 229.99, style: '依真實歷史建造時序分袋拼砌，極致微縮與最低單片價' },
+      { id: '21060', name: 'Himeji Castle (姬路城)', cat: '建築類', series: 'Architecture', year: 2023, pieces: 2125, price: 159.99, style: '日本白鷺城、多層飛簷石垣地形與櫻花樹季節切換' },
+      { id: '10326', name: 'Natural History Museum (自然歷史博物館)', cat: '建築類', series: 'Icons 街景', year: 2023, pieces: 4014, price: 299.99, style: '48×32 寬幅底板旗艦街景、古典柱廊與中庭恐龍骨架' },
+      { id: '10312', name: 'Jazz Club (爵士俱樂部)', cat: '建築類', series: 'Icons 街景', year: 2023, pieces: 2899, price: 229.99, style: '高飽和色彩對比、爵士樂廳與披薩屋雙業態' },
+      { id: '10315', name: 'Tranquil Garden (寧靜庭園)', cat: '建築類', series: 'Icons 地標/庭園', year: 2023, pieces: 1363, price: 109.99, style: '日式枯山水與茶室建築、開創「世界庭園」高人氣支線' },
+      { id: '21338', name: 'A-Frame Cabin (A字形木屋)', cat: '建築類', series: 'Ideas 建築', year: 2023, pieces: 2082, price: 179.99, style: '玩家共創、森林木屋肌理堆疊與雙面可拆屋頂' },
+      { id: '10307', name: 'Eiffel Tower (艾菲爾鐵塔)', cat: '建築類', series: 'Icons 地標/庭園', year: 2022, pieces: 10001, price: 629.99, style: '高度 149cm 結構奇觀、四段模組化桁架組裝' },
+      { id: '10305', name: "Lion Knights' Castle (獅王騎士城堡)", cat: '建築類', series: 'Icons 地標/庭園', year: 2022, pieces: 4514, price: 399.99, style: '90 週年紀念巨作、可展開式全內裝中世紀防禦城堡' },
+      { id: '21058', name: 'Great Pyramid of Giza (吉薩大金字塔)', cat: '建築類', series: 'Architecture', year: 2022, pieces: 1476, price: 129.99, style: '古埃及歷史剖面敘事、可掀式外殼呈現內部墓道' },
+      { id: '21057', name: 'Singapore (新加坡天際線)', cat: '建築類', series: 'Architecture', year: 2022, pieces: 827, price: 59.99, style: 'Skyline 天際線階段收官作，高密度色彩與濱海灣地標' },
+      { id: '10297', name: 'Boutique Hotel (精品飯店)', cat: '建築類', series: 'Icons 街景', year: 2022, pieces: 3066, price: 229.99, style: '街景 15 週年作、突破直角限制的三角形切角建築' },
+      { id: '21335', name: 'Motorized Lighthouse (電動燈塔)', cat: '建築類', series: 'Ideas 建築', year: 2022, pieces: 2065, price: 299.99, style: '內建 Powered Up 馬達與訂製菲涅耳透鏡' },
+      { id: '21056', name: 'Taj Mahal (泰姬瑪哈陵)', cat: '建築類', series: 'Architecture', year: 2021, pieces: 2022, price: 119.99, style: '建築系列轉型 18+ 精細微縮代表作，可拆主穹頂' },
+      { id: '10278', name: 'Police Station (警察局)', cat: '建築類', series: 'Icons 街景', year: 2021, pieces: 2923, price: 199.99, style: '三棟聯排敘事，公認高性價比街景巔峰' },
+      { id: '10276', name: 'Colosseum (羅馬競技場)', cat: '建築類', series: 'Icons 地標/庭園', year: 2020, pieces: 9036, price: 549.99, style: '開啟 9,000+ 片巨型古蹟先河，三色還原風化層次' },
+      { id: '10270', name: 'Bookshop (書店)', cat: '建築類', series: 'Icons 街景', year: 2020, pieces: 2504, price: 199.99, style: '兩棟獨立 16×32 聯排建築，溫潤秋日歐風街景' },
+      { id: '21054', name: 'The White House (白宮)', cat: '建築類', series: 'Architecture', year: 2020, pieces: 1483, price: 99.99, style: '經典地標升級重製，涵蓋東西翼與玫瑰園三段結構' },
+      { id: '21052', name: 'Dubai (杜拜天際線)', cat: '建築類', series: 'Architecture', year: 2020, pieces: 740, price: 59.99, style: 'Skyline 現代摩天樓群，哈里發塔與帆船飯店' },
+      { id: '21051', name: 'Tokyo (東京天際線)', cat: '建築類', series: 'Architecture', year: 2020, pieces: 547, price: 59.99, style: 'Skyline 亞洲都市代表，融入富士山、東京鐵塔與櫻花' },
+
+      // --- 交通工具類 (16) ---
+      { id: '11380', name: '★ Road Bike (公路自行車)', cat: '交通工具類', series: 'Icons 交通工具', year: 2026, pieces: 1015, price: 129.99, style: '【焦點】0%外部IP無品牌授權、踏板鏈條傳動+單向飛輪滑行、新開模細窄車胎與展示架 (60cm)' },
+      { id: '42232', name: "Koenigsegg Sadair's Spear Megacar", cat: '交通工具類', series: 'Technic 超跑/F1', year: 2026, pieces: 4104, price: 449.99, style: '1:8 頂級超跑新旗艦、9速變速箱、V8引擎與幽靈模式同步開門' },
+      { id: '42228', name: 'McLaren MCL39 F1 Car', cat: '交通工具類', series: 'Technic 超跑/F1', year: 2026, pieces: 1675, price: 229.99, style: '1:8 比例 2026 麥拉倫 F1、DRS 尾翼可調與差速器 V6 引擎' },
+      { id: '42240', name: 'Aston Martin Aramco AMR25 F1 Car', cat: '交通工具類', series: 'Technic 超跑/F1', year: 2026, pieces: 1547, price: 229.99, style: '1:8 比例英倫賽車綠 F1、推拉桿懸吊與轉向連動' },
+      { id: '11375', name: 'Ferrari F2004 & Michael Schumacher', cat: '交通工具類', series: 'Icons 交通工具', year: 2026, pieces: 735, price: 89.99, style: '舒馬克七冠傳奇座駕、附冠軍車手人偶與展示台' },
+      { id: '77252', name: 'APXGP Team Race Car (F1 Movie)', cat: '交通工具類', series: 'Speed Champions', year: 2026, pieces: 268, price: 27.99, style: 'F1 電影聯名黑金塗裝、雙車手人偶入門高周轉爆款' },
+      { id: '42207', name: 'Ferrari SF-24 F1 Car', cat: '交通工具類', series: 'Technic 超跑/F1', year: 2025, pieces: 1361, price: 229.99, style: '1:8 法拉利 F1、印刷光頭胎、2速變速箱與可拆 V6 引擎蓋' },
+      { id: '42206', name: 'Oracle Red Bull Racing RB20 F1 Car', cat: '交通工具類', series: 'Technic 超跑/F1', year: 2025, pieces: 1639, price: 229.99, style: '1:8 紅牛冠軍戰車、頂部旋鈕與方向盤雙控轉向' },
+      { id: '10353', name: 'Williams Racing FW14B & Nigel Mansell', cat: '交通工具類', series: 'Icons 交通工具', year: 2025, pieces: 799, price: 79.99, style: '1992 冠軍經典、專屬寬版後輪與傳奇車手人偶' },
+      { id: '42172', name: 'McLaren P1', cat: '交通工具類', series: 'Technic 超跑/F1', year: 2024, pieces: 3893, price: 449.99, style: '1:8 油電超跑、7速雙離合變速箱、蝶翼門與專屬序號' },
+      { id: '42171', name: 'Mercedes-AMG F1 W14 E Performance', cat: '交通工具類', series: 'Technic 超跑/F1', year: 2024, pieces: 1642, price: 219.99, style: '1:8 銀箭 F1、六缸可動活塞與 DRS 開閉尾翼' },
+      { id: '10330', name: 'McLaren MP4/4 & Ayrton Senna', cat: '交通工具類', series: 'Icons 交通工具', year: 2024, pieces: 693, price: 79.99, style: '開啟 Icons 經典 F1 傳奇車手系列，高比例印刷件' },
+      { id: '42143', name: 'Ferrari Daytona SP3', cat: '交通工具類', series: 'Technic 超跑/F1', year: 2022, pieces: 3778, price: 449.99, style: '1:8 超跑、8速序列式變速箱、V12 引擎與全印刷無貼紙' },
+      { id: '42141', name: 'McLaren Formula 1 Race Car', cat: '交通工具類', series: 'Technic 超跑/F1', year: 2022, pieces: 1432, price: 199.99, style: 'Technic 首款大型 F1 聯名，奠定後續全車隊合作基礎' },
+      { id: '10294', name: 'Titanic (鐵達尼號)', cat: '交通工具類', series: 'Icons 交通工具', year: 2021, pieces: 9090, price: 679.99, style: '1:200 巨型郵輪長達 135cm、三段可拆內部結構與連動螺旋槳' },
+      { id: '42115', name: 'Lamborghini Sián FKP 37', cat: '交通工具類', series: 'Technic 超跑/F1', year: 2020, pieces: 3696, price: 379.99, style: '1:8 超跑（2022 調漲至 $449.99）、剪刀門與 V12 引擎' }
+    ];
+
+    let activeCat = 'all';
+
+    function renderSetsTable() {
+      const q = document.getElementById('set-search').value.trim().toLowerCase();
+      const series = document.getElementById('filter-series').value;
+      const year = document.getElementById('filter-year').value;
+      const sortBy = document.getElementById('sort-by').value;
+
+      let list = allSets.filter(s => {
+        if (activeCat !== 'all' && s.cat !== activeCat) return false;
+        if (series !== 'all' && s.series !== series) return false;
+        if (year !== 'all' && String(s.year) !== year) return false;
+        if (q && !(s.id.includes(q) || s.name.toLowerCase().includes(q) || s.style.toLowerCase().includes(q) || s.series.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sortBy === 'year-desc') return b.year - a.year || (a.id === '11380' ? -1 : b.pieces - a.pieces);
+        if (sortBy === 'pieces-desc') return b.pieces - a.pieces;
+        if (sortBy === 'price-desc') return b.price - a.price;
+        if (sortBy === 'ppp-asc') return (a.price / a.pieces) - (b.price / b.pieces);
+        if (sortBy === 'ppp-desc') return (b.price / b.pieces) - (a.price / a.pieces);
+        return 0;
+      });
+
+      const tbody = document.getElementById('sets-tbody');
+      tbody.innerHTML = list.map(s => {
+        const ppp = (s.price / s.pieces).toFixed(3);
+        const pppClass = (s.price / s.pieces) <= 0.075 ? 'text-[var(--success)] font-semibold' : ((s.price / s.pieces) >= 0.12 ? 'text-[var(--warning)] font-semibold' : '');
+        const highlight = s.id === '11380' ? 'bg-[var(--background)] font-semibold' : '';
+        return `
+          <tr class="hover:bg-[var(--background)] transition-colors ${highlight}">
+            <td class="py-2.5 px-2.5 font-mono font-semibold text-[var(--primary)]">${s.id}</td>
+            <td class="py-2.5 px-2.5 font-medium text-[var(--foreground)]">${s.name}</td>
+            <td class="py-2.5 px-2.5">
+              <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] whitespace-nowrap">${s.cat} · ${s.series}</span>
+            </td>
+            <td class="py-2.5 px-2.5 text-center">${s.year}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono">${s.pieces.toLocaleString()}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono">$${s.price.toFixed(2)}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono ${pppClass}">$${ppp}</td>
+            <td class="py-2.5 px-2.5 text-[var(--muted-foreground)] min-w-[230px]">${s.style}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const avgPieces = list.length ? Math.round(list.reduce((a, b) => a + b.pieces, 0) / list.length) : 0;
+      const avgPpp = list.length ? (list.reduce((a, b) => a + b.price, 0) / list.reduce((a, b) => a + b.pieces, 0)).toFixed(3) : '0.000';
+      document.getElementById('sets-summary').textContent = `顯示 ${list.length} 款 · 平均 ${avgPieces.toLocaleString()} 片 · 加權單片價 $${avgPpp}`;
+    }
+
+    document.querySelectorAll('.cat-switch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('.cat-switch').forEach(b => {
+          b.classList.remove('active');
+          b.classList.add('text-[var(--muted-foreground)]');
+        });
+        btn.classList.add('active');
+        btn.classList.remove('text-[var(--muted-foreground)]');
+        renderSetsTable();
+      });
+    });
+    ['set-search', 'filter-series', 'filter-year', 'sort-by'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderSetsTable);
+      document.getElementById(id).addEventListener('change', renderSetsTable);
+    });
+    renderSetsTable();
+
+    // =========================================================
+    // 5. SCATTER PLOT: ARCHITECTURE vs VEHICLES (TAB 5)
+    // =========================================================
+    function renderScatterChart() {
+      const container = document.getElementById('scatter-chart');
+      const W = 560, H = 315, padL = 52, padR = 20, padT = 18, padB = 40;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxX = 12500, maxY = 850;
+      const xPos = v => padL + (v / maxX) * plotW;
+      const yPos = v => padT + plotH - (v / maxY) * plotH;
+
+      const colorMap = {
+        '建築類': 'var(--chart-1)',
+        '交通工具類': 'var(--chart-4)'
+      };
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[420px] h-auto select-none">`;
+      [0, 200, 400, 600, 800].forEach(y => {
+        svg += `<line x1="${padL}" y1="${yPos(y)}" x2="${W - padR}" y2="${yPos(y)}" stroke="var(--border)" stroke-dasharray="3 3" />`;
+        svg += `<text x="${padL - 8}" y="${yPos(y) + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">$${y}</text>`;
+      });
+      [0, 3000, 6000, 9000, 12000].forEach(x => {
+        svg += `<line x1="${xPos(x)}" y1="${padT}" x2="${xPos(x)}" y2="${H - padB}" stroke="var(--border)" stroke-dasharray="3 3" />`;
+        svg += `<text x="${xPos(x)}" y="${H - 14}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${x === 0 ? '0' : (x / 1000) + 'k'}</text>`;
+      });
+
+      // $0.10/pc & $0.08/pc reference lines
+      svg += `<line x1="${xPos(0)}" y1="${yPos(0)}" x2="${xPos(8500)}" y2="${yPos(850)}" stroke="var(--chart-4)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.6" />`;
+      svg += `<text x="${xPos(7000)}" y="${yPos(760)}" font-size="11.5" fill="var(--chart-4)">$0.10/片</text>`;
+      svg += `<line x1="${xPos(0)}" y1="${yPos(0)}" x2="${xPos(10625)}" y2="${yPos(850)}" stroke="var(--chart-1)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.6" />`;
+      svg += `<text x="${xPos(9600)}" y="${yPos(790)}" font-size="11.5" fill="var(--chart-1)">$0.08/片</text>`;
+
+      allSets.forEach(s => {
+        const cx = xPos(s.pieces), cy = yPos(s.price);
+        const col = s.id === '11380' ? 'var(--primary)' : colorMap[s.cat];
+        const r = s.id === '11380' ? 7 : 5;
+        const tip = `<strong>${s.id} ${s.name}</strong><br/>${s.cat} · ${s.year}<br/>${s.pieces.toLocaleString()} 片 / $${s.price} ($${(s.price/s.pieces).toFixed(3)}/片)`;
+        svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" opacity="0.88" stroke="var(--card)" stroke-width="1.4" class="cursor-pointer" data-tip="${tip.replace(/"/g, '&quot;')}" />`;
+      });
+
+      const labels = [
+        { id: '11380', txt: '11380 公路車', dx: 10, dy: -6 },
+        { id: '21065', txt: '聖家堂 12k', dx: -68, dy: 4 },
+        { id: '10294', txt: '鐵達尼號', dx: -52, dy: -8 },
+        { id: '42232', txt: '1:8 超跑群', dx: 8, dy: 4 },
+        { id: '21061', txt: '聖母院', dx: 8, dy: 4 }
+      ];
+      labels.forEach(l => {
+        const s = allSets.find(x => x.id === l.id);
+        if (s) svg += `<text x="${xPos(s.pieces) + l.dx}" y="${yPos(s.price) + l.dy}" font-size="11.5" font-weight="600" fill="${l.id === '11380' ? 'var(--primary)' : 'var(--foreground)'}">${l.txt}</text>`;
+      });
+
+      svg += `</svg>`;
+      svg += `<div class="flex flex-wrap gap-4 mt-2 text-xs text-[var(--muted-foreground)]">
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--chart-1)"></span>建築類 (28款)</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--chart-4)"></span>交通工具類 (16款)</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full inline-block" style="background:var(--primary)"></span>11380 Road Bike (焦點)</span>
+      </div>`;
+      container.innerHTML = svg;
+      container.querySelectorAll('[data-tip]').forEach(el => {
+        el.addEventListener('mousemove', e => showTip(e, el.getAttribute('data-tip')));
+        el.addEventListener('mouseleave', hideTip);
+      });
+    }
+
+    // =========================================================
+    // 6. INTERACTIVE MARGIN SIMULATOR (TAB 5)
+    // =========================================================
+    function updateSimulator() {
+      const pieces = Number(document.getElementById('sim-pieces').value);
+      const ppp = Number(document.getElementById('sim-ppp').value);
+      const channel = document.getElementById('sim-channel').value;
+      const ip = document.getElementById('sim-ip').value;
+
+      document.getElementById('sim-pieces-val').textContent = pieces.toLocaleString() + ' 片';
+      document.getElementById('sim-ppp-val').textContent = '$' + ppp.toFixed(3);
+
+      const rawMsrp = pieces * ppp;
+      const msrp = Math.max(24.99, Math.round(rawMsrp / 5) * 5 - 0.01);
+      const netRevRatio = channel === 'dtc' ? 0.92 : (channel === 'hybrid' ? 0.76 : 0.65);
+      const netRev = msrp * netRevRatio;
+
+      const scaleFactor = pieces > 4500 ? 0.88 : (pieces > 2500 ? 0.94 : 1.02);
+      const brickMfgCost = pieces * 0.014 * scaleFactor;
+      const boxManualCost = 2.8 + (pieces / 1000) * 1.4;
+      const ipRate = ip === 'own' ? 0 : (ip === 'corp' ? 0.08 : 0.12);
+      const ipCost = netRev * ipRate;
+      const totalCogs = brickMfgCost + boxManualCost + ipCost;
+      const gm = ((netRev - totalCogs) / netRev) * 100;
+
+      document.getElementById('sim-msrp').textContent = '$' + msrp.toFixed(2);
+      document.getElementById('sim-netrev').textContent = '$' + netRev.toFixed(2);
+      document.getElementById('sim-cogs').textContent = '$' + totalCogs.toFixed(2);
+      const gmEl = document.getElementById('sim-gm');
+      gmEl.textContent = gm.toFixed(1) + '%';
+      gmEl.className = 'text-base font-bold ' + (gm >= 68 ? 'text-[var(--success)]' : (gm >= 60 ? 'text-[var(--warning)]' : 'text-[var(--error)]'));
+
+      let note = '';
+      if (pieces < 1000) note = '定位：Tier 1 入門禮品級 — 適合高周轉零售與伴手禮。';
+      else if (pieces <= 2500) note = '定位：Tier 2 中階展示級 — 如 11380 公路車採無品牌授權，毛利結構極具優勢。';
+      else if (pieces <= 4500) note = '定位：Tier 3 大型收藏級 — 建議搭配 DTC 首發獨賣守住 70%+ 毛利。';
+      else note = '定位：Tier 4 殿堂旗艦級 — 強烈建議 100% DTC 直營獨賣。';
+      document.getElementById('sim-tier-note').textContent = note;
+    }
+
+    document.querySelectorAll('.sim-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.preset;
+        if (p === '11380') {
+          document.getElementById('sim-pieces').value = 1000;
+          document.getElementById('sim-ppp').value = 0.128;
+          document.getElementById('sim-channel').value = 'hybrid';
+          document.getElementById('sim-ip').value = 'own';
+        } else if (p === '21061') {
+          document.getElementById('sim-pieces').value = 4400;
+          document.getElementById('sim-ppp').value = 0.052;
+          document.getElementById('sim-channel').value = 'hybrid';
+          document.getElementById('sim-ip').value = 'own';
+        } else if (p === '42207') {
+          document.getElementById('sim-pieces').value = 1350;
+          document.getElementById('sim-ppp').value = 0.168;
+          document.getElementById('sim-channel').value = 'hybrid';
+          document.getElementById('sim-ip').value = 'ent';
+        }
+        updateSimulator();
+      });
+    });
+    ['sim-pieces', 'sim-ppp', 'sim-channel', 'sim-ip'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateSimulator);
+      document.getElementById(id).addEventListener('change', updateSimulator);
+    });
+    updateSimulator();
+  </script>
+</body>
+</html>

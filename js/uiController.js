@@ -113,6 +113,9 @@ export class UIController {
     this._bindEvents();
     this._renderSetSwitcher();
     this.selectSet(0);
+    if (window.location.hash === '#proposal') {
+      this.setMode('proposal');
+    }
   }
 
   _cacheElements() {
@@ -121,6 +124,9 @@ export class UIController {
       setSwitcher: $('setSwitcher'),
       btnScrollSetsLeft: $('btnScrollSetsLeft'),
       btnScrollSetsRight: $('btnScrollSetsRight'),
+      btnProposalTab: $('btnProposalTab'),
+      proposalStage: $('proposalStage'),
+      proposalFrame: $('proposalFrame'),
       btnToggleRef: $('btnToggleRef'),
       btnOpenBOM: $('btnOpenBOM'),
       btnStartAssembly: $('btnStartAssembly'),
@@ -204,6 +210,19 @@ export class UIController {
   }
 
   _bindEvents() {
+    if (this.el.btnProposalTab) {
+      this.el.btnProposalTab.addEventListener('click', () => {
+        this.setMode('proposal');
+      });
+    }
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#proposal' && this.mode !== 'proposal') {
+        this.setMode('proposal');
+      } else if (window.location.hash !== '#proposal' && this.mode === 'proposal') {
+        this.setMode('showcase');
+      }
+    });
+
     this.el.btnToggleRef.addEventListener('click', () => {
       this.el.refCard.classList.toggle('hidden');
     });
@@ -481,6 +500,27 @@ export class UIController {
     this.el.boxOverlay.classList.toggle('hidden', mode !== 'box');
     this.el.bagsOverlay.classList.toggle('hidden', mode !== 'bags');
     this.el.manualPanel.classList.toggle('hidden', mode !== 'build');
+    if (this.el.proposalStage) {
+      this.el.proposalStage.classList.toggle('hidden', mode !== 'proposal');
+    }
+    if (this.el.btnProposalTab) {
+      this.el.btnProposalTab.classList.toggle('active', mode === 'proposal');
+    }
+    this.el.setSwitcher.querySelectorAll('.set-tab').forEach((tab, i) => {
+      tab.classList.toggle('active', mode !== 'proposal' && i === this.currentSetIndex);
+    });
+
+    if (mode === 'proposal') {
+      this.el.refCard.classList.add('hidden');
+      if (this.el.proposalFrame && !this.el.proposalFrame.getAttribute('src')) {
+        this.el.proposalFrame.setAttribute('src', 'proposal-analysis.html');
+      }
+      if (window.location.hash !== '#proposal') {
+        history.replaceState(null, '', '#proposal');
+      }
+    } else if (window.location.hash === '#proposal') {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
 
     if (mode === 'showcase') {
       this.engine.showAllBricks();

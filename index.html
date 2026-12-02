@@ -37,6 +37,11 @@
       <button class="switcher-nav-btn" id="btnScrollSetsRight" type="button" aria-label="向右滑動模型清單" title="向右滑動">›</button>
     </div>
 
+    <button class="set-tab proposal-tab" id="btnProposalTab" type="button" title="檢視 2020–2026 樂高財報與提案分析報告">
+      <span class="set-tab-no">📊</span>
+      <span>提案分析</span>
+    </button>
+
     <div class="topbar-actions">
       <button class="btn btn-ghost" id="btnToggleRef" title="對照參考圖片">
         <span class="btn-icon">🖼️</span>
@@ -294,6 +299,11 @@
         </div>
       </div>
     </div>
+
+    <!-- PROPOSAL ANALYSIS REPORT STAGE -->
+    <section class="proposal-stage hidden" id="proposalStage" aria-label="提案分析報告">
+      <iframe id="proposalFrame" class="proposal-iframe" title="提案分析：2020–2026 樂高財報與建築交通工具策略報告"></iframe>
+    </section>
 
     <!-- TOAST NOTIFICATION -->
     <div class="toast hidden" id="toast"></div>
