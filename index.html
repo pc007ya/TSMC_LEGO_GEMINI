@@ -22,7 +22,7 @@
   <!-- TOP HORIZONTAL NAVIGATION BAR: Switch between the 5 TSMC LEGO Sets -->
   <header class="topbar" id="topbar">
     <div class="brand">
-      <div class="lego-badge" aria-hidden="true">LEGO</div>
+      <div class="lego-badge" aria-hidden="true">BRIX</div>
       <div class="brand-text">
         <span class="brand-title">TSMC Architecture</span>
         <span class="brand-sub">台積電全球廠區典藏系列</span>
@@ -31,13 +31,13 @@
 
     <div class="set-switcher-wrap">
       <button class="switcher-nav-btn" id="btnScrollSetsLeft" type="button" aria-label="向左滑動模型清單" title="向左滑動">‹</button>
-      <nav class="set-switcher" id="setSwitcher" aria-label="切換樂高盒組">
-        <!-- Dynamically populated with all LEGO sets -->
+      <nav class="set-switcher" id="setSwitcher" aria-label="切換積木盒組">
+        <!-- Dynamically populated with all sets -->
       </nav>
       <button class="switcher-nav-btn" id="btnScrollSetsRight" type="button" aria-label="向右滑動模型清單" title="向右滑動">›</button>
     </div>
 
-    <button class="set-tab proposal-tab" id="btnProposalTab" type="button" title="檢視 2020–2026 樂高財報與提案分析報告">
+    <button class="set-tab proposal-tab" id="btnProposalTab" type="button" title="檢視 2020–2026 積木產業財報與提案分析報告">
       <span class="set-tab-no">📊</span>
       <span>提案分析</span>
     </button>
@@ -61,7 +61,7 @@
   <!-- MAIN WORKSPACE -->
   <main class="workspace">
     <!-- THREE.JS 3D CANVAS -->
-    <div id="canvasContainer" class="canvas-container" aria-label="3D 樂高模型互動視窗"></div>
+    <div id="canvasContainer" class="canvas-container" aria-label="3D 積木模型互動視窗"></div>
 
     <!-- SHOWCASE MODE: Floating Set Info Card (Top-Left) -->
     <aside class="info-card" id="showcaseInfoCard">
@@ -128,7 +128,7 @@
     <!-- ================================================================
          ASSEMBLY STAGE 1: COLLECTOR'S BOX UNBOXING OVERLAY
          ================================================================ -->
-    <section class="overlay-stage hidden" id="boxOverlay" aria-label="樂高盒裝開箱">
+    <section class="overlay-stage hidden" id="boxOverlay" aria-label="典藏盒裝開箱">
       <div class="box-stage-inner">
         <button class="btn-back-showcase" id="btnCancelBox">← 返回 3D 完整模型</button>
         <div class="lego-box-3d" id="legoBox3d">
@@ -140,7 +140,7 @@
           </div>
           <div class="box-front">
             <div class="box-header-bar">
-              <div class="box-lego-logo">LEGO</div>
+              <div class="box-lego-logo">BRIX</div>
               <div class="box-series-tag">ARCHITECTURE</div>
               <div class="box-specs">
                 <span class="box-age">18+</span>
@@ -223,7 +223,7 @@
         <h3 class="manual-step-title" id="manualStepTitle">步驟標題</h3>
         <p class="manual-step-tip" id="manualStepTip">組裝提示</p>
 
-        <!-- Authentic LEGO Blue-Bordered Parts Callout Box -->
+        <!-- Authentic Manual Blue-Bordered Parts Callout Box -->
         <div class="lego-callout-box">
           <div class="callout-header">
             <span>本步驟所需零件</span>
@@ -232,6 +232,18 @@
           <div class="callout-parts-grid" id="calloutPartsGrid">
             <!-- SVG brick items with xQty -->
           </div>
+        </div>
+
+        <!-- Instruction Booklet 2D Step Assembly Blueprint -->
+        <div class="step-2d-box" id="step2dBox">
+          <div class="step-2d-header">
+            <span class="step-2d-title">📐 2D 步驟組裝圖示</span>
+            <div class="step-2d-view-tabs" id="step2dViewTabs">
+              <button type="button" class="step-2d-tab active" data-view="top">俯視</button>
+              <button type="button" class="step-2d-tab" data-view="side">側視</button>
+            </div>
+          </div>
+          <div class="step-2d-canvas" id="step2dDiagram" aria-label="2D 步驟組裝標示圖"></div>
         </div>
 
         <!-- Bag Parts Tray Toggle / Summary -->

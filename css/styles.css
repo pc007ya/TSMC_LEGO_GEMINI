@@ -76,16 +76,18 @@ html, body {
 .lego-badge {
   width: 40px;
   height: 40px;
-  border-radius: 8px;
-  background: var(--lego-red);
-  color: #FFFFFF;
-  font-weight: 900;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #1E293B, #0F172A);
+  color: #F8FAFC;
+  border: 1.5px solid #F59E0B;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
   font-size: 11px;
   letter-spacing: 0.04em;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.22), 0 2px 6px rgba(201, 26, 9, 0.28);
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.32), 0 2px 6px rgba(15, 23, 42, 0.22);
 }
 
 .brand-text {
@@ -648,13 +650,16 @@ html, body {
 .box-lego-logo {
   width: 44px;
   height: 44px;
-  background: var(--lego-red);
-  border-radius: 6px;
+  background: linear-gradient(145deg, #1E293B, #0F172A);
+  border: 1.5px solid #F59E0B;
+  color: #F8FAFC;
+  border-radius: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 900;
-  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: 11.5px;
   letter-spacing: 0.04em;
 }
 
@@ -1058,6 +1063,7 @@ html, body {
   max-width: 100%;
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
 }
 
 .callout-header {
@@ -1075,7 +1081,7 @@ html, body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
-  max-height: 280px;
+  max-height: 190px;
   overflow-y: auto;
   overflow-x: hidden;
   padding-right: 2px;
@@ -1147,6 +1153,68 @@ html, body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  display: block;
+}
+
+/* Official-Manual-Style 2D Step Assembly Blueprint */
+.step-2d-box {
+  background: linear-gradient(180deg, #CFD9E6 0%, #DCE5F0 100%);
+  border: 1.5px solid #94A3B8;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+.step-2d-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.45);
+  gap: 8px;
+}
+.step-2d-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #1E293B;
+}
+.step-2d-view-tabs {
+  display: inline-flex;
+  background: #E2E8F0;
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+}
+.step-2d-tab {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.step-2d-tab.active {
+  background: #14181F;
+  color: #FFFFFF;
+}
+.step-2d-canvas {
+  width: 100%;
+  height: 172px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  overflow: hidden;
+}
+.step-2d-canvas svg {
+  width: 100%;
+  height: 100%;
   display: block;
 }
 

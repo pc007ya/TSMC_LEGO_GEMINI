@@ -186,6 +186,8 @@ export class UIController {
       manualStepTip: $('manualStepTip'),
       calloutCount: $('calloutCount'),
       calloutPartsGrid: $('calloutPartsGrid'),
+      step2dDiagram: $('step2dDiagram'),
+      step2dViewTabs: $('step2dViewTabs'),
       bagTrayText: $('bagTrayText'),
       btnSwitchBag: $('btnSwitchBag'),
       btnExitBuild: $('btnExitBuild'),
@@ -251,6 +253,14 @@ export class UIController {
         const row = e.target.closest('tr[data-part]');
         if (!row) return;
         this.openPartInspector(row.dataset.part, row.dataset.color, null);
+      });
+    }
+    if (this.el.step2dViewTabs) {
+      this.el.step2dViewTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.step-2d-tab');
+        if (!btn) return;
+        this._step2dViewOverride = btn.dataset.view;
+        this._renderManualPanel();
       });
     }
 
@@ -500,6 +510,7 @@ export class UIController {
     this.currentSetIndex = idx;
     this.currentSet = this.sets[idx];
     this.decalCycleIndex = 0;
+    this._step2dViewOverride = null;
 
     // Update active tab styling & smoothly scroll active tab into view
     this.el.setSwitcher.querySelectorAll('.set-tab').forEach((tab, i) => {
@@ -691,6 +702,9 @@ export class UIController {
       </button>
     `).join('');
 
+    // Render Official-Booklet-Style 2D Step Assembly Blueprint
+    this._renderStep2DDiagram(setCompleted ? totalSteps : displayStepNum);
+
     // Remaining pieces in current bag
     const remainingInBag = this.currentSet.bricks.filter(
       b => b.bag === currentBag.id && b.step > prog.builtStep
@@ -729,6 +743,148 @@ export class UIController {
       : (bagCompleted
         ? '🛍️ 請拆開下一包'
         : (stepMeta.hasSticker ? `🏷️ 貼上貼紙並放置步驟 ${displayStepNum}` : `🧱 放置步驟 ${displayStepNum} 積木`));
+  }
+
+  /**
+   * Renders an official-instruction-booklet-style 2D blueprint for the active step:
+   * - Previously placed bricks in ghosted context
+   * - Current-step bricks in full LEGO color + bright lime-green (#84CC16) placement highlight outline
+   * - Directional snap-in assembly arrow(s) & large booklet step numeral
+   */
+  _renderStep2DDiagram(stepNum) {
+    const host = this.el.step2dDiagram;
+    if (!host || !this.currentSet) return;
+
+    const isVehicle = this.currentSet.id === 'set11_road_bike';
+    const view = this._step2dViewOverride || (isVehicle ? 'side' : 'top');
+    if (this.el.step2dViewTabs) {
+      this.el.step2dViewTabs.querySelectorAll('.step-2d-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === view);
+      });
+    }
+
+    const allUpToStep = this.currentSet.bricks.filter(b => b.step <= stepNum);
+    const prior = allUpToStep.filter(b => b.step < stepNum);
+    const curr = allUpToStep.filter(b => b.step === stepNum);
+    if (!allUpToStep.length) {
+      host.innerHTML = '';
+      return;
+    }
+
+    // Compute 2D bounding box in stud units: top=(x, z), side=(x, -yStud)
+    const getPt = (b) => {
+      const p = PARTS[b.part];
+      const yStud = b.y * 0.4 + (p?.centerOrigin ? 0 : ((p?.h || 1) * 0.2));
+      return view === 'side' ? [b.x, -yStud] : [b.x, b.z];
+    };
+    const getExtent = (b) => {
+      const p = PARTS[b.part];
+      if (!p) return [1, 1];
+      if (p.shape === 'bike_tyre') return view === 'side' ? [30.2, 30.2] : [30.2, 1.6];
+      if (p.shape === 'gear_64t') return view === 'side' ? [8.1, 8.1] : [8.1, 0.6];
+      if (p.shape === 'disc_rotor') return view === 'side' ? [5.4, 5.4] : [5.4, 0.5];
+      if (p.shape === 'gear_20t') return view === 'side' ? [3.2, 3.2] : [3.2, 0.6];
+      if (p.shape === 'bike_rim_seg') return view === 'side' ? [3.2, 6.2] : [6.2, 1.2];
+      const isRot = ((b.rot || 0) % 2) === 1;
+      const bw = b.len || (isRot ? p.d : p.w);
+      const bd = isRot ? p.w : p.d;
+      const bh = p.h * 0.4;
+      return view === 'side' ? [bw, Math.max(0.55, bh)] : [bw, Math.max(0.55, bd)];
+    };
+
+    let minU = Infinity, maxU = -Infinity, minV = Infinity, maxV = -Infinity;
+    for (const b of allUpToStep) {
+      const [u, v] = getPt(b);
+      const [eu, ev] = getExtent(b);
+      if (u - eu / 2 < minU) minU = u - eu / 2;
+      if (u + eu / 2 > maxU) maxU = u + eu / 2;
+      if (v - ev / 2 < minV) minV = v - ev / 2;
+      if (v + ev / 2 > maxV) maxV = v + ev / 2;
+    }
+    const pad = Math.max(3.0, Math.max(maxU - minU, maxV - minV) * 0.14);
+    const vbX = minU - pad;
+    const vbY = minV - pad;
+    const vbW = Math.max(8, (maxU - minU) + pad * 2);
+    const vbH = Math.max(8, (maxV - minV) + pad * 2);
+    const swBase = Math.max(0.08, Math.min(0.45, Math.max(vbW, vbH) * 0.0055));
+
+    const drawBrick = (b, isNew) => {
+      const p = PARTS[b.part];
+      const c = COLORS[b.color] || COLORS.WHITE;
+      if (!p) return '';
+      const [u, v] = getPt(b);
+      const [eu, ev] = getExtent(b);
+      const fill = c.hex;
+      const op = isNew ? (c.transparent ? 0.78 : 0.96) : 0.34;
+      const stroke = isNew ? '#84CC16' : '#475569';
+      const sw = isNew ? (swBase * 1.9).toFixed(2) : (swBase * 0.8).toFixed(2);
+
+      if (view === 'side' && p.shape === 'bike_tyre') {
+        return `<circle cx="${u.toFixed(2)}" cy="${v.toFixed(2)}" r="14.4" fill="none" stroke="${fill}" stroke-width="1.45" opacity="${op}"/>` +
+               (isNew ? `<circle cx="${u.toFixed(2)}" cy="${v.toFixed(2)}" r="15.1" fill="none" stroke="#84CC16" stroke-width="${sw}" stroke-dasharray="1.8 1.2"/>` : '');
+      }
+      if (view === 'side' && (p.shape === 'gear_64t' || p.shape === 'disc_rotor' || p.shape === 'gear_20t' || p.shape === 'stand_roller')) {
+        const r = eu / 2;
+        return `<circle cx="${u.toFixed(2)}" cy="${v.toFixed(2)}" r="${r.toFixed(2)}" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${sw}"/>`;
+      }
+      if (view === 'top' && (p.shape === 'round' || p.shape === 'round_plate' || p.shape === 'round_tile' || p.shape === 'dish' || p.shape === 'cooling_fan')) {
+        const r = Math.min(eu, ev) / 2;
+        return `<circle cx="${u.toFixed(2)}" cy="${v.toFixed(2)}" r="${r.toFixed(2)}" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${sw}"/>`;
+      }
+
+      let deg = 0;
+      if (view === 'side' && b.rz !== undefined) deg = -b.rz;
+      else if (view === 'top' && b.rotDeg !== undefined) deg = -b.rotDeg;
+      else if (view === 'top' && b.ry !== undefined) deg = -b.ry;
+
+      const x0 = (u - eu / 2).toFixed(2);
+      const y0 = (v - ev / 2).toFixed(2);
+      const tf = Math.abs(deg) > 0.5 ? ` transform="rotate(${deg.toFixed(1)} ${u.toFixed(2)} ${v.toFixed(2)})"` : '';
+      return `<rect x="${x0}" y="${y0}" width="${eu.toFixed(2)}" height="${ev.toFixed(2)}" rx="${(swBase * 0.7).toFixed(2)}" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${sw}"${tf}/>`;
+    };
+
+    // Keep SVG crisp & fast even on 13,000-brick UCS sets by sampling ghost background bricks if > 700
+    const priorStride = prior.length > 700 ? Math.ceil(prior.length / 700) : 1;
+    const priorParts = [];
+    for (let i = 0; i < prior.length; i += priorStride) {
+      priorParts.push(drawBrick(prior[i], false));
+    }
+    const currStride = curr.length > 500 ? Math.ceil(curr.length / 500) : 1;
+    const currParts = [];
+    let cSumU = 0, cSumV = 0, cCount = 0;
+    for (let i = 0; i < curr.length; i += currStride) {
+      currParts.push(drawBrick(curr[i], true));
+      const [u, v] = getPt(curr[i]);
+      cSumU += u; cSumV += v; cCount++;
+    }
+
+    // Official-manual style directional assembly arrow pointing into the new bricks
+    let arrowSvg = '';
+    if (cCount > 0) {
+      const cu = cSumU / cCount;
+      const cv = cSumV / cCount;
+      const arrLen = Math.max(2.6, Math.min(vbW, vbH) * 0.16);
+      const head = arrLen * 0.36;
+      const tipY = cv - Math.max(0.8, vbH * 0.04);
+      const tailY = Math.max(vbY + arrLen * 0.3, tipY - arrLen);
+      arrowSvg = `
+        <g>
+          <line x1="${cu.toFixed(2)}" y1="${tailY.toFixed(2)}" x2="${cu.toFixed(2)}" y2="${(tipY - head * 0.55).toFixed(2)}" stroke="#DC2626" stroke-width="${(swBase * 2.8).toFixed(2)}" stroke-linecap="round"/>
+          <polygon points="${cu.toFixed(2)},${tipY.toFixed(2)} ${(cu - head * 0.65).toFixed(2)},${(tipY - head).toFixed(2)} ${(cu + head * 0.65).toFixed(2)},${(tipY - head).toFixed(2)}" fill="#DC2626" stroke="#FFFFFF" stroke-width="${(swBase * 0.7).toFixed(2)}"/>
+        </g>`;
+    }
+
+    const fontSize = (Math.min(vbW, vbH) * 0.16).toFixed(2);
+    const badgeX = (vbX + vbW * 0.035).toFixed(2);
+    const badgeY = (vbY + Math.min(vbW, vbH) * 0.17).toFixed(2);
+
+    host.innerHTML = `
+      <svg viewBox="${vbX.toFixed(2)} ${vbY.toFixed(2)} ${vbW.toFixed(2)} ${vbH.toFixed(2)}" preserveAspectRatio="xMidYMid meet">
+        ${priorParts.join('')}
+        ${currParts.join('')}
+        ${arrowSvg}
+        <text x="${badgeX}" y="${badgeY}" font-family="JetBrains Mono, monospace" font-weight="800" font-size="${fontSize}" fill="#FFFFFF" stroke="#1E293B" stroke-width="${(swBase * 1.4).toFixed(2)}" paint-order="stroke">${stepNum}</text>
+      </svg>`;
   }
 
   _placeNextStep() {
