@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { LDrawLoader } from 'three/addons/loaders/LDrawLoader.js';
 import { PARTS, COLORS } from './legoCatalog.js';
 import { computeBOM, computeBagSummaries, renderPartSVG } from './bomGenerator.js';
 
@@ -210,6 +211,7 @@ export class UIController {
 
       partInspectorPopup: $('partInspectorPopup'),
       partInspectorCanvas: $('partInspectorCanvas'),
+      piCadBadge: $('piCadBadge'),
       piPartId: $('piPartId'),
       piTitle: $('piTitle'),
       piEnName: $('piEnName'),
@@ -877,12 +879,107 @@ export class UIController {
     tick();
   }
 
+  _resolveLDrawPartId(rawId) {
+    if (!rawId) return null;
+    const aliasMap = {
+      '2412bp': '2412b',
+      '2431a': '2431',
+      '3069ba': '3069b',
+      '6636d': '6636',
+      '77850r': '77850',
+      '3004v': '3004',
+      '98138f': '98138',
+      '79756s': '79756',
+      '3069bpr01': '3069b',
+      '3069bpr02': '3069b',
+      '3068bpr01': '3068b',
+      '14769pr01': '14769',
+      '2431pr01': '2431',
+      '3039pr01': '3039',
+      '3039pr02': '3039',
+      '3039pr03': '3039',
+      '3039pr04': '3039',
+      '3039pr05': '3039',
+      '3039pr06': '3039'
+    };
+    return aliasMap[rawId] || rawId;
+  }
+
+  async _loadOfficialLDrawPart(ldrawId, colorKey) {
+    const baseUrl = 'https://cdn.jsdelivr.net/gh/gkjohnson/ldraw-parts-library@master/complete/ldraw/';
+    if (!this._ldrawCache) this._ldrawCache = new Map();
+    if (!this._ldrawLoader) {
+      const loader = new LDrawLoader();
+      loader.setPartsLibraryPath(baseUrl);
+      loader.smoothNormals = true;
+      this._ldrawLoader = loader;
+    }
+
+    let template = this._ldrawCache.get(ldrawId);
+    if (!template) {
+      template = await this._ldrawLoader.loadAsync(`${baseUrl}parts/${ldrawId}.dat`);
+      this._ldrawCache.set(ldrawId, template);
+    }
+
+    const clone = template.clone(true);
+    const c = COLORS[colorKey] || COLORS.WHITE;
+    const brickMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(c.hex),
+      roughness: c.roughness ?? 0.26,
+      metalness: c.metalness ?? 0.04,
+      transparent: !!c.transparent,
+      opacity: c.transparent ? (c.opacity ?? 0.72) : 1.0,
+      side: THREE.DoubleSide
+    });
+    const edgeLineMat = new THREE.LineBasicMaterial({ color: '#1E242B', transparent: true, opacity: 0.26 });
+
+    clone.traverse((child) => {
+      if (child.isMesh) {
+        child.material = brickMat;
+        child.castShadow = true;
+        child.receiveShadow = true;
+      } else if (child.isLineSegments) {
+        child.material = edgeLineMat;
+      }
+    });
+
+    // Convert LDraw Y-down / 20 LDU = 1 stud to Three.js Y-up stud scale
+    const root = new THREE.Group();
+    clone.rotation.x = Math.PI;
+    clone.scale.setScalar(1 / 20);
+    root.add(clone);
+    root.updateMatrixWorld(true);
+
+    const box = new THREE.Box3().setFromObject(root);
+    const center = new THREE.Vector3();
+    const size = new THREE.Vector3();
+    box.getCenter(center);
+    box.getSize(size);
+    clone.position.sub(center);
+    const maxDim = Math.max(size.x, size.y, size.z, 0.5);
+    return { group: root, maxDim };
+  }
+
+  _setInspectorModel(group, maxDim) {
+    const { partRoot, camera, controls, renderer, scene } = this._pi;
+    while (partRoot.children.length > 0) partRoot.remove(partRoot.children[0]);
+    partRoot.add(group);
+    const dist = Math.max(2.6, maxDim * 1.85);
+    camera.position.set(dist * 0.82, dist * 0.58, dist * 0.94);
+    controls.target.set(0, 0, 0);
+    controls.minDistance = Math.max(1.2, maxDim * 0.72);
+    controls.maxDistance = Math.max(8, maxDim * 4.5);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+
   openPartInspector(partKey, colorKey, stepQty = null) {
     const p = PARTS[partKey];
     const c = COLORS[colorKey];
     if (!p || !c || !this.el.partInspectorPopup) return;
 
     this._inspectedPart = { partKey, colorKey };
+    const reqToken = (this._piReqToken = (this._piReqToken || 0) + 1);
     this.el.piPartId.textContent = `#${p.partId}`;
     this.el.piTitle.textContent = p.zh;
     this.el.piEnName.textContent = p.name;
@@ -894,30 +991,45 @@ export class UIController {
       : 0;
     this.el.piQtyVal.textContent = stepQty ? `${stepQty} / ${totalInSet}` : `全套 ${totalInSet}×`;
 
+    if (this.el.piCadBadge) {
+      this.el.piCadBadge.textContent = '載入官方 CAD...';
+      this.el.piCadBadge.classList.remove('official');
+    }
+
     this.el.partInspectorPopup.classList.remove('hidden');
     this._ensurePartInspector3D();
 
-    const { partRoot, camera, controls, renderer } = this._pi;
-    while (partRoot.children.length > 0) partRoot.remove(partRoot.children[0]);
-
-    const preview = this.engine.buildSinglePartPreview(partKey, colorKey);
-    if (preview) {
-      partRoot.add(preview.group);
-      const dist = Math.max(2.6, preview.maxDim * 1.85);
-      camera.position.set(dist * 0.78, dist * 0.56, dist * 0.92);
-      controls.target.set(0, 0, 0);
-      controls.minDistance = Math.max(1.2, preview.maxDim * 0.75);
-      controls.maxDistance = Math.max(8, preview.maxDim * 4.5);
-      controls.update();
-    }
-
     const w = this.el.partInspectorCanvas.clientWidth || 314;
     const h = this.el.partInspectorCanvas.clientHeight || 196;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
+    this._pi.camera.aspect = w / h;
+    this._pi.camera.updateProjectionMatrix();
+    this._pi.renderer.setSize(w, h);
     this._pi.active = true;
-    renderer.render(this._pi.scene, camera);
+
+    // Instant local preview first (includes underside clutch tubes!)
+    const preview = this.engine.buildSinglePartPreview(partKey, colorKey);
+    if (preview) {
+      this._setInspectorModel(preview.group, preview.maxDim);
+    }
+
+    // Async upgrade to real Official LDraw CAD .dat mesh (exact studs, anti-stud tubes, grooves, cutouts!)
+    const ldrawId = this._resolveLDrawPartId(p.partId);
+    if (ldrawId) {
+      this._loadOfficialLDrawPart(ldrawId, colorKey).then((cad) => {
+        if (this._piReqToken !== reqToken) return;
+        this._setInspectorModel(cad.group, cad.maxDim);
+        if (this.el.piCadBadge) {
+          this.el.piCadBadge.textContent = `✓ 官方 LDraw CAD (#${ldrawId}.dat)`;
+          this.el.piCadBadge.classList.add('official');
+        }
+      }).catch(() => {
+        if (this._piReqToken !== reqToken) return;
+        if (this.el.piCadBadge) {
+          this.el.piCadBadge.textContent = '3D 模具模型';
+          this.el.piCadBadge.classList.remove('official');
+        }
+      });
+    }
   }
 
   closePartInspector() {

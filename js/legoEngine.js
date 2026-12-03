@@ -957,30 +957,68 @@ export class LegoEngine {
       colGeo.rotateZ(Math.PI / 2);
       group.add(new THREE.Mesh(colGeo, mat));
     } else if (part.shape === 'macaroni_arc') {
-      // LEGO 79393 3x3 90° Curved Macaroni Tile centered at arc midpoint
+      // LEGO 79393 3x3 90° Curved Macaroni Tile: smooth top (+Z) + hollow recessed underside (-Z) with 3 anti-stud clutch tubes
       const rIn = 1.65;
       const rOut = 2.65;
       const rMid = 2.15;
-      const arcShape = new THREE.Shape();
-      const segs = 14;
-      for (let i = 0; i <= segs; i++) {
-        const a = -Math.PI / 4 + (Math.PI / 2 * i) / segs;
-        const px = -rMid + rOut * Math.cos(a);
-        const py = rOut * Math.sin(a);
-        if (i === 0) arcShape.moveTo(px, py);
-        else arcShape.lineTo(px, py);
+      const segs = 16;
+      const makeArcShape = (ra, rb) => {
+        const sh = new THREE.Shape();
+        for (let i = 0; i <= segs; i++) {
+          const a = -Math.PI / 4 + (Math.PI / 2 * i) / segs;
+          const px = -rMid + rb * Math.cos(a);
+          const py = rb * Math.sin(a);
+          if (i === 0) sh.moveTo(px, py);
+          else sh.lineTo(px, py);
+        }
+        for (let i = segs; i >= 0; i--) {
+          const a = -Math.PI / 4 + (Math.PI / 2 * i) / segs;
+          sh.lineTo(-rMid + ra * Math.cos(a), ra * Math.sin(a));
+        }
+        sh.closePath();
+        return sh;
+      };
+
+      // Top smooth cap (upper 45% of thickness)
+      const capH = h * 0.48;
+      const wallH = h * 0.52;
+      const capGeo = new THREE.ExtrudeGeometry(makeArcShape(rIn, rOut), { depth: capH, bevelEnabled: false });
+      capGeo.translate(0, 0, h / 2 - capH);
+      const capMesh = new THREE.Mesh(capGeo, mat);
+      capMesh.castShadow = true;
+      this._addSubtleEdges(capMesh, capGeo, false);
+      group.add(capMesh);
+
+      // Hollow underside outer & inner skirt walls (-Z)
+      const wallThick = 0.15;
+      for (const [ra, rb] of [[rOut - wallThick, rOut], [rIn, rIn + wallThick]]) {
+        const wGeo = new THREE.ExtrudeGeometry(makeArcShape(ra, rb), { depth: wallH, bevelEnabled: false });
+        wGeo.translate(0, 0, -h / 2);
+        const wMesh = new THREE.Mesh(wGeo, mat);
+        this._addSubtleEdges(wMesh, wGeo, false);
+        group.add(wMesh);
       }
-      for (let i = segs; i >= 0; i--) {
-        const a = -Math.PI / 4 + (Math.PI / 2 * i) / segs;
-        arcShape.lineTo(-rMid + rIn * Math.cos(a), rIn * Math.sin(a));
+
+      // Recessed dark underside floor so the hollow clutch pocket reads crisply
+      const cavGeo = new THREE.ExtrudeGeometry(makeArcShape(rIn + wallThick, rOut - wallThick), { depth: 0.03, bevelEnabled: false });
+      cavGeo.translate(0, 0, h / 2 - capH - 0.03);
+      const cavMat = new THREE.MeshStandardMaterial({ color: mat.color.clone().multiplyScalar(0.55), roughness: 0.55 });
+      group.add(new THREE.Mesh(cavGeo, cavMat));
+
+      // 3 authentic LEGO hollow circular anti-stud clutch tubes along the 3x3 curved underside (-30°, 0°, +30°)
+      const tubeOuter = new THREE.Shape();
+      tubeOuter.absarc(0, 0, 0.33, 0, Math.PI * 2, false);
+      const tubeHole = new THREE.Path();
+      tubeHole.absarc(0, 0, 0.23, 0, Math.PI * 2, true);
+      tubeOuter.holes.push(tubeHole);
+      const tubeGeo = new THREE.ExtrudeGeometry(tubeOuter, { depth: wallH * 0.94, bevelEnabled: false, curveSegments: 16 });
+      tubeGeo.translate(0, 0, -h / 2 + 0.01);
+      for (const deg of [-28, 0, 28]) {
+        const a = (deg * Math.PI) / 180;
+        const tube = new THREE.Mesh(tubeGeo, mat);
+        tube.position.set(-rMid + rMid * Math.cos(a), rMid * Math.sin(a), 0);
+        group.add(tube);
       }
-      arcShape.closePath();
-      const arcGeo = new THREE.ExtrudeGeometry(arcShape, { depth: h, bevelEnabled: false });
-      arcGeo.translate(0, 0, -h / 2);
-      const arcMesh = new THREE.Mesh(arcGeo, mat);
-      arcMesh.castShadow = true;
-      this._addSubtleEdges(arcMesh, arcGeo, false);
-      group.add(arcMesh);
     } else if (part.shape === 'drop_hook') {
       // Forward-facing C-curved road drop handlebar bend in X-Y plane (-95° to +95° around +X)
       const R = 2.75;
@@ -1386,15 +1424,134 @@ export class LegoEngine {
   }
 
   /**
+   * Adds authentic LEGO underside hollow cavity + anti-stud coupling tubes (and 77850 open top studs)
+   * when inspecting an individual piece in the 360° Part Inspector popup.
+   */
+  _addInspectorClutchDetails(mesh, part, colorKey) {
+    const matObj = this._getMaterial(colorKey, part.print);
+    const mat = part.print ? matObj.baseMat : matObj;
+    const cavMat = new THREE.MeshStandardMaterial({
+      color: mat.color.clone().multiplyScalar(0.52),
+      roughness: 0.58,
+      metalness: 0.04
+    });
+
+    const w = part.w * STUD;
+    const d = part.d * STUD;
+    const h = part.h * PLATE;
+    const wall = 0.14;
+    const recessH = Math.min(h * 0.55, 0.24);
+    const isBottomCentered = !!part.centerOrigin;
+    const yBot = isBottomCentered ? -h / 2 : 0;
+
+    const standardRectShapes = new Set(['brick', 'plate', 'tile', 'grille', 'vent_brick', 'slope', 'curved_slope', 'fluted_pillar']);
+    const aeroFlatShapes = new Set(['aero_beam', 'stand_leg_clad']);
+
+    // LEGO 77850 Plate Special 1x3 Rounded Open Studs: show 3 hollow open studs on top (+Y)
+    if (part.partId === '77850') {
+      const openOuter = new THREE.Shape();
+      openOuter.absarc(0, 0, 0.30, 0, Math.PI * 2, false);
+      const openHole = new THREE.Path();
+      openHole.absarc(0, 0, 0.18, 0, Math.PI * 2, true);
+      openOuter.holes.push(openHole);
+      const osGeo = new THREE.ExtrudeGeometry(openOuter, { depth: STUD_H, bevelEnabled: false, curveSegments: 16 });
+      osGeo.rotateX(-Math.PI / 2);
+      const nStuds = Math.max(1, part.w);
+      for (let i = 0; i < nStuds; i++) {
+        const sx = (i - (nStuds - 1) / 2) * STUD;
+        const sm = new THREE.Mesh(osGeo, mat);
+        sm.position.set(sx, h / 2, 0);
+        mesh.add(sm);
+      }
+    }
+
+    if (part.shape === 'round' || part.shape === 'round_plate' || part.shape === 'round_tile' || part.shape === 'cooling_fan') {
+      const r = (Math.min(w, d) / 2) - GAP;
+      const cavGeo = new THREE.CylinderGeometry(Math.max(0.18, r - wall), Math.max(0.18, r - wall), 0.03, 24);
+      const cav = new THREE.Mesh(cavGeo, cavMat);
+      cav.position.y = yBot + 0.012;
+      mesh.add(cav);
+
+      const tubeShape = new THREE.Shape();
+      tubeShape.absarc(0, 0, Math.min(0.34, r * 0.68), 0, Math.PI * 2, false);
+      const hole = new THREE.Path();
+      hole.absarc(0, 0, Math.min(0.24, r * 0.46), 0, Math.PI * 2, true);
+      tubeShape.holes.push(hole);
+      const tGeo = new THREE.ExtrudeGeometry(tubeShape, { depth: recessH, bevelEnabled: false, curveSegments: 16 });
+      tGeo.rotateX(Math.PI / 2);
+      const tube = new THREE.Mesh(tGeo, mat);
+      tube.position.y = yBot + recessH - 0.01;
+      mesh.add(tube);
+      return;
+    }
+
+    if (!standardRectShapes.has(part.shape) && !(aeroFlatShapes.has(part.shape) && !part.partId.startsWith('32'))) {
+      return;
+    }
+
+    const bw = w - GAP * 2;
+    const bd = d - GAP * 2;
+    if (bw <= wall * 2.2 || bd <= wall * 2.2) return;
+
+    // Dark recessed underside cavity plane
+    const cav = new THREE.Mesh(new THREE.BoxGeometry(bw - wall * 2, 0.025, bd - wall * 2), cavMat);
+    cav.position.y = yBot + 0.010;
+    mesh.add(cav);
+
+    // Classic LEGO underside anti-stud coupling tubes
+    const makeTubeGeo = (rOut, rIn) => {
+      const sh = new THREE.Shape();
+      sh.absarc(0, 0, rOut, 0, Math.PI * 2, false);
+      const hl = new THREE.Path();
+      hl.absarc(0, 0, rIn, 0, Math.PI * 2, true);
+      sh.holes.push(hl);
+      const g = new THREE.ExtrudeGeometry(sh, { depth: recessH, bevelEnabled: false, curveSegments: 16 });
+      g.rotateX(Math.PI / 2);
+      return g;
+    };
+
+    if (part.w >= 2 && part.d >= 2) {
+      const tGeo = makeTubeGeo(0.37, 0.26);
+      const halfW = (part.w - 2) / 2;
+      const halfD = (part.d - 2) / 2;
+      for (let ix = 0; ix < part.w - 1; ix++) {
+        for (let iz = 0; iz < part.d - 1; iz++) {
+          const tube = new THREE.Mesh(tGeo, mat);
+          tube.position.set((ix - halfW) * STUD, yBot + recessH - 0.01, (iz - halfD) * STUD);
+          mesh.add(tube);
+        }
+      }
+    } else if (part.w > 1 || part.d > 1) {
+      const tGeo = makeTubeGeo(0.22, 0.13);
+      const len = Math.max(part.w, part.d);
+      const alongX = part.w >= part.d;
+      const halfL = (len - 2) / 2;
+      for (let i = 0; i < len - 1; i++) {
+        const off = (i - halfL) * STUD;
+        const tube = new THREE.Mesh(tGeo, mat);
+        tube.position.set(alongX ? off : 0, yBot + recessH - 0.01, alongX ? 0 : off);
+        mesh.add(tube);
+      }
+    } else {
+      const tGeo = makeTubeGeo(0.32, 0.23);
+      const tube = new THREE.Mesh(tGeo, mat);
+      tube.position.set(0, yBot + recessH - 0.01, 0);
+      mesh.add(tube);
+    }
+  }
+
+  /**
    * Builds a centered standalone 3D mesh of a single (partKey, colorKey) for the floating Part Inspector popup.
    */
   buildSinglePartPreview(partKey, colorKey) {
+    const part = PARTS[partKey];
     const built = this._buildBrickMesh({ part: partKey, color: colorKey, x: 0, y: 0, z: 0, rot: 0 });
-    if (!built) return null;
+    if (!built || !part) return null;
     const wrapper = new THREE.Group();
     const mesh = built.mesh;
     mesh.position.set(0, 0, 0);
     mesh.rotation.set(0, 0, 0);
+    this._addInspectorClutchDetails(mesh, part, colorKey);
     mesh.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(mesh);
     const center = new THREE.Vector3();
