@@ -142,8 +142,32 @@ export function renderPartSVG(item) {
       </svg>`;
   }
 
-  if (item.shape === 'bar' || item.shape === 'bike_spoke' || item.shape === 'technic_pin' || item.shape === 'aero_beam') {
-    const bh = item.shape === 'aero_beam' ? 9 : 5;
+  if (item.shape === 'sti_lever') {
+    return `
+      <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
+        <path d="M 16,8 L 28,10 L 25,36 L 19,34 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>
+      </svg>`;
+  }
+
+  if (item.shape === 'saddle_shell') {
+    return `
+      <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
+        <path d="M 6,21 Q 18,17 38,22 L 36,26 Q 19,22 8,25 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>
+      </svg>`;
+  }
+
+  if (item.shape === 'aero_lug_3stud') {
+    return `
+      <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
+        <rect x="7" y="17" width="30" height="10" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>
+        <circle cx="13" cy="22" r="2.2" fill="none" stroke="${stroke}" stroke-width="1.1"/>
+        <circle cx="22" cy="22" r="2.2" fill="none" stroke="${stroke}" stroke-width="1.1"/>
+        <circle cx="31" cy="22" r="2.2" fill="none" stroke="${stroke}" stroke-width="1.1"/>
+      </svg>`;
+  }
+
+  if (item.shape === 'bar' || item.shape === 'bike_spoke' || item.shape === 'technic_pin' || item.shape === 'aero_beam' || item.shape === 'stand_leg_clad') {
+    const bh = (item.shape === 'aero_beam' || item.shape === 'stand_leg_clad') ? 9 : 5;
     return `
       <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
         <rect x="6" y="${22 - bh / 2}" width="32" height="${bh}" rx="${bh / 2}" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>

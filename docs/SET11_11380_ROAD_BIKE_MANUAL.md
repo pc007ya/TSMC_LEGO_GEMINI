@@ -1,7 +1,7 @@
 # LEGO Architecture #11380 — LEGO Icons 公路車 (Road Bike)
 
 > **LEGO Icons Road Bike — 1:3 Aero Racing Edition**  
-> 📍 LEGO Icons 運動典藏系列 (60 × 19 × 36 cm・1,015 PCS) ｜ 底座尺寸：**76 × 24 凸點** ｜ 總零件數：**1015 PCS** ｜ 獨立料號：**42 種** ｜ 分包：**8 包** ｜ 步驟：**24 步** ｜ LDraw 檔：[`SET11_11380_ROAD_BIKE.ldr`](./SET11_11380_ROAD_BIKE.ldr)
+> 📍 LEGO Icons 運動典藏系列 (60 × 19 × 36 cm・1,015 PCS) ｜ 底座尺寸：**76 × 24 凸點** ｜ 總零件數：**1015 PCS** ｜ 獨立料號：**39 種** ｜ 分包：**8 包** ｜ 步驟：**24 步** ｜ LDraw 檔：[`SET11_11380_ROAD_BIKE.ldr`](./SET11_11380_ROAD_BIKE.ldr)
 
 ## 1. 盒組設計簡介
 
@@ -11,54 +11,54 @@
 
 | 袋號 | 分包主題 | 對應步驟 | 零件數 | 獨立料號 |
 | :---: | :--- | :---: | :---: | :---: |
-| **BAG 1** | 第 1 包：可拆式深藍灰駐車訓練展示架與防滑滾輪 | Step 1–3 | **152** | 12 |
+| **BAG 1** | 第 1 包：可拆式深藍灰駐車訓練展示架與防滑滾輪 | Step 1–3 | **174** | 11 |
 | **BAG 2** | 第 2 包：後輪總成・破風輪圈、張力鋼絲、碟煞與 20T 飛輪 | Step 4–6 | **70** | 10 |
-| **BAG 3** | 第 3 包：亮紅破風後三角・雙後下叉、後上叉與後變速吊耳 | Step 7–9 | **134** | 12 |
-| **BAG 4** | 第 4 包：Kamm-Tail 破風立管、可調式座管、坐墊與透紅尾燈 | Step 10–12 | **118** | 7 |
-| **BAG 5** | 第 5 包：五通中軸、64齒大型大盤、前變速導板與曲柄卡踏 | Step 13–15 | **76** | 10 |
-| **BAG 6** | 第 6 包：粗壯破風下管、水平上管、頭管與雙葉式前叉總成 | Step 16–18 | **262** | 8 |
-| **BAG 7** | 第 7 包：前輪總成、一體式破風龍頭、彎把與雙控變速煞車把 | Step 19–21 | **122** | 17 |
-| **BAG 8** | 第 8 包：72 目金屬銀傳動鏈條繞設與可拆式運動水壺架完工 | Step 22–24 | **81** | 6 |
+| **BAG 3** | 第 3 包：亮紅破風後三角・雙後下叉、後上叉與後變速吊耳 | Step 7–9 | **140** | 11 |
+| **BAG 4** | 第 4 包：Kamm-Tail 破風立管、可調式座管、坐墊與透紅尾燈 | Step 10–12 | **116** | 9 |
+| **BAG 5** | 第 5 包：五通中軸、64齒大型大盤、前變速導板與曲柄卡踏 | Step 13–15 | **78** | 12 |
+| **BAG 6** | 第 6 包：粗壯破風下管、水平上管、頭管與雙葉式前叉總成 | Step 16–18 | **235** | 10 |
+| **BAG 7** | 第 7 包：前輪總成、一體式破風龍頭、彎把與雙控變速煞車把 | Step 19–21 | **124** | 15 |
+| **BAG 8** | 第 8 包：72 目金屬銀傳動鏈條繞設與可拆式運動水壺架完工 | Step 22–24 | **78** | 5 |
 
 ## 3. 樂高官方風格組裝說明書
 
 ### 🛍️ 第 1 包：可拆式深藍灰駐車訓練展示架與防滑滾輪
 
 #### STEP 1 — 組裝駐車訓練展示架前後橫向防滑底座與 4 顆橡膠滾輪
-- **要點**：以深藍灰科技厚連桿拼出前後兩組橫向平衡底桿（X = -35.2 與 -10.8），兩端裝上共 4 顆霧黑橡膠防滑滾輪，確保車身穩固接地。
+- **要點**：依說明書第 1 包組裝前後兩組橫向底座（X = -35.0 與 -11.0）：中央為深藍灰光磚包覆橋座、兩側為黑色防滑圓管套筒，末端鎖上共 4 顆霧黑橡膠防滑滾輪。
 - **本步驟取件 (52 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
 | **28×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
-| **8×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 深藍灰 (#199) |
+| **6×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 深藍灰 (#199) |
+| **4×** | `3069ba` | 1×2 車架平滑飾板 (3069b) (Tile 1 x 2 Smooth Frame Cladding) | 淺藍灰 (#194) |
 | **4×** | `3705` | 4L 科技十字軸 (3705) (Technic Axle 4L) | 曜石黑 (#26) |
 | **4×** | `4617848` | 訓練展示架防滑滾輪 (Wheel & Rubber Roller (Display Stand)) | 霧黑橡膠 (#256) |
-| **4×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 淺藍灰 (#194) |
-| **2×** | `32278` | 1×15 科技厚連桿 (Technic Liftarm Thick 1 x 15) | 深藍灰 (#199) |
-| **2×** | `32525` | 1×11 科技厚連桿 (Technic Liftarm Thick 1 x 11) | 曜石黑 (#26) |
+| **4×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 曜石黑 (#26) |
+| **2×** | `6636d` | 1×6 光磚包覆展示架斜桿 (Tile-Clad Aero Stand Beam 1 x 6) | 深藍灰 (#199) |
 
-#### STEP 2 — 架設展示架左右雙側 A 字型內傾支撐斜桿組
-- **要點**：自前後橫桿兩側（Z = ±6.8）向上內傾收攏至後輪軸高度（Z = ±2.65），雙排並列深藍灰與黑色科技厚連桿構成高剛性 A 字三角架。
-- **本步驟取件 (76 件)**：
-
-| 數量 | LEGO 料號 | 零件名稱 | 顏色 |
-| :---: | :---: | :--- | :--- |
-| **56×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
-| **8×** | `32525` | 1×11 科技厚連桿 (Technic Liftarm Thick 1 x 11) | 深藍灰 (#199) |
-| **8×** | `32525` | 1×11 科技厚連桿 (Technic Liftarm Thick 1 x 11) | 曜石黑 (#26) |
-| **4×** | `32523` | 1×3 科技厚連桿 (Technic Liftarm Thick 1 x 3) | 淺藍灰 (#194) |
-
-#### STEP 3 — 安裝 A 字架頂點補強板與後輪軸快拆托架夾具
-- **要點**：於左右 A 字頂端鎖上深藍灰對角補強板與曜石黑可拆式後軸 U 型承托座，讓整台公路車可隨時取下獨立展示。
-- **本步驟取件 (24 件)**：
+#### STEP 2 — 架設光磚包覆深藍灰雙側 A 字型內傾支撐斜桿組
+- **要點**：對照說明書 p.96 與 p.132：展示架四支 A 字斜桿外層以平滑深藍灰光磚完整包覆（無外露插銷孔），自底座內傾匯聚至後輪軸高度。
+- **本步驟取件 (92 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
-| **16×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
-| **2×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 深藍灰 (#199) |
-| **2×** | `3069ba` | 1×2 車架平滑飾板 (3069b) (Tile 1 x 2 Smooth Frame Cladding) | 淺藍灰 (#194) |
-| **2×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 深藍灰 (#199) |
+| **64×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
+| **16×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 深藍灰 (#199) |
+| **12×** | `6636d` | 1×6 光磚包覆展示架斜桿 (Tile-Clad Aero Stand Beam 1 x 6) | 深藍灰 (#199) |
+
+#### STEP 3 — 安裝 A 字架頂點科技多孔補強板與黑色後軸快拆托座
+- **要點**：於左右 A 字頂端鎖上說明書 p.96 標誌性的深藍灰科技多孔三角補強板，以及帶有紅色軸端標記的曜石黑方形後軸快拆夾座。
+- **本步驟取件 (30 件)**：
+
+| 數量 | LEGO 料號 | 零件名稱 | 顏色 |
+| :---: | :---: | :--- | :--- |
+| **20×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
+| **2×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 台積紅 (#21) |
+| **2×** | `3069ba` | 1×2 車架平滑飾板 (3069b) (Tile 1 x 2 Smooth Frame Cladding) | 深藍灰 (#199) |
+| **2×** | `32316` | 1×5 科技厚連桿 (Technic Liftarm Thick 1 x 5) | 深藍灰 (#199) |
+| **2×** | `32523` | 1×3 科技厚連桿 (Technic Liftarm Thick 1 x 3) | 深藍灰 (#199) |
 | **2×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 曜石黑 (#26) |
 
 ### 🛍️ 第 2 包：後輪總成・破風輪圈、張力鋼絲、碟煞與 20T 飛輪
@@ -97,80 +97,78 @@
 
 ### 🛍️ 第 3 包：亮紅破風後三角・雙後下叉、後上叉與後變速吊耳
 
-#### STEP 7 — 組裝亮紅後勾爪、左側油壓碟煞卡鉗與右側後變速雙導輪擺臂
-- **要點**：於後輪軸兩側扣上亮紅車架勾爪，左側卡入曜石黑油壓碟煞卡鉗包覆碟盤，右側向下延伸組裝後變速器吊耳與上下雙導輪籠（Jockey Pulleys）。
+#### STEP 7 — 組裝亮紅階梯式後勾爪盒、左側碟煞卡鉗與右側後變速雙導輪擺臂
+- **要點**：依說明書 p.96 與 p.226 拼出寬厚亮紅後勾爪與 1×3 圓端三孔耳片，左側卡入黑色油壓碟煞卡鉗，右側組裝後變速吊耳與上下雙導輪籠。
 - **本步驟取件 (27 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
 | **12×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
-| **4×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 深藍灰 (#199) |
+| **5×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 深藍灰 (#199) |
 | **2×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 淺藍灰 (#194) |
-| **2×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 台積紅 (#21) |
+| **2×** | `77850r` | 1×3 圓端三孔強化耳片 (77850) (Plate Special 1 x 3 Rounded (3 Open Studs)) | 台積紅 (#21) |
 | **2×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 台積紅 (#21) |
 | **1×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 曜石黑 (#26) |
 | **1×** | `3069ba` | 1×2 車架平滑飾板 (3069b) (Tile 1 x 2 Smooth Frame Cladding) | 淺藍灰 (#194) |
-| **1×** | `32316` | 1×5 科技厚連桿 (Technic Liftarm Thick 1 x 5) | 曜石黑 (#26) |
-| **1×** | `32316` | 1×5 科技厚連桿 (Technic Liftarm Thick 1 x 5) | 深藍灰 (#199) |
+| **1×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 曜石黑 (#26) |
 | **1×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 曜石黑 (#26) |
 
-#### STEP 8 — 建構亮紅非對稱破風雙後下叉（Chainstays）
-- **要點**：自左右後勾爪向前延伸至五通中軸（X = -4.2, Y = 13.7），以亮紅流線破風磚包覆科技連桿核心，上緣飾以黑色防鏈條拍擊護片。
-- **本步驟取件 (56 件)**：
+#### STEP 8 — 建構亮紅階梯折角式雙後下叉（Stepped Aero Chainstays）
+- **要點**：還原說明書 p.96 與 p.226 的經典兩段折角後下叉：後段寬厚水平亮紅方塊銜接勾爪，中前段平滑斜降收攏至五通中軸。
+- **本步驟取件 (60 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
-| **36×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
-| **8×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 台積紅 (#21) |
-| **4×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 台積紅 (#21) |
-| **4×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 曜石黑 (#26) |
-| **4×** | `32524` | 1×7 科技厚連桿 (Technic Liftarm Thick 1 x 7) | 台積紅 (#21) |
+| **40×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
+| **10×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 台積紅 (#21) |
+| **7×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 台積紅 (#21) |
+| **3×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 曜石黑 (#26) |
 
-#### STEP 9 — 安裝現代低風阻下移式雙後上叉（Dropped Aero Seatstays）
-- **要點**：還原現代競賽氣動車標誌性的下移式後上叉幾何：自後勾爪斜向攀升銜接於立管中上段（Y = 30.8），大幅縮減迎風面積。
-- **本步驟取件 (51 件)**：
+#### STEP 9 — 安裝細長平滑亮紅下移式雙後上叉（Dropped Aero Seatstays）
+- **要點**：對照說明書 p.96 綠色箭頭組裝步驟：以平滑無孔的亮紅纖細破風斜桿自後勾爪攀升至立管中上段（Y = 30.8），尾端卡入亮紅氣動轉接耳。
+- **本步驟取件 (53 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
 | **32×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
+| **11×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 台積紅 (#21) |
 | **10×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 台積紅 (#21) |
-| **9×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 台積紅 (#21) |
 
 ### 🛍️ 第 4 包：Kamm-Tail 破風立管、可調式座管、坐墊與透紅尾燈
 
-#### STEP 10 — 砌築紅黑雙色 Kamm-Tail 截尾破風立管與立管三通束頭
-- **要點**：自五通中軸以 73° 競賽立管角向上延伸至上管交會處（Y = 35.4），前段為亮紅雙側流線破風面，後緣鑲嵌曜石黑平滑截尾飾條。
-- **本步驟取件 (62 件)**：
+#### STEP 10 — 砌築紅黑雙色截尾破風立管與 77850 三孔立管三通束頭
+- **要點**：對照說明書 p.132 步驟 229：以切面亮紅磚塊疊砌 73° 破風立管，後緣鑲嵌整條平滑曜石黑截尾光磚，頂端兩側鎖上標誌性的紅色 1×3 圓端三孔耳片（#77850）。
+- **本步驟取件 (64 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
 | **42×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
 | **13×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 台積紅 (#21) |
 | **6×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 曜石黑 (#26) |
+| **2×** | `77850r` | 1×3 圓端三孔強化耳片 (77850) (Plate Special 1 x 3 Rounded (3 Open Studs)) | 台積紅 (#21) |
 | **1×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 曜石黑 (#26) |
 
-#### STEP 11 — 插入可調高度曜石黑破風座管與可拆式透亮紅 LED 尾燈
-- **要點**：將黑色 Kamm-Tail 破風座管插入立管束頭向上延伸至 Y = 44.4，並於座管後緣卡入深藍灰燈座與透亮尾燈紅警示燈（說明書標號 9）。
-- **本步驟取件 (28 件)**：
+#### STEP 11 — 插入層疊式曜石黑破風座管與可拆式透亮紅尾燈
+- **要點**：依說明書 p.96 與 p.132 疊砌分節式黑色破風座管向上延伸至 Y = 44.3，後緣扣上深藍灰燈架與透亮尾燈紅警示燈。
+- **本步驟取件 (30 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
 | **20×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
-| **3×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 曜石黑 (#26) |
-| **2×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 曜石黑 (#26) |
+| **4×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 曜石黑 (#26) |
+| **3×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 曜石黑 (#26) |
 | **2×** | `3069ba` | 1×2 車架平滑飾板 (3069b) (Tile 1 x 2 Smooth Frame Cladding) | 透亮尾燈紅 (#36) |
 | **1×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 深藍灰 (#199) |
 
-#### STEP 12 — 組裝雙金屬座弓與流線人體工學曜石黑競速坐墊
-- **要點**：在座管頂端鎖入淺藍灰夾頭與雙側金屬座弓，上方鋪設後寬前窄、中空減壓造型的曜石黑流線公路車坐墊。
-- **本步驟取件 (28 件)**：
+#### STEP 12 — 組裝中空鏤空座弓與超薄流線曜石黑競速坐墊
+- **要點**：對照說明書 p.8 與 p.132：在座管夾頭上方架設前後斜撐座弓並保留中空鏤空三角間隙，頂端安裝後寬前尖的超薄競速坐墊殼體。
+- **本步驟取件 (22 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
 | **18×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
-| **4×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 曜石黑 (#26) |
 | **3×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 深藍灰 (#199) |
-| **3×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 曜石黑 (#26) |
+| **1×** | `79756s` | 流線競速公路車坐墊殼體 (Sculpted Racing Saddle Top Shell) | 曜石黑 (#26) |
 
 ### 🛍️ 第 5 包：五通中軸、64齒大型大盤、前變速導板與曲柄卡踏
 
@@ -187,65 +185,71 @@
 | **1×** | `79393` | 3×3 彎月弧形前變速導板 (79393) (Tile 3 x 3 Curved Macaroni (Derailleur)) | 淺藍灰 (#194) |
 | **1×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 曜石黑 (#26) |
 
-#### STEP 14 — 安裝 7861 64齒淺藍灰大型大盤齒輪與右側驅動曲柄
-- **要點**：於五通右側（+Z = 1.52）扣入直徑達 8 格的 #7861 64 齒大型正齒輪大盤，外接曜石黑右驅動側曲柄連桿。
-- **本步驟取件 (21 件)**：
+#### STEP 14 — 安裝 7861 64齒淺藍灰大型大盤齒輪與寬幅破風右驅動曲柄
+- **要點**：對照說明書 p.227：於五通右側扣入 #7861 64 齒大型齒輪大盤，並組裝外覆平滑光磚的寬幅曜石黑破風右曲柄。
+- **本步驟取件 (22 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
 | **18×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
 | **1×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 曜石黑 (#26) |
-| **1×** | `32524` | 1×7 科技厚連桿 (Technic Liftarm Thick 1 x 7) | 曜石黑 (#26) |
+| **1×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 淺藍灰 (#194) |
+| **1×** | `6636d` | 1×6 光磚包覆展示架斜桿 (Tile-Clad Aero Stand Beam 1 x 6) | 曜石黑 (#26) |
 | **1×** | `7861` | 64齒大型大盤齒輪 (7861) (Technic Gear 64 Tooth Spur Chainring) | 淺藍灰 (#194) |
 
-#### STEP 15 — 安裝左側 180° 對向曲柄與雙側公路車競賽卡踏
-- **要點**：於五通左側安裝呈 180° 對向延伸的黑色左曲柄，並在左右曲柄末端裝上可自由旋轉的深藍灰公路車競賽卡踏（Clipless Pedals）。
-- **本步驟取件 (26 件)**：
+#### STEP 15 — 安裝左側 180° 寬幅破風曲柄與雙側鏤空框公路車卡踏
+- **要點**：於五通左側安裝對稱寬幅黑色左曲柄，末端裝上說明書 p.226 所示的深藍灰鏤空框公路車競賽卡踏。
+- **本步驟取件 (27 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
 | **18×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
 | **2×** | `3069ba` | 1×2 車架平滑飾板 (3069b) (Tile 1 x 2 Smooth Frame Cladding) | 曜石黑 (#26) |
 | **2×** | `3705` | 4L 科技十字軸 (3705) (Technic Axle 4L) | 深藍灰 (#199) |
-| **2×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 深藍灰 (#199) |
+| **2×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 深藍灰 (#199) |
 | **1×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 曜石黑 (#26) |
-| **1×** | `32524` | 1×7 科技厚連桿 (Technic Liftarm Thick 1 x 7) | 曜石黑 (#26) |
+| **1×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 淺藍灰 (#194) |
+| **1×** | `6636d` | 1×6 光磚包覆展示架斜桿 (Tile-Clad Aero Stand Beam 1 x 6) | 曜石黑 (#26) |
 
 ### 🛍️ 第 6 包：粗壯破風下管、水平上管、頭管與雙葉式前叉總成
 
-#### STEP 16 — 拼砌粗壯流線破風下管（Aero Down Tube）與雙側平滑導流殼
-- **要點**：以多層 #79756 雙側圓弧破風磚與 SNOT 側向核心自五通以 43.5° 向上延伸至頭管下端（X = +16.5, Y = 33.2），呈現粗壯飽滿的碳纖維氣動下管截面。
-- **本步驟取件 (110 件)**：
+#### STEP 16 — 拼砌粗壯切面亮紅破風下管與整條頂部黑色光磚脊線
+- **要點**：對照說明書 p.156 與 p.226：以雙層切面亮紅 #79756 破風磚砌出寬厚碳纖維下管截面，並在下管頂緣貫穿鋪設整條曜石黑平滑光磚脊線。
+- **本步驟取件 (82 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
-| **68×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
+| **40×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
 | **21×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 台積紅 (#21) |
 | **14×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 台積紅 (#21) |
 | **7×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 曜石黑 (#26) |
 
-#### STEP 17 — 銜接水平競賽幾何上管（Top Tube）與 73° 破風頭管總成
-- **要點**：架設近乎水平的亮紅破風上管連接立管三通與頭管上端，並組裝整合轉向軸承座的亮紅/曜石黑氣動頭管，閉合主車架鑽石大三角。
-- **本步驟取件 (85 件)**：
+#### STEP 17 — 銜接纖細黑脊亮紅水平上管與黑色飾蓋破風頭管總成
+- **要點**：對照說明書 p.132、p.156 步驟 264 與 p.226：架設纖細亮紅側板與頂部整排黑色光磚組成的水平上管，頭管前額扣上標誌性的 1×2 黑色平光磚與垂直 1×4 亮紅前鼻飾磚。
+- **本步驟取件 (80 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
-| **62×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
-| **9×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 台積紅 (#21) |
+| **44×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
+| **16×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 台積紅 (#21) |
+| **7×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 曜石黑 (#26) |
 | **7×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 台積紅 (#21) |
-| **6×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 曜石黑 (#26) |
+| **2×** | `77850r` | 1×3 圓端三孔強化耳片 (77850) (Plate Special 1 x 3 Rounded (3 Open Studs)) | 台積紅 (#21) |
+| **2×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 台積紅 (#21) |
+| **1×** | `3069ba` | 1×2 車架平滑飾板 (3069b) (Tile 1 x 2 Smooth Frame Cladding) | 曜石黑 (#26) |
 | **1×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 曜石黑 (#26) |
 
-#### STEP 18 — 組裝刺刀式亮紅雙葉破風前叉（Aero Twin-Blade Fork）與前碟煞卡鉗
-- **要點**：自頭管下肩蓋分裂出左右對稱寬幅亮紅破風前叉腿直抵前輪軸（X = +22.3, Y = 15.1），並於左叉腿內側鎖上前油壓碟煞卡鉗。
-- **本步驟取件 (67 件)**：
+#### STEP 18 — 組裝直刃式亮紅雙葉破風前叉（p.156）與前油壓碟煞卡鉗
+- **要點**：依說明書 p.156 雙葉破風前叉結構，以平滑切面亮紅磚分段拼砌左右對稱直刃叉腿直抵前軸，尾端裝上黑色內叉勾爪與左叉前碟煞卡鉗。
+- **本步驟取件 (73 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
 | **40×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
 | **11×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 台積紅 (#21) |
+| **10×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 台積紅 (#21) |
 | **8×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 台積紅 (#21) |
-| **6×** | `32524` | 1×7 科技厚連桿 (Technic Liftarm Thick 1 x 7) | 台積紅 (#21) |
+| **2×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 曜石黑 (#26) |
 | **1×** | `3069ba` | 1×2 車架平滑飾板 (3069b) (Tile 1 x 2 Smooth Frame Cladding) | 淺藍灰 (#194) |
 | **1×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 曜石黑 (#26) |
 
@@ -275,20 +279,18 @@
 | **1×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 金屬銀 (#315) |
 | **1×** | `7970` | 241×12 公路車巨型橡膠外胎 (7970) (Tyre 241 x 12 Road Bike) | 霧黑橡膠 (#256) |
 
-#### STEP 21 — 安裝一體式曜石黑破風龍頭、公路車下彎把與淺藍灰雙控變速煞車把
-- **要點**：於頭管上方鎖入內走線一體式黑色破風龍頭與碼錶延伸座，兩側展開扁平空氣力學橫把、下把位 C 型彎管，以及標誌性的淺藍灰雙控變速煞車撥桿（STI Levers）。
-- **本步驟取件 (51 件)**：
+#### STEP 21 — 安裝一體式破風龍頭、防滑纏帶下彎把與流線淺藍灰雙控變速煞車把
+- **要點**：對照說明書 p.226 駕駛艙特寫：於頭管上方鎖入厚實黑色一體式龍頭與分節防滑纏帶橫把，兩側接上 C 型彎把下把位、人體工學握套，以及流線切角造型的淺藍灰雙控變速煞車撥片。
+- **本步驟取件 (53 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
 | **26×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
-| **9×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 曜石黑 (#26) |
+| **15×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 曜石黑 (#26) |
 | **5×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 曜石黑 (#26) |
 | **3×** | `3069ba` | 1×2 車架平滑飾板 (3069b) (Tile 1 x 2 Smooth Frame Cladding) | 深藍灰 (#199) |
-| **2×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 淺藍灰 (#194) |
-| **2×** | `32523` | 1×3 科技厚連桿 (Technic Liftarm Thick 1 x 3) | 曜石黑 (#26) |
 | **2×** | `6535446` | 公路車彎把下把位彎管 (Bar Curved Drop Handlebar Bend) | 曜石黑 (#26) |
-| **2×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 淺藍灰 (#194) |
+| **2×** | `6535447` | 公路車雙控變速煞車撥片 (Slope Wedge Dual-Control Brake/Shift Blade) | 淺藍灰 (#194) |
 
 ### 🛍️ 第 8 包：72 目金屬銀傳動鏈條繞設與可拆式運動水壺架完工
 
@@ -310,12 +312,11 @@
 
 #### STEP 24 — 加裝下管曜石黑水壺架與可拆卸深藍灰運動水壺完工
 - **要點**：於下管預留螺孔鎖上黑色包覆式水壺架，放入由圓柱瓶身（#6473422）與排檔頭圓頂吸嘴蓋（#3584）組成的可拆卸競速水壺，1,015 片 LEGO Icons #11380 公路車華麗落成！
-- **本步驟取件 (9 件)**：
+- **本步驟取件 (6 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
 | **3×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 曜石黑 (#26) |
-| **3×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
 | **1×** | `3584` | 運動水壺吸嘴蓋 (3584) (Gear Shifter Dome (Bottle Cap)) | 曜石黑 (#26) |
 | **1×** | `6473422` | 可拆卸運動水壺瓶身 (6473422) (Cylinder 3 x 3 Cycling Water Bottle) | 深藍灰 (#199) |
 | **1×** | `77850` | 1×3 圓端流線連接板 (77850) (Plate Special 1 x 3 Rounded Open Studs) | 曜石黑 (#26) |
@@ -324,45 +325,42 @@
 
 | LEGO 料號 | 零件名稱 (繁中) | Part Name (EN) | 顏色 | Color ID | 數量 |
 | :---: | :--- | :--- | :--- | :---: | :---: |
-| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 曜石黑 (Black) | #26 | **591** |
+| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 曜石黑 (Black) | #26 | **558** |
 | `14696` | 金屬銀強化傳動鏈條目 (14696) | Technic Link Reinforced Beveled (Chain) | 金屬銀 (Flat Silver) | #315 | **72** |
-| `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 台積紅 (Bright Red) | #21 | **57** |
-| `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 台積紅 (Bright Red) | #21 | **50** |
-| `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 曜石黑 (Black) | #26 | **41** |
+| `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 台積紅 (Bright Red) | #21 | **53** |
+| `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 台積紅 (Bright Red) | #21 | **52** |
+| `77850` | 1×3 圓端流線連接板 (77850) | Plate Special 1 x 3 Rounded Open Studs | 台積紅 (Bright Red) | #21 | **39** |
+| `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 曜石黑 (Black) | #26 | **38** |
+| `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 曜石黑 (Black) | #26 | **28** |
 | `7967` | 1×11×2 雙彎張力輪輻連桿 (7967) | Technic Link 1 x 11 x 2 Angled Spoke | 深藍灰 (Dark Bluish Gray) | #199 | **24** |
 | `7978` | 224×12 破風輪圈弧段 (7978) | Wheel 224 x 12 Aero Rim Segment | 鈦金屬深灰 (Titanium Metallic) | #87 | **24** |
-| `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 曜石黑 (Black) | #26 | **20** |
-| `77850` | 1×3 圓端流線連接板 (77850) | Plate Special 1 x 3 Rounded Open Studs | 台積紅 (Bright Red) | #21 | **13** |
-| `77850` | 1×3 圓端流線連接板 (77850) | Plate Special 1 x 3 Rounded Open Studs | 深藍灰 (Dark Bluish Gray) | #199 | **11** |
-| `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 深藍灰 (Dark Bluish Gray) | #199 | **10** |
-| `32524` | 1×7 科技厚連桿 | Technic Liftarm Thick 1 x 7 | 台積紅 (Bright Red) | #21 | **10** |
-| `32525` | 1×11 科技厚連桿 | Technic Liftarm Thick 1 x 11 | 曜石黑 (Black) | #26 | **10** |
-| `32525` | 1×11 科技厚連桿 | Technic Liftarm Thick 1 x 11 | 深藍灰 (Dark Bluish Gray) | #199 | **8** |
+| `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 深藍灰 (Dark Bluish Gray) | #199 | **22** |
+| `6636d` | 1×6 光磚包覆展示架斜桿 | Tile-Clad Aero Stand Beam 1 x 6 | 深藍灰 (Dark Bluish Gray) | #199 | **14** |
+| `77850` | 1×3 圓端流線連接板 (77850) | Plate Special 1 x 3 Rounded Open Studs | 深藍灰 (Dark Bluish Gray) | #199 | **10** |
 | `77850` | 1×3 圓端流線連接板 (77850) | Plate Special 1 x 3 Rounded Open Studs | 鈦金屬深灰 (Titanium Metallic) | #87 | **8** |
 | `3705` | 4L 科技十字軸 (3705) | Technic Axle 4L | 曜石黑 (Black) | #26 | **7** |
-| `77850` | 1×3 圓端流線連接板 (77850) | Plate Special 1 x 3 Rounded Open Studs | 淺藍灰 (Light Bluish Gray) | #194 | **6** |
-| `3069ba` | 1×2 車架平滑飾板 (3069b) | Tile 1 x 2 Smooth Frame Cladding | 淺藍灰 (Light Bluish Gray) | #194 | **4** |
-| `32523` | 1×3 科技厚連桿 | Technic Liftarm Thick 1 x 3 | 淺藍灰 (Light Bluish Gray) | #194 | **4** |
+| `3069ba` | 1×2 車架平滑飾板 (3069b) | Tile 1 x 2 Smooth Frame Cladding | 淺藍灰 (Light Bluish Gray) | #194 | **6** |
+| `77850` | 1×3 圓端流線連接板 (77850) | Plate Special 1 x 3 Rounded Open Studs | 曜石黑 (Black) | #26 | **6** |
+| `77850r` | 1×3 圓端三孔強化耳片 (77850) | Plate Special 1 x 3 Rounded (3 Open Studs) | 台積紅 (Bright Red) | #21 | **6** |
+| `3069ba` | 1×2 車架平滑飾板 (3069b) | Tile 1 x 2 Smooth Frame Cladding | 深藍灰 (Dark Bluish Gray) | #199 | **5** |
+| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 淺藍灰 (Light Bluish Gray) | #194 | **4** |
 | `4617848` | 訓練展示架防滑滾輪 | Wheel & Rubber Roller (Display Stand) | 霧黑橡膠 (Rubber Black) | #256 | **4** |
 | `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 深藍灰 (Dark Bluish Gray) | #199 | **4** |
-| `3069ba` | 1×2 車架平滑飾板 (3069b) | Tile 1 x 2 Smooth Frame Cladding | 深藍灰 (Dark Bluish Gray) | #199 | **3** |
-| `77850` | 1×3 圓端流線連接板 (77850) | Plate Special 1 x 3 Rounded Open Studs | 曜石黑 (Black) | #26 | **3** |
-| `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 淺藍灰 (Light Bluish Gray) | #194 | **2** |
+| `3069ba` | 1×2 車架平滑飾板 (3069b) | Tile 1 x 2 Smooth Frame Cladding | 曜石黑 (Black) | #26 | **3** |
+| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 台積紅 (Bright Red) | #21 | **2** |
 | `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 金屬銀 (Flat Silver) | #315 | **2** |
-| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 淺藍灰 (Light Bluish Gray) | #194 | **2** |
 | `3069ba` | 1×2 車架平滑飾板 (3069b) | Tile 1 x 2 Smooth Frame Cladding | 透亮尾燈紅 (Trans-Red) | #36 | **2** |
-| `3069ba` | 1×2 車架平滑飾板 (3069b) | Tile 1 x 2 Smooth Frame Cladding | 曜石黑 (Black) | #26 | **2** |
-| `32278` | 1×15 科技厚連桿 | Technic Liftarm Thick 1 x 15 | 深藍灰 (Dark Bluish Gray) | #199 | **2** |
-| `32523` | 1×3 科技厚連桿 | Technic Liftarm Thick 1 x 3 | 曜石黑 (Black) | #26 | **2** |
-| `32524` | 1×7 科技厚連桿 | Technic Liftarm Thick 1 x 7 | 曜石黑 (Black) | #26 | **2** |
+| `32316` | 1×5 科技厚連桿 | Technic Liftarm Thick 1 x 5 | 深藍灰 (Dark Bluish Gray) | #199 | **2** |
+| `32523` | 1×3 科技厚連桿 | Technic Liftarm Thick 1 x 3 | 深藍灰 (Dark Bluish Gray) | #199 | **2** |
 | `3705` | 4L 科技十字軸 (3705) | Technic Axle 4L | 深藍灰 (Dark Bluish Gray) | #199 | **2** |
 | `6285654` | 公路車通風碟煞盤 | Technic Disc Brake Rotor | 金屬銀 (Flat Silver) | #315 | **2** |
 | `6535446` | 公路車彎把下把位彎管 | Bar Curved Drop Handlebar Bend | 曜石黑 (Black) | #26 | **2** |
+| `6535447` | 公路車雙控變速煞車撥片 | Slope Wedge Dual-Control Brake/Shift Blade | 淺藍灰 (Light Bluish Gray) | #194 | **2** |
+| `6636d` | 1×6 光磚包覆展示架斜桿 | Tile-Clad Aero Stand Beam 1 x 6 | 曜石黑 (Black) | #26 | **2** |
 | `7970` | 241×12 公路車巨型橡膠外胎 (7970) | Tyre 241 x 12 Road Bike | 霧黑橡膠 (Rubber Black) | #256 | **2** |
-| `32316` | 1×5 科技厚連桿 | Technic Liftarm Thick 1 x 5 | 曜石黑 (Black) | #26 | **1** |
-| `32316` | 1×5 科技厚連桿 | Technic Liftarm Thick 1 x 5 | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
 | `3584` | 運動水壺吸嘴蓋 (3584) | Gear Shifter Dome (Bottle Cap) | 曜石黑 (Black) | #26 | **1** |
 | `6473422` | 可拆卸運動水壺瓶身 (6473422) | Cylinder 3 x 3 Cycling Water Bottle | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
 | `7161` | 20齒單向棘輪飛輪 (7161) | Technic Gear 20 Tooth Freewheel Ratchet | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
 | `7861` | 64齒大型大盤齒輪 (7861) | Technic Gear 64 Tooth Spur Chainring | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
 | `79393` | 3×3 彎月弧形前變速導板 (79393) | Tile 3 x 3 Curved Macaroni (Derailleur) | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
+| `79756s` | 流線競速公路車坐墊殼體 | Sculpted Racing Saddle Top Shell | 曜石黑 (Black) | #26 | **1** |

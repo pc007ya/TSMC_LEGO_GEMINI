@@ -18,7 +18,7 @@
 | **#21042** | **臺中綠美圖 UCS 典藏版 (`Taichung Green Museumbrary — SANAA`)** | **76 × 52** | **13,855** | 28 | 17 步 / 6 包 / 1 貼紙 | [MD](./docs/SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY_MANUAL.md) · [CSV](./docs/SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY_BOM.csv) · [LDR](./docs/SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY.ldr) |
 | **#21043** | **臺中市政府・臺灣大道市政大樓 UCS 典藏版 (`Taichung City Hall`)** | **76 × 48** | **8,338** | 67 | 16 步 / 6 包 / 1 貼紙 | [MD](./docs/SET09_21043_TAICHUNG_CITY_HALL_MANUAL.md) · [CSV](./docs/SET09_21043_TAICHUNG_CITY_HALL_BOM.csv) · [LDR](./docs/SET09_21043_TAICHUNG_CITY_HALL.ldr) |
 | **#21044** | **大疆天空之城 MOC-244414 1:800 精準還原版 (`DJI Sky City`)** | **30 × 22** | **3,481** | 83 | 13 步 / 6 包 / 1 貼紙 | [MD](./docs/SET10_21044_DJI_SKY_CITY_MANUAL.md) · [CSV](./docs/SET10_21044_DJI_SKY_CITY_BOM.csv) · [LDR](./docs/SET10_21044_DJI_SKY_CITY.ldr) |
-| **#11380** | **LEGO Icons 公路車 (`Road Bike`)** | **76 × 24** | **1,015** | 42 | 24 步 / 8 包 / 0 貼紙 | [MD](./docs/SET11_11380_ROAD_BIKE_MANUAL.md) · [CSV](./docs/SET11_11380_ROAD_BIKE_BOM.csv) · [LDR](./docs/SET11_11380_ROAD_BIKE.ldr) |
+| **#11380** | **LEGO Icons 公路車 (`Road Bike`)** | **76 × 24** | **1,015** | 39 | 24 步 / 8 包 / 0 貼紙 | [MD](./docs/SET11_11380_ROAD_BIKE_MANUAL.md) · [CSV](./docs/SET11_11380_ROAD_BIKE_BOM.csv) · [LDR](./docs/SET11_11380_ROAD_BIKE.ldr) |
 
 👉 [五廠區料號核對摘要](./docs/TSMC_LEGO_BOM_AUDIT.md) · [合併核對 CSV](./docs/TSMC_LEGO_BOM_AUDIT.csv) · [設計總覽](./docs/TSMC_LEGO_MASTER_DESIGN.md)
 

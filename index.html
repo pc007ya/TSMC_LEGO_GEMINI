@@ -305,6 +305,38 @@
       <iframe id="proposalFrame" class="proposal-iframe" title="提案分析：2020–2026 樂高財報與建築交通工具策略報告"></iframe>
     </section>
 
+    <!-- FLOATING 3D PART INSPECTOR POPUP -->
+    <div class="part-inspector-popup hidden" id="partInspectorPopup" role="dialog" aria-label="個別零件 3D 檢閱視窗">
+      <div class="pi-header">
+        <div class="pi-title-wrap">
+          <span class="pi-part-id" id="piPartId">#3001</span>
+          <strong class="pi-title" id="piTitle">零件名稱</strong>
+        </div>
+        <button class="icon-close" id="btnClosePartInspector" aria-label="關閉零件檢閱">✕</button>
+      </div>
+      <div class="pi-viewport" id="partInspectorCanvas">
+        <span class="pi-drag-hint">拖曳 360° 旋轉檢視</span>
+      </div>
+      <div class="pi-details">
+        <div class="pi-en-name" id="piEnName">Part Name EN</div>
+        <div class="pi-meta-grid">
+          <div class="pi-meta-item">
+            <span class="pi-meta-label">顏色</span>
+            <span class="pi-meta-val" id="piColorVal"></span>
+          </div>
+          <div class="pi-meta-item">
+            <span class="pi-meta-label">尺寸 (W×D×H)</span>
+            <span class="pi-meta-val" id="piDimVal">-</span>
+          </div>
+          <div class="pi-meta-item">
+            <span class="pi-meta-label">本步驟 / 全套</span>
+            <span class="pi-meta-val" id="piQtyVal">-</span>
+          </div>
+        </div>
+        <button class="btn btn-primary pi-locate-btn" id="btnLocatePartIn3D">🔍 在主畫面高亮標示此零件</button>
+      </div>
+    </div>
+
     <!-- TOAST NOTIFICATION -->
     <div class="toast hidden" id="toast"></div>
   </main>

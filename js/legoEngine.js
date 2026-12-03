@@ -821,23 +821,29 @@ export class LegoEngine {
           }
         }
       } else if (part.partId === '79756') {
-        // Sculpted Kamm-tail / oval aero road-frame tube section extruded along +X
-        const ry = bh / 2;
+        // Authentic LEGO 79756 brick-built chamfered aero frame block (crisp faceted cross-section, NOT a round cylinder!)
+        const rx = bh / 2;
         const rz = bd / 2;
-        const cylGeo = new THREE.CylinderGeometry(1, 1, bw, 20);
-        cylGeo.rotateZ(Math.PI / 2);
-        cylGeo.scale(1, ry, rz * 0.88);
-        const tube = new THREE.Mesh(cylGeo, mat);
-        tube.castShadow = true;
-        tube.receiveShadow = true;
-        group.add(tube);
+        const c = 0.22; // chamfer bevel
+        const prof = new THREE.Shape();
+        prof.moveTo(-rz + c, -rx);
+        prof.lineTo(rz - c, -rx);
+        prof.lineTo(rz, -rx + c);
+        prof.lineTo(rz, rx - c);
+        prof.lineTo(rz - c, rx);
+        prof.lineTo(-rz + c, rx);
+        prof.lineTo(-rz, rx - c);
+        prof.lineTo(-rz, -rx + c);
+        prof.closePath();
 
-        const spineGeo = this._getBoxGeo(bw, bh * 0.72, bd * 0.68);
-        const spine = new THREE.Mesh(spineGeo, mat);
-        spine.castShadow = true;
-        spine.receiveShadow = true;
-        this._addSubtleEdges(spine, spineGeo, false);
-        group.add(spine);
+        const aeroGeo = new THREE.ExtrudeGeometry(prof, { depth: bw, bevelEnabled: false });
+        aeroGeo.translate(0, 0, -bw / 2);
+        aeroGeo.rotateY(Math.PI / 2);
+        const aeroMesh = new THREE.Mesh(aeroGeo, mat);
+        aeroMesh.castShadow = true;
+        aeroMesh.receiveShadow = true;
+        this._addSubtleEdges(aeroMesh, aeroGeo, false);
+        group.add(aeroMesh);
       } else {
         const boxGeo = this._getBoxGeo(bw, bh, bd);
         const box = new THREE.Mesh(boxGeo, mat);
@@ -846,6 +852,99 @@ export class LegoEngine {
         this._addSubtleEdges(box, boxGeo, !!cDef.transparent);
         group.add(box);
       }
+    } else if (part.shape === 'stand_leg_clad') {
+      // Smooth tile-clad Dark Bluish Gray stand leg beam (exact match to 6650287.pdf p96/p132/p226: sleek tiled faces, no holes on legs)
+      const bw = (b.len || part.w) * STUD - GAP * 2;
+      const bh = h - 0.012;
+      const bd = d - GAP * 2;
+      const bodyGeo = this._getBoxGeo(bw, bh, bd);
+      const body = new THREE.Mesh(bodyGeo, mat);
+      body.castShadow = true;
+      body.receiveShadow = true;
+      this._addSubtleEdges(body, bodyGeo, false);
+      group.add(body);
+
+      // Subtle beveled top tile cladding strip
+      const capGeo = this._getBoxGeo(bw - 0.06, 0.14, bd * 0.92);
+      const cap = new THREE.Mesh(capGeo, mat);
+      cap.position.y = bh / 2 + 0.05;
+      this._addSubtleEdges(cap, capGeo, false);
+      group.add(cap);
+    } else if (part.shape === 'aero_lug_3stud') {
+      // LEGO 77850 1x3 Rounded Plate with 3 Open Studs (signature #11380 Seat Cluster & Dropout lug from p132 step 229!)
+      const bw = (b.len || part.w) * STUD - GAP * 2;
+      const bh = 0.88;
+      const bd = 0.34;
+      const r = bh / 2;
+      const halfSpan = Math.max(0.1, bw / 2 - r);
+      const lugShape = new THREE.Shape();
+      lugShape.absarc(halfSpan, 0, r, -Math.PI / 2, Math.PI / 2, false);
+      lugShape.absarc(-halfSpan, 0, r, Math.PI / 2, Math.PI * 1.5, false);
+      lugShape.closePath();
+
+      const lugGeo = new THREE.ExtrudeGeometry(lugShape, { depth: bd, bevelEnabled: false, curveSegments: 14 });
+      lugGeo.translate(0, 0, -bd / 2);
+      const lug = new THREE.Mesh(lugGeo, mat);
+      lug.castShadow = true;
+      this._addSubtleEdges(lug, lugGeo, false);
+      group.add(lug);
+
+      // 3 raised hollow open studs facing +Z and -Z
+      const studRingGeo = new THREE.CylinderGeometry(0.28, 0.28, bd + 0.28, 14);
+      studRingGeo.rotateX(Math.PI / 2);
+      const holeGeo = new THREE.CylinderGeometry(0.14, 0.14, bd + 0.32, 10);
+      holeGeo.rotateX(Math.PI / 2);
+      const darkMat = this._getMaterial('BLACK');
+      for (let i = -1; i <= 1; i++) {
+        const sx = i * Math.min(0.95, halfSpan);
+        const sMesh = new THREE.Mesh(studRingGeo, mat);
+        sMesh.position.x = sx;
+        group.add(sMesh);
+        const hMesh = new THREE.Mesh(holeGeo, darkMat);
+        hMesh.position.x = sx;
+        group.add(hMesh);
+      }
+    } else if (part.shape === 'sti_lever') {
+      // Sculpted Light Bluish Gray Dual-Control STI Brake/Shift Wedge Paddle (exact match to p226!)
+      const bladeShape = new THREE.Shape();
+      bladeShape.moveTo(-0.55,  2.10);
+      bladeShape.lineTo( 0.65,  1.95);
+      bladeShape.lineTo( 1.05, -2.05);
+      bladeShape.lineTo( 0.15, -2.25);
+      bladeShape.lineTo(-0.45, -0.30);
+      bladeShape.closePath();
+      const bladeGeo = new THREE.ExtrudeGeometry(bladeShape, { depth: 0.56, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 1 });
+      bladeGeo.translate(0, 0, -0.28);
+      const blade = new THREE.Mesh(bladeGeo, mat);
+      blade.castShadow = true;
+      this._addSubtleEdges(blade, bladeGeo, false);
+      group.add(blade);
+    } else if (part.shape === 'saddle_shell') {
+      // Razor-thin sculpted Black Racing Saddle Top Shell (wide rear wings tapering to narrow nose, matching p008 & p132!)
+      const topShape = new THREE.Shape();
+      topShape.moveTo(-5.4, -1.95);
+      topShape.quadraticCurveTo(-5.6, 0, -5.4, 1.95);
+      topShape.quadraticCurveTo(-2.4, 1.85, -0.4, 0.72);
+      topShape.lineTo(4.9, 0.44);
+      topShape.quadraticCurveTo(5.5, 0, 4.9, -0.44);
+      topShape.lineTo(-0.4, -0.72);
+      topShape.quadraticCurveTo(-2.4, -1.85, -5.4, -1.95);
+      topShape.closePath();
+
+      const shellGeo = new THREE.ExtrudeGeometry(topShape, { depth: 0.46, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 2 });
+      shellGeo.rotateX(-Math.PI / 2);
+      const shell = new THREE.Mesh(shellGeo, mat);
+      shell.castShadow = true;
+      shell.receiveShadow = true;
+      this._addSubtleEdges(shell, shellGeo, false);
+      group.add(shell);
+
+      // Subtle upturned tail kick
+      const tailGeo = this._getBoxGeo(1.6, 0.22, 3.2);
+      const tail = new THREE.Mesh(tailGeo, mat);
+      tail.position.set(-4.5, 0.48, 0);
+      tail.rotation.z = -0.14;
+      group.add(tail);
     } else if (part.shape === 'technic_pin') {
       const span = (b.len || part.w) * STUD - 0.06;
       const pinGeo = new THREE.CylinderGeometry(0.23, 0.23, Math.max(0.3, span), 12);
@@ -1284,6 +1383,71 @@ export class LegoEngine {
     const wire = new THREE.LineSegments(wireGeo, wireMat);
     wire.position.copy(center);
     this.highlightGroup.add(wire);
+  }
+
+  /**
+   * Builds a centered standalone 3D mesh of a single (partKey, colorKey) for the floating Part Inspector popup.
+   */
+  buildSinglePartPreview(partKey, colorKey) {
+    const built = this._buildBrickMesh({ part: partKey, color: colorKey, x: 0, y: 0, z: 0, rot: 0 });
+    if (!built) return null;
+    const wrapper = new THREE.Group();
+    const mesh = built.mesh;
+    mesh.position.set(0, 0, 0);
+    mesh.rotation.set(0, 0, 0);
+    mesh.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(mesh);
+    const center = new THREE.Vector3();
+    const size = new THREE.Vector3();
+    box.getCenter(center);
+    box.getSize(size);
+    mesh.position.sub(center);
+    wrapper.add(mesh);
+    const maxDim = Math.max(size.x, size.y, size.z, 0.5);
+    return { group: wrapper, maxDim };
+  }
+
+  /**
+   * Highlights all placed instances of a specific (partKey, colorKey) in the main 3D scene.
+   */
+  highlightPart(partKey, colorKey) {
+    this.clearHighlight();
+    const wireMat = new THREE.LineBasicMaterial({ color: '#2563EB', transparent: true, opacity: 0.92 });
+    let count = 0;
+    const totalBox = new THREE.Box3();
+    for (const entry of this.brickEntries) {
+      if (entry.data.part !== partKey || entry.data.color !== colorKey) continue;
+      const box = new THREE.Box3();
+      const p = PARTS[entry.data.part];
+      if (entry.kind === 'mesh' && (p.centerOrigin || entry.data.rx !== undefined || entry.data.ry !== undefined || entry.data.rz !== undefined)) {
+        const prevY = entry.mesh.position.y;
+        entry.mesh.position.y = entry.basePos.y;
+        entry.mesh.updateMatrixWorld(true);
+        box.expandByObject(entry.mesh);
+        entry.mesh.position.y = prevY;
+        entry.mesh.updateMatrixWorld(true);
+      } else {
+        const isRot = ((entry.data.rot || 0) % 2) === 1;
+        const w = (isRot ? p.d : p.w) * STUD;
+        const d = (isRot ? p.w : p.d) * STUD;
+        const h = p.h * PLATE;
+        box.expandByPoint(new THREE.Vector3(entry.basePos.x - w / 2, entry.basePos.y, entry.basePos.z - d / 2));
+        box.expandByPoint(new THREE.Vector3(entry.basePos.x + w / 2, entry.basePos.y + h, entry.basePos.z + d / 2));
+      }
+      totalBox.union(box);
+      if (count < 40) {
+        box.expandByScalar(0.08);
+        const s = new THREE.Vector3();
+        const c = new THREE.Vector3();
+        box.getSize(s);
+        box.getCenter(c);
+        const wire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s.x, s.y, s.z)), wireMat);
+        wire.position.copy(c);
+        this.highlightGroup.add(wire);
+      }
+      count++;
+    }
+    return count;
   }
 
   focusCamera(camPos, targetPos, duration = 0.75) {

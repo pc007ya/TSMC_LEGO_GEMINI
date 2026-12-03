@@ -1,3 +1,6 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { PARTS, COLORS } from './legoCatalog.js';
 import { computeBOM, computeBagSummaries, renderPartSVG } from './bomGenerator.js';
 
 /**
@@ -205,11 +208,50 @@ export class UIController {
       btnExportLDR: $('btnExportLDR'),
       btnExportCSV: $('btnExportCSV'),
 
+      partInspectorPopup: $('partInspectorPopup'),
+      partInspectorCanvas: $('partInspectorCanvas'),
+      piPartId: $('piPartId'),
+      piTitle: $('piTitle'),
+      piEnName: $('piEnName'),
+      piColorVal: $('piColorVal'),
+      piDimVal: $('piDimVal'),
+      piQtyVal: $('piQtyVal'),
+      btnClosePartInspector: $('btnClosePartInspector'),
+      btnLocatePartIn3D: $('btnLocatePartIn3D'),
+
       toast: $('toast')
     };
   }
 
   _bindEvents() {
+    if (this.el.btnClosePartInspector) {
+      this.el.btnClosePartInspector.addEventListener('click', () => this.closePartInspector());
+    }
+    if (this.el.btnLocatePartIn3D) {
+      this.el.btnLocatePartIn3D.addEventListener('click', () => {
+        if (!this._inspectedPart) return;
+        const { partKey, colorKey } = this._inspectedPart;
+        const count = this.engine.highlightPart(partKey, colorKey);
+        this.showToast(count > 0
+          ? `🔍 已在 3D 模型中以藍框標示 ${count} 處此零件位置`
+          : '此零件目前尚未出現在 3D 畫面中');
+      });
+    }
+    if (this.el.calloutPartsGrid) {
+      this.el.calloutPartsGrid.addEventListener('click', (e) => {
+        const card = e.target.closest('.callout-part-item');
+        if (!card) return;
+        this.openPartInspector(card.dataset.part, card.dataset.color, Number(card.dataset.stepQty || 0));
+      });
+    }
+    if (this.el.bomTableBody) {
+      this.el.bomTableBody.addEventListener('click', (e) => {
+        const row = e.target.closest('tr[data-part]');
+        if (!row) return;
+        this.openPartInspector(row.dataset.part, row.dataset.color, null);
+      });
+    }
+
     if (this.el.btnProposalTab) {
       this.el.btnProposalTab.addEventListener('click', () => {
         this.setMode('proposal');
@@ -637,14 +679,14 @@ export class UIController {
     const stepBom = computeBOM(this.currentSet.bricks, { step: stepMeta.step });
     this.el.calloutCount.textContent = `${stepBom.totalCount} 件`;
     this.el.calloutPartsGrid.innerHTML = stepBom.items.map(item => `
-      <div class="callout-part-item" title="${item.partZh} (${item.partName}) - ${item.colorZh}">
+      <button type="button" class="callout-part-item" data-part="${item.partKey}" data-color="${item.colorKey}" data-step-qty="${item.qty}" title="點擊檢閱 3D 零件：${item.partZh} (${item.partName}) - ${item.colorZh}">
         ${renderPartSVG(item)}
         <div class="callout-part-info">
           <span class="callout-qty">${item.qty}×</span>
           <span class="callout-name">${item.partZh}</span>
           <span class="callout-id">#${item.partId}・${item.colorZh}</span>
         </div>
-      </div>
+      </button>
     `).join('');
 
     // Remaining pieces in current bag
@@ -773,7 +815,7 @@ export class UIController {
     const bom = computeBOM(this.currentSet.bricks, filter);
 
     this.el.bomTableBody.innerHTML = bom.items.map(item => `
-      <tr>
+      <tr data-part="${item.partKey}" data-color="${item.colorKey}" title="點擊檢閱獨立 3D 零件">
         <td>${renderPartSVG(item)}</td>
         <td><code>${item.partId}</code></td>
         <td>
@@ -789,6 +831,100 @@ export class UIController {
         <td class="num">${item.qty}×</td>
       </tr>
     `).join('');
+  }
+
+  _ensurePartInspector3D() {
+    if (this._pi) return;
+    const container = this.el.partInspectorCanvas;
+    const w = container.clientWidth || 314;
+    const h = container.clientHeight || 196;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 200);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(w, h);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    container.insertBefore(renderer.domElement, container.firstChild);
+
+    const hemi = new THREE.HemisphereLight('#FFFFFF', '#CBD5E1', 1.15);
+    scene.add(hemi);
+    const key = new THREE.DirectionalLight('#FFFDF8', 1.35);
+    key.position.set(12, 18, 16);
+    scene.add(key);
+    const fill = new THREE.DirectionalLight('#DCEBFF', 0.55);
+    fill.position.set(-14, 10, -10);
+    scene.add(fill);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.enablePan = false;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 2.4;
+
+    const partRoot = new THREE.Group();
+    scene.add(partRoot);
+
+    this._pi = { scene, camera, renderer, controls, partRoot, rafId: null, active: false };
+    const tick = () => {
+      this._pi.rafId = requestAnimationFrame(tick);
+      if (!this._pi.active) return;
+      controls.update();
+      renderer.render(scene, camera);
+    };
+    tick();
+  }
+
+  openPartInspector(partKey, colorKey, stepQty = null) {
+    const p = PARTS[partKey];
+    const c = COLORS[colorKey];
+    if (!p || !c || !this.el.partInspectorPopup) return;
+
+    this._inspectedPart = { partKey, colorKey };
+    this.el.piPartId.textContent = `#${p.partId}`;
+    this.el.piTitle.textContent = p.zh;
+    this.el.piEnName.textContent = p.name;
+    this.el.piColorVal.innerHTML = `<span class="color-dot" style="background:${c.hex};flex-shrink:0;"></span><span>${c.zh}</span>`;
+    this.el.piDimVal.textContent = `${p.w}×${p.d}×${p.h}`;
+
+    const totalInSet = this.currentSet
+      ? this.currentSet.bricks.filter(b => b.part === partKey && b.color === colorKey).length
+      : 0;
+    this.el.piQtyVal.textContent = stepQty ? `${stepQty} / ${totalInSet}` : `全套 ${totalInSet}×`;
+
+    this.el.partInspectorPopup.classList.remove('hidden');
+    this._ensurePartInspector3D();
+
+    const { partRoot, camera, controls, renderer } = this._pi;
+    while (partRoot.children.length > 0) partRoot.remove(partRoot.children[0]);
+
+    const preview = this.engine.buildSinglePartPreview(partKey, colorKey);
+    if (preview) {
+      partRoot.add(preview.group);
+      const dist = Math.max(2.6, preview.maxDim * 1.85);
+      camera.position.set(dist * 0.78, dist * 0.56, dist * 0.92);
+      controls.target.set(0, 0, 0);
+      controls.minDistance = Math.max(1.2, preview.maxDim * 0.75);
+      controls.maxDistance = Math.max(8, preview.maxDim * 4.5);
+      controls.update();
+    }
+
+    const w = this.el.partInspectorCanvas.clientWidth || 314;
+    const h = this.el.partInspectorCanvas.clientHeight || 196;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+    this._pi.active = true;
+    renderer.render(this._pi.scene, camera);
+  }
+
+  closePartInspector() {
+    if (this.el.partInspectorPopup) {
+      this.el.partInspectorPopup.classList.add('hidden');
+    }
+    if (this._pi) this._pi.active = false;
   }
 
   showToast(message) {

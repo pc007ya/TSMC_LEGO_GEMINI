@@ -149,9 +149,13 @@ export const PARTS = {
   technic_axle_4:      { partId: '3705',    name: 'Technic Axle 4L',                          zh: '4L 科技十字軸 (3705)',             w: 4,  d: 1,  h: 1,  shape: 'technic_pin',  studs: false, centerOrigin: true },
   macaroni_3x3:        { partId: '79393',   name: 'Tile 3 x 3 Curved Macaroni (Derailleur)',  zh: '3×3 彎月弧形前變速導板 (79393)',   w: 3,  d: 3,  h: 1,  shape: 'macaroni_arc', studs: false, centerOrigin: true },
   drop_bar_hook:       { partId: '6535446', name: 'Bar Curved Drop Handlebar Bend',           zh: '公路車彎把下把位彎管',             w: 5,  d: 1,  h: 12, shape: 'drop_hook',    studs: false, centerOrigin: true },
-  water_bottle_body:   { partId: '6473422', name: 'Cylinder 3 x 3 Cycling Water Bottle',      zh: '可拆卸運動水壺瓶身 (6473422)',     w: 4,  d: 3,  h: 7,  shape: 'water_bottle', studs: false, centerOrigin: true },
-  bottle_cap_shifter:  { partId: '3584',    name: 'Gear Shifter Dome (Bottle Cap)',           zh: '運動水壺吸嘴蓋 (3584)',            w: 2,  d: 2,  h: 5,  shape: 'bottle_cap',   studs: false, centerOrigin: true },
-  stand_roller_wheel:  { partId: '4617848', name: 'Wheel & Rubber Roller (Display Stand)',    zh: '訓練展示架防滑滾輪',               w: 2,  d: 2,  h: 5,  shape: 'stand_roller', studs: false, centerOrigin: true }
+  water_bottle_body:   { partId: '6473422', name: 'Cylinder 3 x 3 Cycling Water Bottle',      zh: '可拆卸運動水壺瓶身 (6473422)',     w: 4,  d: 3,  h: 7,  shape: 'water_bottle',  studs: false, centerOrigin: true },
+  bottle_cap_shifter:  { partId: '3584',    name: 'Gear Shifter Dome (Bottle Cap)',           zh: '運動水壺吸嘴蓋 (3584)',            w: 2,  d: 2,  h: 5,  shape: 'bottle_cap',    studs: false, centerOrigin: true },
+  stand_roller_wheel:  { partId: '4617848', name: 'Wheel & Rubber Roller (Display Stand)',    zh: '訓練展示架防滑滾輪',               w: 2,  d: 2,  h: 5,  shape: 'stand_roller',  studs: false, centerOrigin: true },
+  stand_leg_clad:      { partId: '6636d',   name: 'Tile-Clad Aero Stand Beam 1 x 6',          zh: '1×6 光磚包覆展示架斜桿',           w: 6,  d: 1,  h: 2,  shape: 'stand_leg_clad', studs: false, centerOrigin: true },
+  aero_lug_3stud:      { partId: '77850r',  name: 'Plate Special 1 x 3 Rounded (3 Open Studs)', zh: '1×3 圓端三孔強化耳片 (77850)',   w: 3,  d: 1,  h: 1,  shape: 'aero_lug_3stud', studs: false, centerOrigin: true },
+  sti_brake_lever:     { partId: '6535447', name: 'Slope Wedge Dual-Control Brake/Shift Blade', zh: '公路車雙控變速煞車撥片',         w: 2,  d: 1,  h: 10, shape: 'sti_lever',     studs: false, centerOrigin: true },
+  saddle_shell:        { partId: '79756s',  name: 'Sculpted Racing Saddle Top Shell',         zh: '流線競速公路車坐墊殼體',           w: 11, d: 4,  h: 2,  shape: 'saddle_shell',  studs: false, centerOrigin: true }
 };
 
 export function brick(part, color, x, y, z, rot = 0, bag = 1, step = 1) {
