@@ -3255,7 +3255,7 @@ function buildSetRoadBike() {
         p1[0] + (p2[0] - p1[0]) * t,
         p1[1] + (p2[1] - p1[1]) * t,
         p1[2] + (p2[2] - p1[2]) * t,
-        0, 90, 0
+        0, 90, 0, 0.42
       );
     }
   };
@@ -3273,7 +3273,7 @@ function buildSetRoadBike() {
       // 2 Technic pins locking adjacent rim segments inside the hollow aero profile (r = 12.55, deg + 15°)
       const jRad = ((deg + 15) * Math.PI) / 180;
       for (const rOff of [12.05, 13.05]) {
-        b.place3D('technic_pin', 'BLACK', hx + rOff * Math.cos(jRad), hy + rOff * Math.sin(jRad), hz, 0, 0, deg + 105);
+        b.place3D('technic_pin', 'BLACK', hx + rOff * Math.cos(jRad), hy + rOff * Math.sin(jRad), hz, 0, 0, deg + 105, 0.85);
       }
 
       // Semi-tangential tensioned spoke (7967) from hub flange to inner rim eyelet (r = 10.96)
