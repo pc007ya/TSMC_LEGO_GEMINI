@@ -320,6 +320,57 @@ export class LegoEngine {
       ctx.fillText('DJI SKY CITY • 1:800 SCALE', 256, 170);
       ctx.fillStyle = '#3AC5ED';
       ctx.fillRect(56, 216, 400, 12);
+    } else if (printKey === 'DUCATI_222') {
+      // Official #42238 Paddock Stand & Front Number Plate graphic: White 222 on left + Ducati Red banner on right
+      ctx.fillStyle = '#181A1E';
+      ctx.fillRect(0, 0, 512, 256);
+      ctx.fillStyle = '#F6F7F9';
+      ctx.beginPath();
+      ctx.moveTo(16, 20);
+      ctx.lineTo(240, 20);
+      ctx.lineTo(205, 236);
+      ctx.lineTo(16, 236);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#C91A09';
+      ctx.beginPath();
+      ctx.moveTo(252, 20);
+      ctx.lineTo(496, 20);
+      ctx.lineTo(496, 236);
+      ctx.lineTo(217, 236);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#181A1E';
+      ctx.font = 'italic 900 102px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('222', 118, 134);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'italic 800 54px "Inter", sans-serif';
+      ctx.fillText('DUCATI', 368, 108);
+      ctx.font = '700 24px "Inter", sans-serif';
+      ctx.fillStyle = '#F8FAFC';
+      ctx.fillText('DESMO450 MX', 364, 168);
+    } else if (printKey === 'DUCATI_CORSE_222') {
+      // Side tail number plate graphic: White front badge with 222 + Ducati Red CORSE stripe
+      ctx.fillStyle = '#C91A09';
+      ctx.fillRect(0, 0, 512, 256);
+      ctx.fillStyle = '#F6F7F9';
+      ctx.beginPath();
+      ctx.moveTo(18, 22);
+      ctx.lineTo(232, 22);
+      ctx.lineTo(184, 234);
+      ctx.lineTo(18, 234);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#181A1E';
+      ctx.font = 'italic 900 104px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('222', 114, 134);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'italic 800 42px "Inter", sans-serif';
+      ctx.fillText('DUCATI CORSE', 366, 128);
     }
 
     const tex = new THREE.CanvasTexture(canvas);
@@ -1093,6 +1144,254 @@ export class LegoEngine {
       const pinGeo = new THREE.CylinderGeometry(0.24, 0.24, 1.06, 12);
       pinGeo.rotateX(Math.PI / 2);
       group.add(new THREE.Mesh(pinGeo, this._getMaterial('BLACK')));
+    } else if (part.shape === 'mx_tyre') {
+      // LEGO 6584943 Off-Road Knobby MX Tyre (outer r=6.6 studs, inner r=4.85 studs, width ~2.0 studs)
+      const carcassGeo = new THREE.TorusGeometry(5.62, 0.78, 18, 64);
+      const carcass = new THREE.Mesh(carcassGeo, mat);
+      carcass.scale.set(1, 1, 1.24);
+      carcass.castShadow = true;
+      carcass.receiveShadow = true;
+      group.add(carcass);
+
+      // Aggressive off-road knobby tread lugs (28 rows: alternating center block & twin shoulder blocks)
+      const knobCenterGeo = this._getBoxGeo(0.46, 0.44, 0.72);
+      const knobSideGeo = this._getBoxGeo(0.44, 0.42, 0.46);
+      const rows = 28;
+      for (let i = 0; i < rows; i++) {
+        const a = (i / rows) * Math.PI * 2;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        if (i % 2 === 0) {
+          const kc = new THREE.Mesh(knobCenterGeo, mat);
+          kc.position.set(ca * 6.46, sa * 6.46, 0);
+          kc.rotation.z = a;
+          kc.castShadow = true;
+          group.add(kc);
+          for (const sz of [-0.66, 0.66]) {
+            const ks = new THREE.Mesh(knobSideGeo, mat);
+            ks.position.set(ca * 6.32, sa * 6.32, sz);
+            ks.rotation.z = a;
+            ks.rotation.x = sz > 0 ? 0.22 : -0.22;
+            group.add(ks);
+          }
+        } else {
+          for (const sz of [-0.38, 0.38]) {
+            const ks = new THREE.Mesh(knobSideGeo, mat);
+            ks.position.set(ca * 6.42, sa * 6.42, sz);
+            ks.rotation.z = a;
+            group.add(ks);
+          }
+        }
+      }
+    } else if (part.shape === 'mx_rim') {
+      // LEGO 6314354 10-Spoke Black MX Motorcycle Rim (fits snugly inside mx_tyre rIn=4.85)
+      const hoopGeo = new THREE.TorusGeometry(4.62, 0.34, 14, 48);
+      const hoop = new THREE.Mesh(hoopGeo, mat);
+      hoop.scale.set(1, 1, 2.2);
+      hoop.castShadow = true;
+      group.add(hoop);
+
+      const hubGeo = new THREE.CylinderGeometry(1.08, 1.08, 1.48, 20);
+      hubGeo.rotateX(Math.PI / 2);
+      const hub = new THREE.Mesh(hubGeo, mat);
+      hub.castShadow = true;
+      group.add(hub);
+
+      const axleCoreGeo = new THREE.CylinderGeometry(0.42, 0.42, 1.72, 12);
+      axleCoreGeo.rotateX(Math.PI / 2);
+      group.add(new THREE.Mesh(axleCoreGeo, this._getMaterial('LIGHT_BLUISH_GRAY')));
+
+      const spokeGeo = this._getBoxGeo(3.65, 0.24, 0.36);
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2;
+        const spoke = new THREE.Mesh(spokeGeo, mat);
+        spoke.position.set(Math.cos(a) * 2.75, Math.sin(a) * 2.75, (i % 2 === 0 ? 0.22 : -0.22));
+        spoke.rotation.z = a + (i % 2 === 0 ? 0.08 : -0.08);
+        spoke.castShadow = true;
+        group.add(spoke);
+      }
+    } else if (part.shape === 'mx_fork') {
+      // LEGO 6608410 Inverted Telescopic Front Fork Leg along local X (-span/2 = top crown -> +span/2 = front axle)
+      const span = (b.len || part.w) * STUD;
+      const upperLen = span * 0.60;
+      const lowerLen = span * 0.44;
+      const upperGeo = new THREE.CylinderGeometry(0.54, 0.50, upperLen, 18);
+      upperGeo.rotateZ(Math.PI / 2);
+      const upper = new THREE.Mesh(upperGeo, mat);
+      upper.position.x = -span / 2 + upperLen / 2;
+      upper.castShadow = true;
+      upper.receiveShadow = true;
+      group.add(upper);
+
+      // Machined top cap & dust seal collar
+      const capGeo = new THREE.CylinderGeometry(0.58, 0.58, 0.35, 18);
+      capGeo.rotateZ(Math.PI / 2);
+      const seal = new THREE.Mesh(capGeo, this._getMaterial('BLACK'));
+      seal.position.x = -span / 2 + upperLen - 0.12;
+      group.add(seal);
+
+      // Lower Flat Silver telescoping stanchion slider
+      const lowerGeo = new THREE.CylinderGeometry(0.34, 0.34, lowerLen, 16);
+      lowerGeo.rotateZ(Math.PI / 2);
+      const lower = new THREE.Mesh(lowerGeo, this._getMaterial('FLAT_SILVER'));
+      lower.position.x = span / 2 - lowerLen / 2;
+      lower.castShadow = true;
+      group.add(lower);
+
+      // Black axle clamp lug at bottom tip
+      const lugGeo = this._getBoxGeo(0.95, 1.05, 0.95);
+      const lug = new THREE.Mesh(lugGeo, this._getMaterial('BLACK'));
+      lug.position.x = span / 2 - 0.35;
+      lug.castShadow = true;
+      group.add(lug);
+    } else if (part.shape === 'mx_shock') {
+      // LEGO 6624701 Bright Yellow Hard-Spring Rear Monoshock along local X
+      const span = (b.len || part.w) * STUD;
+      const rodMat = this._getMaterial('DARK_BLUISH_GRAY');
+      const rodGeo = new THREE.CylinderGeometry(0.28, 0.28, span - 0.4, 14);
+      rodGeo.rotateZ(Math.PI / 2);
+      const rod = new THREE.Mesh(rodGeo, rodMat);
+      rod.castShadow = true;
+      group.add(rod);
+
+      // Top & bottom eyelet blocks
+      const eyeGeo = new THREE.CylinderGeometry(0.48, 0.48, 0.72, 16);
+      eyeGeo.rotateX(Math.PI / 2);
+      for (const ex of [-span / 2 + 0.45, span / 2 - 0.45]) {
+        const eye = new THREE.Mesh(eyeGeo, rodMat);
+        eye.position.x = ex;
+        group.add(eye);
+      }
+
+      // 6 Bright Yellow helical coil rings
+      const coilGeo = new THREE.TorusGeometry(0.68, 0.18, 10, 22);
+      coilGeo.rotateY(Math.PI / 2);
+      const coils = 6;
+      const coilSpan = span * 0.62;
+      for (let i = 0; i < coils; i++) {
+        const cx = -coilSpan / 2 + (coilSpan * i) / (coils - 1);
+        const coil = new THREE.Mesh(coilGeo, mat);
+        coil.position.x = cx;
+        coil.rotation.z = 0.14;
+        coil.castShadow = true;
+        group.add(coil);
+      }
+    } else if (part.shape === 'mx_engine') {
+      // LEGO 6285243 Ribbed Single-Cylinder Engine Block with cooling fins & visible yellow piston
+      const coreGeo = this._getBoxGeo(2.3, 2.5, 2.1);
+      const core = new THREE.Mesh(coreGeo, mat);
+      core.castShadow = true;
+      core.receiveShadow = true;
+      this._addSubtleEdges(core, coreGeo, false);
+      group.add(core);
+
+      const finGeo = this._getBoxGeo(2.75, 0.18, 2.55);
+      for (let i = 0; i < 5; i++) {
+        const fin = new THREE.Mesh(finGeo, mat);
+        fin.position.y = -0.85 + i * 0.42;
+        fin.castShadow = true;
+        group.add(fin);
+      }
+
+      // Visible reciprocating Bright Yellow piston inside cylinder window
+      const pisGeo = new THREE.CylinderGeometry(0.62, 0.62, 1.15, 16);
+      const pis = new THREE.Mesh(pisGeo, this._getMaterial('YELLOW'));
+      pis.position.set(0, -0.35, 0.72);
+      group.add(pis);
+
+      // Dark Tan Desmodromic valve cover cap on top (p035 & p055!)
+      const capGeo = this._getBoxGeo(2.15, 0.75, 1.95);
+      const cap = new THREE.Mesh(capGeo, this._getMaterial('DARK_TAN'));
+      cap.position.y = 1.62;
+      cap.castShadow = true;
+      this._addSubtleEdges(cap, capGeo, false);
+      group.add(cap);
+    } else if (part.shape === 'mx_exhaust_seg') {
+      // LEGO 6600684 Corrugated Ribbed Metallic Exhaust Pipe Segment along local X
+      const span = (b.len || 1.15) * STUD;
+      const pipeGeo = new THREE.CylinderGeometry(0.42, 0.42, span, 14);
+      pipeGeo.rotateZ(Math.PI / 2);
+      const pipe = new THREE.Mesh(pipeGeo, mat);
+      pipe.castShadow = true;
+      group.add(pipe);
+
+      const ribGeo = new THREE.TorusGeometry(0.44, 0.085, 8, 16);
+      ribGeo.rotateY(Math.PI / 2);
+      const ribCount = Math.max(2, Math.round(span * 2.8));
+      for (let i = 0; i < ribCount; i++) {
+        const rib = new THREE.Mesh(ribGeo, mat);
+        rib.position.x = -span / 2 + ((i + 0.5) * span) / ribCount;
+        group.add(rib);
+      }
+    } else if (part.shape === 'mx_muffler') {
+      // LEGO 6524692 High-Mount Chamfered Akrapovic-Style MX Exhaust Canister along local X
+      const span = (b.len || part.w) * STUD;
+      const sh = new THREE.Shape();
+      sh.moveTo(-span / 2, -0.72);
+      sh.lineTo(span / 2 - 0.6, -0.92);
+      sh.lineTo(span / 2, -0.45);
+      sh.lineTo(span / 2, 0.68);
+      sh.lineTo(span / 2 - 0.6, 0.96);
+      sh.lineTo(-span / 2, 0.72);
+      sh.closePath();
+      const bodyGeo = new THREE.ExtrudeGeometry(sh, { depth: 1.45, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.12, bevelSegments: 2 });
+      bodyGeo.translate(0, 0, -0.725);
+      const body = new THREE.Mesh(bodyGeo, mat);
+      body.castShadow = true;
+      body.receiveShadow = true;
+      this._addSubtleEdges(body, bodyGeo, false);
+      group.add(body);
+
+      // Dark Bluish Gray rear exhaust tip outlet
+      const tipGeo = new THREE.CylinderGeometry(0.36, 0.42, 0.55, 14);
+      tipGeo.rotateZ(Math.PI / 2);
+      const tip = new THREE.Mesh(tipGeo, this._getMaterial('DARK_BLUISH_GRAY'));
+      tip.position.x = -span / 2 - 0.22;
+      group.add(tip);
+    } else if (part.shape === 'mx_fender') {
+      // LEGO 6549413 Sleek Curved & Tapered MX High Fender Blade along local X
+      const span = (b.len || part.w) * STUD;
+      const sh = new THREE.Shape();
+      sh.moveTo(-span / 2, -0.35);
+      sh.quadraticCurveTo(-span * 0.1, 0.65, span / 2, 0.05);
+      sh.quadraticCurveTo(span * 0.1, 0.15, -span / 2, -0.82);
+      sh.closePath();
+      const fw = (part.d || 2) * STUD * 0.88;
+      const geo = new THREE.ExtrudeGeometry(sh, { depth: fw, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 2 });
+      geo.translate(0, 0, -fw / 2);
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      this._addSubtleEdges(mesh, geo, false);
+      group.add(mesh);
+    } else if (part.shape === 'mx_panel' || part.shape === 'mx_side_plate') {
+      // Tapered Technic Fairing Panel (#2395 / #6115313) with optional 222 DUCATI CORSE graphic
+      const span = (b.len || part.w) * STUD;
+      const ph = part.h * PLATE;
+      const sh = new THREE.Shape();
+      sh.moveTo(-span / 2, -ph * 0.34);
+      sh.lineTo(span / 2, -ph * 0.52);
+      sh.lineTo(span / 2, ph * 0.46);
+      sh.quadraticCurveTo(0, ph * 0.56, -span / 2, ph * 0.22);
+      sh.closePath();
+      const depth = 0.46;
+      const geo = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 1 });
+      geo.translate(0, 0, -depth / 2);
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      this._addSubtleEdges(mesh, geo, false);
+      group.add(mesh);
+
+      if (printMat) {
+        const decalGeo = new THREE.PlaneGeometry(span * 0.84, ph * 0.72);
+        const frontDecal = new THREE.Mesh(decalGeo, printMat);
+        frontDecal.position.z = depth / 2 + 0.08;
+        group.add(frontDecal);
+        const backDecal = new THREE.Mesh(decalGeo, printMat);
+        backDecal.position.z = -(depth / 2 + 0.08);
+        backDecal.rotation.y = Math.PI;
+        group.add(backDecal);
+      }
     } else {
       // Standard rectangular brick, plate, tile, grille, or fluted vent_brick
       const bw = w - GAP * 2;

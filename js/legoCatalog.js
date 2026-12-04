@@ -27,7 +27,8 @@ export const COLORS = {
   TITANIUM_METALLIC: { id: '87',  name: 'Titanium Metallic', zh: '鈦金屬深灰', hex: '#687079', roughness: 0.32, metalness: 0.22 },
   RUBBER_BLACK:      { id: '256', name: 'Rubber Black',      zh: '霧黑橡膠',   hex: '#1B1E22', roughness: 0.62, metalness: 0.03 },
   ORANGE:            { id: '25',  name: 'Orange',            zh: '亮橘',       hex: '#FE8A18', roughness: 0.24, metalness: 0.02 },
-  PEARL_GOLD:        { id: '297', name: 'Pearl Gold',        zh: '珍珠金',     hex: '#C8A35A', roughness: 0.24, metalness: 0.58 },
+  YELLOW:            { id: '24',  name: 'Bright Yellow',     zh: '亮黃',       hex: '#F2CD37', roughness: 0.22, metalness: 0.03 },
+  PEARL_GOLD:        { id: '297', name: 'Pearl Gold',        zh: '珍珠金',     hex: '#D4AF5A', roughness: 0.26, metalness: 0.26 },
   TRANS_RED:         { id: '36',  name: 'Trans-Red',         zh: '透亮尾燈紅', hex: '#E01A1A', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.84 },
   TRANS_LIGHT_BLUE:  { id: '42',  name: 'Trans-Light Blue',  zh: '透亮水藍',   hex: '#3AC5ED', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.68 },
   TRANS_MEDIUM_BLUE: { id: '43',  name: 'Trans-Medium Blue', zh: '透海藍',     hex: '#0D8ECF', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.78 },
@@ -155,7 +156,20 @@ export const PARTS = {
   stand_leg_clad:      { partId: '6636d',   name: 'Tile-Clad Aero Stand Beam 1 x 6',          zh: '1×6 光磚包覆展示架斜桿',           w: 6,  d: 1,  h: 2,  shape: 'stand_leg_clad', studs: false, centerOrigin: true },
   aero_lug_3stud:      { partId: '77850r',  name: 'Plate Special 1 x 3 Rounded (3 Open Studs)', zh: '1×3 圓端三孔強化耳片 (77850)',   w: 3,  d: 1,  h: 1,  shape: 'aero_lug_3stud', studs: false, centerOrigin: true },
   sti_brake_lever:     { partId: '6535447', name: 'Slope Wedge Dual-Control Brake/Shift Blade', zh: '公路車雙控變速煞車撥片',         w: 2,  d: 1,  h: 10, shape: 'sti_lever',     studs: false, centerOrigin: true },
-  saddle_shell:        { partId: '79756s',  name: 'Sculpted Racing Saddle Top Shell',         zh: '流線競速公路車坐墊殼體',           w: 11, d: 4,  h: 2,  shape: 'saddle_shell',  studs: false, centerOrigin: true }
+  saddle_shell:        { partId: '79756s',  name: 'Sculpted Racing Saddle Top Shell',         zh: '流線競速公路車坐墊殼體',           w: 11, d: 4,  h: 2,  shape: 'saddle_shell',  studs: false, centerOrigin: true },
+
+  // LEGO Technic #42238 Ducati Desmo450 MX Factory Motorcycle Elements (Verified from Manual 6661837.pdf)
+  mx_tyre_knobby:      { partId: '6584943', name: 'Tyre 107 x 18 Off-Road Knobby MX',         zh: '越野巧克力塊狀重機外胎 (6584943)', w: 14, d: 2,  h: 34, shape: 'mx_tyre',       studs: false, centerOrigin: true },
+  mx_wheel_rim:        { partId: '6314354', name: 'Wheel 81.6 x 15 Motorcycle 10-Spoke Rim',  zh: '10輻越野重機鍛造輪框 (6314354)',   w: 10, d: 2,  h: 25, shape: 'mx_rim',        studs: false, centerOrigin: true },
+  mx_fork_tube:        { partId: '6608410', name: 'Technic Shock Absorber Inverted Fork 14L', zh: '珍珠金倒立式前叉避震管 (6608410)', w: 14, d: 1,  h: 3,  shape: 'mx_fork',       studs: false, centerOrigin: true },
+  mx_monoshock:        { partId: '6624701', name: 'Technic Shock Absorber 6.5L Hard Spring',  zh: '6.5L 亮黃彈簧中置後避震 (6624701)', w: 7,  d: 2,  h: 5,  shape: 'mx_shock',      studs: false, centerOrigin: true },
+  mx_engine_cyl:       { partId: '6285243', name: 'Technic Engine Cylinder Block Ribbed',     zh: '單缸散熱鰭片引擎氣缸 (6285243)',   w: 3,  d: 3,  h: 7,  shape: 'mx_engine',     studs: false, centerOrigin: true },
+  mx_exhaust_ring:     { partId: '6600684', name: 'Technic Ribbed Hose 7mm Exhaust Header',   zh: '金屬波紋排氣前段彎管節 (6600684)', w: 1,  d: 1,  h: 2,  shape: 'mx_exhaust_seg', studs: false, centerOrigin: true },
+  mx_muffler:          { partId: '6524692', name: 'Technic Panel Fairing High-Mount Muffler', zh: '上繞式排氣尾段消音筒 (6524692)',   w: 7,  d: 2,  h: 5,  shape: 'mx_muffler',    studs: false, centerOrigin: true },
+  mx_fender_blade:     { partId: '6549413', name: 'Technic Curved Tapered MX Fender Blade',   zh: '高位越野流線土除護板 (6549413)',   w: 9,  d: 2,  h: 3,  shape: 'mx_fender',     studs: false, centerOrigin: true },
+  mx_fairing_panel:    { partId: '2395',    name: 'Technic Panel Curved #9 3 x 3 Tapered',    zh: '3×3 流線車殼側護板 (2395)',        w: 6,  d: 1,  h: 5,  shape: 'mx_panel',      studs: false, centerOrigin: true },
+  mx_plaque_222:       { partId: '3068bpr02', name: 'Tile 2 x 4 SNOT (222 DUCATI Racing Plate)', zh: '222 DUCATI 廠隊賽號銘牌',        w: 4,  d: 1,  h: 5,  shape: 'wall_tile',     studs: false, print: 'DUCATI_222', centerOrigin: true },
+  mx_side_222:         { partId: '6115313', name: 'Technic Panel #5/#6 (222 DUCATI CORSE)',   zh: '222 DUCATI CORSE 側邊號碼板',      w: 8,  d: 1,  h: 5,  shape: 'mx_side_plate', studs: false, print: 'DUCATI_CORSE_222', centerOrigin: true }
 };
 
 export function brick(part, color, x, y, z, rot = 0, bag = 1, step = 1) {

@@ -311,7 +311,8 @@ export class UIController {
         set08_green_museumbrary: 'docs/SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY.ldr',
         set09_taichung_cityhall: 'docs/SET09_21043_TAICHUNG_CITY_HALL.ldr',
         set10_dji_sky_city: 'docs/SET10_21044_DJI_SKY_CITY.ldr',
-        set11_road_bike: 'docs/SET11_11380_ROAD_BIKE.ldr'
+        set11_road_bike: 'docs/SET11_11380_ROAD_BIKE.ldr',
+        set12_ducati_mx: 'docs/SET12_42238_DUCATI_MX.ldr'
       };
       const href = ldrMap[this.currentSet.id];
       if (!href) return;
@@ -334,7 +335,8 @@ export class UIController {
         set08_green_museumbrary: 'SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY_BOM.csv',
         set09_taichung_cityhall: 'SET09_21043_TAICHUNG_CITY_HALL_BOM.csv',
         set10_dji_sky_city: 'SET10_21044_DJI_SKY_CITY_BOM.csv',
-        set11_road_bike: 'SET11_11380_ROAD_BIKE_BOM.csv'
+        set11_road_bike: 'SET11_11380_ROAD_BIKE_BOM.csv',
+        set12_ducati_mx: 'SET12_42238_DUCATI_MX_BOM.csv'
       };
       const filename = files[this.currentSet.id];
       if (!filename) return;
@@ -755,7 +757,7 @@ export class UIController {
     const host = this.el.step2dDiagram;
     if (!host || !this.currentSet) return;
 
-    const isVehicle = this.currentSet.id === 'set11_road_bike';
+    const isVehicle = this.currentSet.id === 'set11_road_bike' || this.currentSet.id === 'set12_ducati_mx';
     const view = this._step2dViewOverride || (isVehicle ? 'side' : 'top');
     if (this.el.step2dViewTabs) {
       this.el.step2dViewTabs.querySelectorAll('.step-2d-tab').forEach(btn => {
@@ -781,6 +783,8 @@ export class UIController {
       const p = PARTS[b.part];
       if (!p) return [1, 1];
       if (p.shape === 'bike_tyre') return view === 'side' ? [30.2, 30.2] : [30.2, 1.6];
+      if (p.shape === 'mx_tyre') return view === 'side' ? [13.4, 13.4] : [13.4, 2.2];
+      if (p.shape === 'mx_rim') return view === 'side' ? [9.8, 9.8] : [9.8, 1.6];
       if (p.shape === 'gear_64t') return view === 'side' ? [8.1, 8.1] : [8.1, 0.6];
       if (p.shape === 'disc_rotor') return view === 'side' ? [5.4, 5.4] : [5.4, 0.5];
       if (p.shape === 'gear_20t') return view === 'side' ? [3.2, 3.2] : [3.2, 0.6];
@@ -822,6 +826,14 @@ export class UIController {
       if (view === 'side' && p.shape === 'bike_tyre') {
         return `<circle cx="${u.toFixed(2)}" cy="${v.toFixed(2)}" r="14.4" fill="none" stroke="${fill}" stroke-width="1.45" opacity="${op}"/>` +
                (isNew ? `<circle cx="${u.toFixed(2)}" cy="${v.toFixed(2)}" r="15.1" fill="none" stroke="#84CC16" stroke-width="${sw}" stroke-dasharray="1.8 1.2"/>` : '');
+      }
+      if (view === 'side' && p.shape === 'mx_tyre') {
+        return `<circle cx="${u.toFixed(2)}" cy="${v.toFixed(2)}" r="5.65" fill="none" stroke="${fill}" stroke-width="1.75" opacity="${op}"/>` +
+               `<circle cx="${u.toFixed(2)}" cy="${v.toFixed(2)}" r="6.55" fill="none" stroke="${isNew ? '#84CC16' : fill}" stroke-width="${isNew ? sw : '0.45'}" stroke-dasharray="0.9 0.55" opacity="${op}"/>`;
+      }
+      if (view === 'side' && p.shape === 'mx_rim') {
+        return `<circle cx="${u.toFixed(2)}" cy="${v.toFixed(2)}" r="4.62" fill="none" stroke="${fill}" stroke-width="0.72" opacity="${op}"/>` +
+               `<circle cx="${u.toFixed(2)}" cy="${v.toFixed(2)}" r="1.15" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${sw}"/>`;
       }
       if (view === 'side' && (p.shape === 'gear_64t' || p.shape === 'disc_rotor' || p.shape === 'gear_20t' || p.shape === 'stand_roller')) {
         const r = eu / 2;
@@ -1049,6 +1061,7 @@ export class UIController {
       '3069bpr01': '3069b',
       '3069bpr02': '3069b',
       '3068bpr01': '3068b',
+      '3068bpr02': '3068b',
       '14769pr01': '14769',
       '2431pr01': '2431',
       '3039pr01': '3039',

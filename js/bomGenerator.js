@@ -166,7 +166,54 @@ export function renderPartSVG(item) {
       </svg>`;
   }
 
-  if (item.shape === 'bar' || item.shape === 'bike_spoke' || item.shape === 'technic_pin' || item.shape === 'aero_beam' || item.shape === 'stand_leg_clad') {
+  if (item.shape === 'mx_tyre' || item.shape === 'mx_rim') {
+    return `
+      <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
+        <circle cx="22" cy="22" r="15" fill="none" stroke="${fill}" stroke-width="${item.shape === 'mx_tyre' ? '5.5' : '3.2'}" stroke-dasharray="${item.shape === 'mx_tyre' ? '3.4 1.6' : 'none'}"/>
+        <circle cx="22" cy="22" r="12.5" fill="none" stroke="${stroke}" stroke-width="1.2"/>
+        ${item.shape === 'mx_rim' ? '<circle cx="22" cy="22" r="4" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1"/><line x1="22" y1="8" x2="22" y2="36" stroke="' + fill + '" stroke-width="1.6"/><line x1="8" y1="22" x2="36" y2="22" stroke="' + fill + '" stroke-width="1.6"/>' : ''}
+      </svg>`;
+  }
+
+  if (item.shape === 'mx_shock') {
+    return `
+      <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
+        <line x1="10" y1="34" x2="34" y2="10" stroke="#555C63" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M13,26 L18,31 M16,23 L21,28 M19,20 L24,25 M22,17 L27,22 M25,14 L30,19" stroke="${fill}" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="10" cy="34" r="3" fill="#555C63"/>
+        <circle cx="34" cy="10" r="3" fill="#555C63"/>
+      </svg>`;
+  }
+
+  if (item.shape === 'mx_fork') {
+    return `
+      <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
+        <line x1="12" y1="34" x2="22" y2="22" stroke="#BCC4CC" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="21" y1="23" x2="33" y2="9" stroke="${fill}" stroke-width="5.2" stroke-linecap="round"/>
+        <circle cx="11" cy="35" r="2.8" fill="#1D2024"/>
+      </svg>`;
+  }
+
+  if (item.shape === 'mx_engine') {
+    return `
+      <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
+        <rect x="13" y="13" width="18" height="22" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>
+        <line x1="11" y1="18" x2="33" y2="18" stroke="${stroke}" stroke-width="1.5"/>
+        <line x1="11" y1="23" x2="33" y2="23" stroke="${stroke}" stroke-width="1.5"/>
+        <line x1="11" y1="28" x2="33" y2="28" stroke="${stroke}" stroke-width="1.5"/>
+        <rect x="15" y="8" width="14" height="5" rx="1" fill="#9A8B6C" stroke="${stroke}" stroke-width="1.1"/>
+      </svg>`;
+  }
+
+  if (item.shape === 'mx_muffler' || item.shape === 'mx_fender' || item.shape === 'mx_panel' || item.shape === 'mx_side_plate') {
+    return `
+      <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
+        <path d="M 7,26 Q 20,14 37,19 L 34,29 Q 19,26 9,31 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>
+        ${item.print ? '<rect x="13" y="21" width="12" height="5" rx="1" fill="#F6F7F9"/>' : ''}
+      </svg>`;
+  }
+
+  if (item.shape === 'bar' || item.shape === 'bike_spoke' || item.shape === 'technic_pin' || item.shape === 'aero_beam' || item.shape === 'stand_leg_clad' || item.shape === 'mx_exhaust_seg') {
     const bh = (item.shape === 'aero_beam' || item.shape === 'stand_leg_clad') ? 9 : 5;
     return `
       <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">

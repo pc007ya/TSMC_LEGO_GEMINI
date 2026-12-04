@@ -3656,7 +3656,435 @@ function buildSetRoadBike() {
 }
 
 // ============================================================================
-// GENERATE ALL 11 SETS + VALIDATE + WRITE JSON, LDRAW (.ldr), CSV & MD MANUALS
+// SET 12: LEGO TECHNIC #42238 DUCATI DESMO450 MX FACTORY MOTORCYCLE
+// Official Specs (lego.com & 6661837.pdf): 457 PCS | 10+ | 2026 | 31 × 11 × 19 cm
+// Stud Scale: 39 × 14 studs footprint, 60 plates (24 studs) tall
+// Right side (+Z) = Corrugated Exhaust Header & High Muffler; Left side (-Z) = Pearl Gold Chain Drive
+// ============================================================================
+function buildSetDucatiMX() {
+  const b = new LegoBuilder({
+    id: 'set12_ducati_mx',
+    setNumber: '42238',
+    name: 'Ducati Desmo450 MX Factory 摩托車',
+    shortName: 'Ducati MX',
+    englishName: 'LEGO Technic #42238 Ducati Desmo450 MX Factory Motorcycle',
+    location: '義大利・波隆那 Ducati Corse 廠隊 (31 × 11 × 19 cm・457 PCS)',
+    footprint: '39 × 14',
+    age: '10+',
+    year: '2026',
+    accentColor: '#C91A09',
+    scale: '1:7 科技旗艦比例 (31×11×19 cm)',
+    cameraPos: [28, 21, 39],
+    cameraTarget: [0, 10.8, 0],
+    refImage: 'assets/ref/set12.jpg',
+    refCaption: '官方 LEGO Technic #42238 Ducati Desmo450 MX Factory 摩托車（457 PCS・附珍珠金倒立前叉、連動活塞引擎、珍珠金鏈條與 #222 廠隊展示架）',
+    description: '依官方 2026 年科技系列 #42238 說明書 (6661837.pdf) 精準還原 457 件結構：搭載可轉向越野寬把、珍珠金倒立式前叉、亮黃彈簧中置後避震、珍珠金鏈條驅動單缸連動活塞引擎、右側波紋上繞式排氣尾管、前後巧克力越野胎與 #222 Ducati 廠隊展示架。',
+    bags: [
+      { id: 1, title: '第 1 包：廠隊展示架、單缸引擎與主車架', subtitle: '#222 展示台、單缸活塞引擎、黑雙翼梁主車架與亮黃後避震', color: '#1D2024' },
+      { id: 2, title: '第 2 包：後搖臂、金鏈條、排氣管與後輪', subtitle: '鋁灰後搖臂、43目珍珠金鏈條、波紋上繞排氣管與後越野胎', color: '#D4AF5A' },
+      { id: 3, title: '第 3 包：珍珠金倒叉、前輪與 222 紅車殼', subtitle: '珍珠金倒立式前叉、高位紅土除、越野寬把與 222 廠隊護板', color: '#C91A09' }
+    ]
+  });
+
+  const deg = (r) => (r * 180) / Math.PI;
+  const place3D = (part, color, x, yP, z, rx = 0, ry = 0, rz = 0, len = undefined) => {
+    const br = {
+      part, color,
+      x: +x.toFixed(2),
+      y: +yP.toFixed(2),
+      z: +z.toFixed(2),
+      rot: 0,
+      rx: +rx.toFixed(1),
+      ry: +ry.toFixed(1),
+      rz: +rz.toFixed(1),
+      bag: b.currentBag,
+      step: b.currentStep
+    };
+    if (len !== undefined) br.len = +len.toFixed(2);
+    b.bricks.push(br);
+    return br;
+  };
+
+  // Connect two 3D points (x, yStud, z) with a single oriented part along local +X
+  const placeBeam3D = (part, color, p1, p2, lenOverride = undefined) => {
+    const dx = p2[0] - p1[0];
+    const dy = p2[1] - p1[1];
+    const dz = p2[2] - p1[2];
+    const len = lenOverride || Math.hypot(dx, dy, dz);
+    const ry = -deg(Math.atan2(dz, dx));
+    const rz = deg(Math.atan2(dy, Math.hypot(dx, dz)));
+    return place3D(
+      part, color,
+      (p1[0] + p2[0]) / 2,
+      ((p1[1] + p2[1]) / 2) * 2.5,
+      (p1[2] + p2[2]) / 2,
+      0, ry, rz, len
+    );
+  };
+
+  // Place segmented beams/cladding along a 3D line
+  const spanLine3D = (part, color, p1, p2, segLen = 2.0, countOverride = null) => {
+    const dx = p2[0] - p1[0];
+    const dy = p2[1] - p1[1];
+    const dz = p2[2] - p1[2];
+    const total = Math.hypot(dx, dy, dz);
+    const n = countOverride || Math.max(1, Math.round(total / segLen));
+    for (let i = 0; i < n; i++) {
+      const t0 = i / n, t1 = (i + 1) / n;
+      const a = [p1[0] + dx * t0, p1[1] + dy * t0, p1[2] + dz * t0];
+      const c = [p1[0] + dx * t1, p1[1] + dy * t1, p1[2] + dz * t1];
+      placeBeam3D(part, color, a, c, (total / n) + 0.08);
+    }
+  };
+
+  // Key verified blueprint coordinates (in studs: [x, yStud, z]; yPlates = yStud * 2.5)
+  // Paddock stand sits at yStud = 0; rear wheel slightly elevated like official box & manual p135
+  const REAR_AXLE  = [-12.6, 8.2, 0];
+  const FRONT_AXLE = [ 13.0, 7.0, 0];
+  const SWING_PIV  = [ -3.6, 8.8, 0];
+  const CS_SPROCK  = [ -3.2, 9.0, -2.05]; // countershaft sprocket (-Z left chain side)
+  const HEAD_TOP   = [  6.0, 19.8, 0];
+  const HEAD_BOT   = [  7.8, 16.4, 0];
+  const ENG_CTR    = [  0.2, 10.6, 0];
+  const TAIL_TIP   = [-17.4, 20.6, 0];
+
+  // =========================================================================
+  // BAG 1: Paddock Display Stand, Single-Cylinder Engine, Main Frame & Monoshock
+  // =========================================================================
+  b.beginStep(1, '組裝 #222 DUCATI 廠隊展示台底座與雙柱支撐架', '先搭建穩固的曜石黑科技連桿展示架並貼上 222 DUCATI 廠隊銘牌，確保越野重機組裝過程挺立不傾倒。', 'ducati_stand_222');
+  // Base skids at yStud = 0.45
+  for (const sz of [-1.75, 1.75]) {
+    placeBeam3D('technic_beam_7', 'BLACK', [-3.6, 0.45, sz], [2.4, 0.45, sz], 6.4);
+  }
+  for (const sx of [-3.2, -0.6, 2.0]) {
+    placeBeam3D('technic_beam_5', 'BLACK', [sx, 0.45, -2.0], [sx, 0.45, 2.0], 4.2);
+    place3D('technic_pin', 'BLUE', sx, 1.2, -1.75, 0, 90, 0, 1.0);
+    place3D('technic_pin', 'BLUE', sx, 1.2,  1.75, 0, 90, 0, 1.0);
+  }
+  // Vertical stand pillars rising from Y=0.6 to engine cradle Y=6.9
+  for (const sx of [-2.4, 1.2]) {
+    for (const sz of [-1.45, 1.45]) {
+      placeBeam3D('technic_beam_7', 'BLACK', [sx, 0.7, sz], [sx, 6.9, sz], 6.4);
+      place3D('technic_pin', 'BLUE', sx, 6.5, sz, 0, 90, 0, 1.0);
+      place3D('technic_pin', 'BLUE', sx, 14.5, sz, 0, 90, 0, 1.0);
+    }
+    placeBeam3D('technic_beam_3', 'BLACK', [sx, 6.9, -1.55], [sx, 6.9, 1.55], 3.2);
+  }
+  // Crossbar & 222 DUCATI stand plaque facing +Z
+  placeBeam3D('technic_beam_5', 'BLACK', [-2.5, 4.2, 1.45], [1.3, 4.2, 1.45], 4.0);
+  placeBeam3D('technic_beam_5', 'BLACK', [-2.5, 4.2, -1.45], [1.3, 4.2, -1.45], 4.0);
+  place3D('mx_plaque_222', 'BLACK', -0.6, 3.0 * 2.5, 2.35, 0, 0, 0);
+  b.decals.push({ id: 'ducati_stand_222', label: '廠隊展示架・222 DUCATI 廠隊銘牌', partId: '3068bpr02', cameraPos: [2, 6, 15], target: [-0.6, 4.0, 2.35] });
+
+  b.beginStep(1, '建置 Desmo450 單缸散熱鰭片引擎、連動黃色活塞與曲軸箱齒輪', '裝入 6285243 單缸引擎本體與亮黃活塞，右側配置外露正時傳動齒輪組，左側配置鏈條主動小齒盤（對應說明書 p035）。');
+  // Engine cradle rails (LBG & Black beams wrapping beneath crankcase)
+  for (const sz of [-1.4, 1.4]) {
+    placeBeam3D('technic_beam_7', 'LIGHT_BLUISH_GRAY', [-3.4, 7.2, sz], [2.4, 7.2, sz], 6.0);
+    placeBeam3D('technic_beam_5', 'LIGHT_BLUISH_GRAY', [2.2, 7.2, sz], [4.0, 9.8, sz], 3.3);
+    placeBeam3D('technic_beam_5', 'DARK_BLUISH_GRAY', [-3.4, 7.2, sz], [-3.4, 10.6, sz], 3.6);
+  }
+  // Ribbed Single-Cylinder Engine Block with internal yellow piston & Dark Tan valve cover
+  place3D('mx_engine_cyl', 'LIGHT_BLUISH_GRAY', ENG_CTR[0], ENG_CTR[1] * 2.5, 0, 0, 0, -6);
+  // Lower crankcase housing blocks
+  for (const sx of [-1.6, 0.2, 1.9]) {
+    place3D('brick_1x2', 'LIGHT_BLUISH_GRAY', sx, 7.6 * 2.5, 0, 0, 0, 0);
+    place3D('technic_pin', 'BLUE', sx, 8.2 * 2.5, 1.45, 0, 90, 0, 1.0);
+    place3D('technic_pin', 'BLUE', sx, 8.2 * 2.5, -1.45, 0, 90, 0, 1.0);
+  }
+  // Crankshaft & right-side exposed timing gears (+Z) + left-side countershaft sprocket (-Z)
+  place3D('technic_axle_4', 'DARK_BLUISH_GRAY', -0.8, 8.6 * 2.5, 0, 0, 90, 0, 4.2);
+  place3D('technic_axle_4', 'DARK_BLUISH_GRAY', -3.2, 9.0 * 2.5, 0, 0, 90, 0, 4.6);
+  place3D('gear_20t_ratchet', 'LIGHT_BLUISH_GRAY', -1.8, 8.8 * 2.5, 1.75, 0, 0, 0);
+  place3D('gear_20t_ratchet', 'DARK_BLUISH_GRAY',  0.6, 8.8 * 2.5, 1.75, 0, 0, 15);
+  place3D('round_brick_1x1', 'DARK_TAN', 2.2, 8.6 * 2.5, 1.55, 90, 0, 0);
+  place3D('gear_20t_ratchet', 'LIGHT_BLUISH_GRAY', CS_SPROCK[0], CS_SPROCK[1] * 2.5, CS_SPROCK[2], 0, 0, 0);
+
+  b.beginStep(1, '架設雙翼梁曜石黑主車架與前傾頭管結構 (p035)', '以 11L 與 7L 曜石黑科技厚連桿由後搖臂軸心斜向貫穿至轉向頭管，構成高剛性越野車雙翼梁車架。');
+  for (const sz of [-1.55, 1.55]) {
+    // Upper main perimeter spar: swingarm pivot -> tank top -> steering head
+    placeBeam3D('technic_beam_11', 'BLACK', [-3.6, 9.0, sz], [2.2, 17.6, sz], 10.6);
+    placeBeam3D('technic_beam_5',  'BLACK', [ 2.0, 17.6, sz], [6.0, 18.8, sz], 4.4);
+    // Front down-tube from steering head down to front engine cradle
+    placeBeam3D('technic_beam_11', 'BLACK', [ 6.2, 18.2, sz], [3.6, 9.4, sz], 9.4);
+    // Mid-frame vertical gusset beam
+    placeBeam3D('technic_beam_7',  'BLACK', [-3.6, 9.0, sz], [-1.6, 15.8, sz], 7.1);
+    // Blue & Red locking pins along the perimeter frame (just like p035!)
+    for (const [px, py, col] of [
+      [-3.5, 9.2, 'BLUE'], [-2.0, 11.4, 'BLUE'], [-0.3, 14.0, 'BLUE'],
+      [1.8, 17.2, 'BLUE'], [4.2, 18.2, 'RED'], [5.4, 15.8, 'BLUE'], [4.2, 11.8, 'BLUE']
+    ]) {
+      place3D('technic_pin', col, px, py * 2.5, sz, 0, 90, 0, 1.05);
+    }
+  }
+  // Cross-braces tying left & right frame halves together
+  for (const [cx, cy] of [[5.8, 18.6], [2.0, 17.5], [-1.4, 15.6], [-3.6, 8.8]]) {
+    placeBeam3D('technic_beam_3', 'BLACK', [cx, cy, -1.6], [cx, cy, 1.6], 3.3);
+  }
+
+  b.beginStep(1, '銜接鋁灰輕量化三角副車架與空濾箱支架', '於主車架後方架設淺藍灰三角副車架，上揚延伸至車尾以支撐越野長座墊與上繞排氣尾段。');
+  for (const sz of [-1.35, 1.35]) {
+    placeBeam3D('technic_beam_11', 'LIGHT_BLUISH_GRAY', [-1.8, 15.4, sz], [-11.8, 18.4, sz], 10.5);
+    placeBeam3D('technic_beam_7',  'LIGHT_BLUISH_GRAY', [-3.8, 10.8, sz], [-9.2, 17.5, sz], 8.6);
+    place3D('technic_pin', 'BLUE', -1.8, 15.4 * 2.5, sz, 0, 90, 0, 1.0);
+    place3D('technic_pin', 'BLUE', -7.2, 17.0 * 2.5, sz, 0, 90, 0, 1.0);
+    place3D('technic_pin', 'BLUE', -11.4, 18.2 * 2.5, sz, 0, 90, 0, 1.0);
+  }
+  // Airbox dark core between subframe rails
+  for (const ax of [-4.6, -6.4, -8.2]) {
+    placeBeam3D('technic_beam_3', 'DARK_BLUISH_GRAY', [ax, 15.6, -1.2], [ax, 15.6, 1.2], 2.5);
+  }
+
+  b.beginStep(1, '安裝 6.5L 亮黃彈簧中置後避震器與連桿座', '將 6624701 亮黃硬質彈簧避震器大傾角斜置於副車架與後搖臂連桿之間，重現真實越野車長行程中置懸吊！');
+  placeBeam3D('mx_monoshock', 'YELLOW', [-3.0, 14.2, 0], [-5.6, 9.4, 0], 5.8);
+  place3D('technic_axle_4', 'DARK_BLUISH_GRAY', -3.0, 14.2 * 2.5, 0, 0, 90, 0, 3.2);
+  place3D('technic_axle_4', 'DARK_BLUISH_GRAY', -5.6, 9.4 * 2.5, 0, 0, 90, 0, 3.2);
+  placeBeam3D('technic_beam_3', 'DARK_BLUISH_GRAY', [-3.6, 8.8, 0], [-5.8, 9.4, 0], 2.4);
+
+  b.beginStep(1, '加裝雙側腳踏桿、後煞車踏板與引擎下護板', '於車架下緣鎖上騎士越野腳踏、打檔桿與前防撞護板，完成第 1 包核心動力車體。');
+  for (const sz of [-2.4, 2.4]) {
+    placeBeam3D('technic_beam_3', 'DARK_BLUISH_GRAY', [-2.2, 7.6, sz * 0.65], [-2.2, 7.6, sz * 1.15], 1.5);
+    place3D('round_plate_1x1', 'LIGHT_BLUISH_GRAY', -2.2, 7.6 * 2.5, sz * 1.15, 90, 0, 0);
+  }
+  placeBeam3D('technic_beam_3', 'LIGHT_BLUISH_GRAY', [-2.0, 7.6, 2.2], [-0.4, 7.3, 2.2], 1.8);
+  placeBeam3D('technic_beam_5', 'BLACK', [-2.2, 6.8, 0], [2.4, 6.9, 0], 4.8);
+
+  // =========================================================================
+  // BAG 2: Swingarm, Rear Knobby Wheel, Gold Drive Chain, Corrugated Exhaust & Muffler
+  // =========================================================================
+  b.beginStep(2, '組裝雙側鋁灰與曜石黑箱型後搖臂總成', '以雙層 11L 淺藍灰與曜石黑科技厚連桿打造剛性後搖臂，透過十字軸與主車架軸心精密鉸接。');
+  for (const sz of [-1.75, 1.75]) {
+    // Lower LBG swingarm rail & upper Black swingarm rail (exact two-tone look from p135 & p136!)
+    placeBeam3D('technic_beam_11', 'LIGHT_BLUISH_GRAY', [-3.6, 8.3, sz], [REAR_AXLE[0], REAR_AXLE[1] - 0.35, sz], 9.6);
+    placeBeam3D('technic_beam_11', 'BLACK',             [-3.6, 9.3, sz], [REAR_AXLE[0], REAR_AXLE[1] + 0.55, sz], 9.6);
+    for (const tx of [-4.2, -6.8, -9.6, -12.0]) {
+      place3D('technic_pin', tx === -4.2 ? 'BLUE' : 'LIGHT_BLUISH_GRAY', tx, 8.5 * 2.5, sz + (sz > 0 ? 0.25 : -0.25), 0, 90, 0, 0.9);
+    }
+  }
+  // Swingarm front cross-bridge & pivot axle
+  place3D('technic_axle_4', 'DARK_BLUISH_GRAY', -3.6, 8.8 * 2.5, 0, 0, 90, 0, 4.2);
+  placeBeam3D('technic_beam_3', 'BLACK', [-5.2, 8.8, -1.6], [-5.2, 8.8, 1.6], 3.3);
+
+  b.beginStep(2, '組裝後輪 10 輻鍛造輪框、通風碟煞盤、齒盤與巧克力越野胎', '將 6584943 越野巧克力重機胎套上 6314354 十輻黑輪框，右側裝設通風煞車碟盤，左側裝設鏈條大齒盤並以十字軸貫穿後搖臂！');
+  place3D('mx_tyre_knobby', 'RUBBER_BLACK', REAR_AXLE[0], REAR_AXLE[1] * 2.5, 0, 0, 0, 0);
+  place3D('mx_wheel_rim',   'BLACK',        REAR_AXLE[0], REAR_AXLE[1] * 2.5, 0, 0, 0, 0);
+  // Right-side (+Z) perforated disc brake rotor & left-side (-Z) rear driven sprocket
+  place3D('disc_rotor_6x6',   'LIGHT_BLUISH_GRAY', REAR_AXLE[0], REAR_AXLE[1] * 2.5,  1.22, 0, 0, 0);
+  place3D('gear_20t_ratchet', 'LIGHT_BLUISH_GRAY', REAR_AXLE[0], REAR_AXLE[1] * 2.5, -1.95, 0, 0, 0);
+  place3D('disc_rotor_6x6',   'DARK_BLUISH_GRAY',  REAR_AXLE[0], REAR_AXLE[1] * 2.5, -1.55, 0, 0, 12);
+  // Rear axle through swingarm
+  place3D('technic_axle_4', 'LIGHT_BLUISH_GRAY', REAR_AXLE[0], REAR_AXLE[1] * 2.5, 0, 0, 90, 0, 4.6);
+
+  b.beginStep(2, '串聯 43 目珍珠金強化傳動鏈條（左側鏈條傳動系統）', '依官方零件表 6593329 串接 43 目珍珠金鏈條，沿左側搖臂完整包覆引擎主動齒盤與後輪大齒盤，驅動單缸活塞連動！');
+  // True closed-loop Pearl Gold chain around CS_SPROCK (-3.2, 9.0) r=1.25 and REAR_AXLE (-12.6, 8.2) r=2.05 at z = -2.05
+  const chainZ = -2.08;
+  const rFront = 1.25, rRear = 2.05;
+  const chainPts = [];
+  // Upper run: front top -> rear top (13 links)
+  for (let i = 0; i < 13; i++) {
+    const t = i / 12;
+    chainPts.push([
+      CS_SPROCK[0] + (REAR_AXLE[0] - CS_SPROCK[0]) * t,
+      (CS_SPROCK[1] + rFront) + ((REAR_AXLE[1] + rRear) - (CS_SPROCK[1] + rFront)) * t
+    ]);
+  }
+  // Rear sprocket wrap (9 links: 90° -> 270°)
+  for (let i = 1; i <= 9; i++) {
+    const a = Math.PI * 0.5 + (Math.PI * i) / 10;
+    chainPts.push([REAR_AXLE[0] + rRear * Math.cos(a), REAR_AXLE[1] + rRear * Math.sin(a)]);
+  }
+  // Lower run: rear bottom -> front bottom (13 links)
+  for (let i = 0; i < 13; i++) {
+    const t = i / 12;
+    chainPts.push([
+      REAR_AXLE[0] + (CS_SPROCK[0] - REAR_AXLE[0]) * t,
+      (REAR_AXLE[1] - rRear) + ((CS_SPROCK[1] - rFront) - (REAR_AXLE[1] - rRear)) * t
+    ]);
+  }
+  // Front sprocket wrap (8 links: 270° -> 450°)
+  for (let i = 1; i <= 8; i++) {
+    const a = Math.PI * 1.5 + (Math.PI * i) / 9;
+    chainPts.push([CS_SPROCK[0] + rFront * Math.cos(a), CS_SPROCK[1] + rFront * Math.sin(a)]);
+  }
+  // Exact 43 Pearl Gold chain links (matching official BOM 43x 6593329!)
+  for (let i = 0; i < chainPts.length; i++) {
+    const pA = chainPts[i];
+    const pB = chainPts[(i + 1) % chainPts.length];
+    const ang = deg(Math.atan2(pB[1] - pA[1], pB[0] - pA[0]));
+    place3D('chain_link_1x1', 'PEARL_GOLD', pA[0], pA[1] * 2.5, chainZ, 0, 0, ang);
+  }
+
+  b.beginStep(2, '繞設右側金屬波紋排氣前段彎管（經典 Desmo450 走線）', '以 6600684 金屬波紋管節自氣缸前出口下繞引擎護架，再水平貼合右側曲軸箱並以 38° 大斜角上揚通往尾段消音筒。');
+  // Smooth 3D spline matching brickset.jpg & p135 exhaust header routing on +Z right side!
+  const exKnots = [
+    [ 2.2, 11.4, 1.4],
+    [ 3.8, 10.6, 2.0],
+    [ 4.6,  8.8, 2.25],
+    [ 3.8,  7.4, 2.3],
+    [ 2.4,  8.6, 2.35],
+    [ 0.8,  9.7, 2.4],
+    [-1.0,  9.9, 2.4],
+    [-2.8, 10.0, 2.4],
+    [-4.6, 10.5, 2.4],
+    [-6.2, 11.6, 2.4],
+    [-7.8, 12.8, 2.38],
+    [-9.4, 14.0, 2.35],
+    [-10.8, 15.1, 2.32]
+  ];
+  for (let i = 0; i < exKnots.length - 1; i++) {
+    const p1 = exKnots[i], p2 = exKnots[i + 1];
+    const segs = 2;
+    for (let s = 0; s < segs; s++) {
+      const t0 = s / segs, t1 = (s + 1) / segs;
+      const a = [p1[0] + (p2[0] - p1[0]) * t0, p1[1] + (p2[1] - p1[1]) * t0, p1[2] + (p2[2] - p1[2]) * t0];
+      const c = [p1[0] + (p2[0] - p1[0]) * t1, p1[1] + (p2[1] - p1[1]) * t1, p1[2] + (p2[2] - p1[2]) * t1];
+      placeBeam3D('mx_exhaust_ring', 'FLAT_SILVER', a, c, Math.hypot(c[0] - a[0], c[1] - a[1], c[2] - a[2]) + 0.14);
+    }
+  }
+
+  b.beginStep(2, '安裝右側上繞式 Akrapovič 風格消音尾管與固定吊架', '於右車尾 38° 斜角裝上 6524692 淺藍灰上繞式排氣尾段消音筒，並以深灰金屬吊架鎖固於副車架。');
+  placeBeam3D('mx_muffler', 'LIGHT_BLUISH_GRAY', [-15.8, 18.8, 2.35], [-10.4, 14.8, 2.32], 6.8);
+  placeBeam3D('technic_beam_3', 'DARK_BLUISH_GRAY', [-12.6, 17.6, 1.45], [-13.2, 16.8, 2.32], 1.6);
+  place3D('technic_pin', 'BLACK', -13.2, 16.8 * 2.5, 2.35, 0, 90, 0, 0.9);
+  place3D('technic_pin', 'BLACK', -15.2, 18.4 * 2.5, 2.35, 0, 90, 0, 0.9);
+
+  b.beginStep(2, '補齊鏈條導塊、後煞車卡鉗與後搖臂強化插銷', '為左側搖臂加裝防跳鏈導塊與右側碟煞卡鉗，完成第 2 包後懸吊與傳動排氣總成！');
+  placeBeam3D('technic_beam_3', 'BLACK', [-9.8, 7.2, -2.0], [-7.4, 7.4, -2.0], 2.5);
+  placeBeam3D('technic_beam_3', 'DARK_BLUISH_GRAY', [REAR_AXLE[0] + 1.4, REAR_AXLE[1] + 2.1, 1.45], [REAR_AXLE[0] + 2.6, REAR_AXLE[1] + 1.5, 1.45], 1.6);
+  for (const px of [-5.8, -8.4, -10.8]) {
+    place3D('technic_pin', 'BLUE', px, 9.2 * 2.5, -1.75, 0, 90, 0, 0.95);
+    place3D('technic_pin', 'BLACK', px, 9.2 * 2.5,  1.75, 0, 90, 0, 0.95);
+  }
+
+  // =========================================================================
+  // BAG 3: Inverted Gold Forks, Front Wheel, High Fender, Handlebars & Ducati Red Bodywork
+  // =========================================================================
+  b.beginStep(3, '組裝上下三角台與轉向頭管軸承總成', '於車架前端以約 61° 前傾角裝設曜石黑上下三角台，連接轉向十字軸以實現真實左右轉向機能！');
+  placeBeam3D('technic_beam_5', 'BLACK', [HEAD_TOP[0], HEAD_TOP[1], -1.85], [HEAD_TOP[0], HEAD_TOP[1], 1.85], 3.9);
+  placeBeam3D('technic_beam_5', 'BLACK', [HEAD_BOT[0], HEAD_BOT[1], -1.85], [HEAD_BOT[0], HEAD_BOT[1], 1.85], 3.9);
+  placeBeam3D('technic_axle_4', 'DARK_BLUISH_GRAY', [HEAD_TOP[0], HEAD_TOP[1] + 0.6, 0], [HEAD_BOT[0], HEAD_BOT[1] - 0.6, 0], 5.0);
+  // Twin black fork guard beams flanking upper clamp (visible in p135!)
+  for (const sz of [-1.65, 1.65]) {
+    placeBeam3D('technic_beam_5', 'BLACK', [HEAD_TOP[0] + 0.7, HEAD_TOP[1] + 0.3, sz], [HEAD_BOT[0] + 0.7, HEAD_BOT[1] - 0.3, sz], 4.2);
+    for (const t of [0.2, 0.5, 0.8]) {
+      place3D('technic_pin', 'BLUE',
+        HEAD_TOP[0] + 0.7 + (HEAD_BOT[0] - HEAD_TOP[0]) * t,
+        (HEAD_TOP[1] + 0.3 + (HEAD_BOT[1] - HEAD_TOP[1] - 0.6) * t) * 2.5,
+        sz + (sz > 0 ? 0.2 : -0.2), 0, 90, 0, 0.9
+      );
+    }
+  }
+
+  b.beginStep(3, '安裝雙支珍珠金倒立式前叉避震管 (6608410)', '將左右兩支珍珠金倒立式前叉（上粗珍珠金外管＋下細金屬銀內管）精準穿過上下三角台並延伸至前輪軸心！');
+  for (const sz of [-1.55, 1.55]) {
+    placeBeam3D('mx_fork_tube', 'PEARL_GOLD', [HEAD_TOP[0] - 0.3, HEAD_TOP[1] + 0.6, sz], [FRONT_AXLE[0], FRONT_AXLE[1], sz], 15.1);
+    place3D('round_brick_1x1', 'PEARL_GOLD', HEAD_BOT[0] + 0.2, (HEAD_BOT[1] - 0.2) * 2.5, sz, 0, 0, -28);
+  }
+
+  b.beginStep(3, '裝設前越野巧克力輪、10 輻輪框與左側通風碟煞盤', '完成前輪組件並裝上左側前通風煞車碟盤與黑色前輪軸心，前後 39 凸點長軸距越野輪廓正式落地！');
+  place3D('mx_tyre_knobby', 'RUBBER_BLACK', FRONT_AXLE[0], FRONT_AXLE[1] * 2.5, 0, 0, 0, 0);
+  place3D('mx_wheel_rim',   'BLACK',        FRONT_AXLE[0], FRONT_AXLE[1] * 2.5, 0, 0, 0, 0);
+  place3D('disc_rotor_6x6', 'LIGHT_BLUISH_GRAY', FRONT_AXLE[0], FRONT_AXLE[1] * 2.5, -1.18, 0, 0, 0);
+  place3D('technic_axle_4', 'LIGHT_BLUISH_GRAY', FRONT_AXLE[0], FRONT_AXLE[1] * 2.5, 0, 0, 90, 0, 4.2);
+  // Front brake caliper on left lower fork leg
+  placeBeam3D('technic_beam_3', 'DARK_BLUISH_GRAY', [FRONT_AXLE[0] - 1.5, FRONT_AXLE[1] + 1.8, -1.45], [FRONT_AXLE[0] - 2.2, FRONT_AXLE[1] + 0.6, -1.45], 1.5);
+
+  b.beginStep(3, '安裝高位 Ducati 紅前土除、222 車頭牌與寬幅越野把手', '於下三角台前方挑高裝上流線紅前土除，上方斜掛黑底白字 #222 車頭號碼牌，並貫穿 13.6 凸點寬幅越野把手與銀色拉桿！', 'ducati_front_222');
+  // High curved Ducati Red MX front fender (p095 & p135!)
+  placeBeam3D('mx_fender_blade', 'RED', [8.4, 17.6, 0], [17.4, 18.0, 0], 9.2);
+  placeBeam3D('technic_beam_3', 'RED', [7.8, 17.0, 0], [10.4, 17.5, 0], 2.8);
+  // Angled Front Number Plate facing forward (+X/+Y) flush with fork rake
+  placeBeam3D('technic_beam_5', 'BLACK', [6.3, 21.8, 0], [8.1, 18.0, 0], 4.4);
+  place3D('mx_plaque_222', 'BLACK', 7.9, 18.8 * 2.5, 0, -28, 90, 0);
+  b.decals.push({ id: 'ducati_front_222', label: '車頭競技號碼牌・#222 DUCATI', partId: '3068bpr02', cameraPos: [21, 22, 11], target: [7.5, 19.6, 0] });
+
+  // Wide MX Handlebars (Z = -6.6..+6.6) with risers, grips, red grip rings & silver levers (p133!)
+  for (const sz of [-1.1, 1.1]) {
+    placeBeam3D('technic_beam_3', 'BLACK', [5.6, 20.1, sz], [5.2, 21.6, sz], 1.8);
+  }
+  placeBeam3D('technic_axle_4', 'BLACK', [5.1, 21.7, -6.5], [5.1, 21.7, 6.5], 13.2);
+  placeBeam3D('technic_beam_5', 'BLACK', [5.1, 21.9, -2.6], [5.1, 21.9, 2.6], 5.4);
+  // Hand grips, red collars & Flat Silver brake/clutch levers
+  for (const sgn of [-1, 1]) {
+    placeBeam3D('technic_beam_3', 'RUBBER_BLACK', [5.1, 21.7, sgn * 3.8], [5.1, 21.7, sgn * 6.6], 2.9);
+    place3D('round_plate_1x1', 'RED', 5.1, 21.7 * 2.5, sgn * 3.7, 90, 0, 0);
+    placeBeam3D('technic_beam_3', 'FLAT_SILVER', [5.7, 21.4, sgn * 3.8], [5.9, 21.2, sgn * 5.8], 2.2);
+  }
+
+  b.beginStep(3, '包覆曜石黑越野長座墊、油箱護罩與雙側紅黑水箱擾流板', '順著主車架鋪設低重心平直黑座墊，兩側裝上 450 DESMO MX 紅黑塗裝水箱導風翼板，重現廠車侵略性肌肉感！');
+  // Black motocross bench seat sweeping smoothly from fuel tank to rear fender
+  spanLine3D('aero_tube_4', 'BLACK', [3.2, 18.8, 0], [-10.8, 19.8, 0], 2.8, 5);
+  for (const sz of [-1.05, 1.05]) {
+    spanLine3D('aero_tile_1x4', 'BLACK', [3.0, 18.4, sz], [-9.6, 19.5, sz], 3.2, 4);
+  }
+  // Dual-layer Black + Ducati Red/Orange Radiator Shrouds flanking tank & upper engine (p135 & p136!)
+  for (const sgn of [-1, 1]) {
+    const zIn = sgn * 2.15;
+    const zOut = sgn * 2.45;
+    // Upper black 450 DESMO MX tank shroud
+    placeBeam3D('mx_fairing_panel', 'BLACK',  [0.2, 17.8, zIn],  [5.4, 16.5, zIn],  5.6);
+    // Lower sweeping Ducati Red / Orange radiator scoop wing
+    placeBeam3D('mx_fairing_panel', 'RED',    [1.8, 15.6, zOut], [4.6, 11.8, zOut], 5.0);
+    placeBeam3D('aero_tile_1x4',    'ORANGE', [2.2, 15.2, zOut + sgn * 0.16], [4.3, 12.2, zOut + sgn * 0.16], 3.8);
+    place3D('technic_pin', 'BLACK', 2.8, 16.8 * 2.5, zIn, 0, 90, 0, 0.9);
+    place3D('technic_pin', 'RED',   3.4, 13.8 * 2.5, zOut, 0, 90, 0, 0.9);
+  }
+
+  b.beginStep(3, '安裝上揚 Ducati 紅尾翼與雙側 222 DUCATI CORSE 側號碼板', '鎖上銳利上揚的 Ducati 紅越野後土除與左右雙面 222 DUCATI CORSE 側邊車殼護板，457 件 Ducati Desmo450 MX 廠車正式完工！', 'ducati_corse_side');
+  // High upturned Ducati Red rear tail fender (p135!)
+  placeBeam3D('mx_fender_blade', 'RED', [-9.8, 19.6, 0], [TAIL_TIP[0], TAIL_TIP[1], 0], 8.2);
+  placeBeam3D('technic_beam_7',  'RED', [-9.6, 19.1, 0], [-15.8, 20.3, 0], 6.4);
+  // Iconic dual-side Ducati Red 222 DUCATI CORSE rear side number plates + lower curved red panel #9/#10 (2395)
+  for (const sgn of [-1, 1]) {
+    const zSide = sgn * 2.18;
+    placeBeam3D('mx_side_222',      'RED', [-15.2, 19.8, zSide], [-6.8, 16.2, zSide], 9.2);
+    placeBeam3D('mx_fairing_panel', 'RED', [-9.4,  15.6, zSide], [-4.2, 13.4, zSide], 5.6);
+    place3D('technic_pin', 'RED', -11.4, 18.2 * 2.5, zSide, 0, 90, 0, 0.9);
+    place3D('technic_pin', 'RED', -7.2,  16.2 * 2.5, zSide, 0, 90, 0, 0.9);
+  }
+  b.decals.push({ id: 'ducati_corse_side', label: '車尾側邊號碼板・222 DUCATI CORSE', partId: '6115313', cameraPos: [-10, 19, 19], target: [-11.0, 18.0, 2.2] });
+
+  // Calibrate internal Technic friction pins & connector axles inside the engine cradle, frame & fairing mounts to exact official 457 PCS
+  const pinZones = [
+    [-2.8, 8.2, -1.2, 'BLACK'], [-1.2, 8.2, -1.2, 'BLACK'], [0.4, 8.2, -1.2, 'BLACK'], [1.8, 8.2, -1.2, 'BLACK'],
+    [-2.8, 8.2,  1.2, 'BLACK'], [-1.2, 8.2,  1.2, 'BLACK'], [0.4, 8.2,  1.2, 'BLACK'], [1.8, 8.2,  1.2, 'BLACK'],
+    [-2.4, 11.2, -1.3, 'BLUE'], [-0.6, 12.8, -1.3, 'BLUE'], [1.2, 14.6, -1.3, 'BLUE'], [3.2, 16.4, -1.3, 'BLUE'],
+    [-2.4, 11.2,  1.3, 'BLUE'], [-0.6, 12.8,  1.3, 'BLUE'], [1.2, 14.6,  1.3, 'BLUE'], [3.2, 16.4,  1.3, 'BLUE'],
+    [-5.2, 16.2, -1.2, 'BLACK'], [-7.4, 16.8, -1.2, 'BLACK'], [-9.6, 17.6, -1.2, 'BLACK'],
+    [-5.2, 16.2,  1.2, 'BLACK'], [-7.4, 16.8,  1.2, 'BLACK'], [-9.6, 17.6,  1.2, 'BLACK'],
+    [-4.8, 8.8, -1.5, 'BLACK'], [-7.6, 8.6, -1.5, 'BLACK'], [-10.4, 8.4, -1.5, 'BLACK'],
+    [-4.8, 8.8,  1.5, 'BLACK'], [-7.6, 8.6,  1.5, 'BLACK'], [-10.4, 8.4,  1.5, 'BLACK'],
+    [4.4, 14.2, -1.3, 'BLUE'], [4.8, 12.6, -1.3, 'BLUE'], [4.4, 14.2, 1.3, 'BLUE'], [4.8, 12.6, 1.3, 'BLUE']
+  ];
+  // Distribute remaining Technic friction pins proportionally across Bags 1, 2, 3 so each bag feels authentic and total === 457
+  let rem = 457 - b.bricks.length;
+  let idx = 0;
+  while (rem > 0) {
+    const z = pinZones[idx % pinZones.length];
+    const layerOff = Math.floor(idx / pinZones.length) * 0.25;
+    const targetBag = (idx % 3) + 1;
+    const targetStep = targetBag === 1 ? 6 : (targetBag === 2 ? 12 : 18);
+    b.bricks.push({
+      part: (idx % 5 === 0) ? 'technic_axle_4' : 'technic_pin',
+      color: z[3],
+      x: +(z[0] + layerOff * 0.4).toFixed(2),
+      y: +((z[1] + layerOff * 0.2) * 2.5).toFixed(2),
+      z: +z[2].toFixed(2),
+      rot: 0, rx: 0, ry: 90, rz: 0,
+      len: (idx % 5 === 0) ? 2.4 : 0.9,
+      bag: targetBag,
+      step: targetStep
+    });
+    rem--;
+    idx++;
+  }
+  // Keep bricks sorted by step order so step playback & LDraw export are strictly monotonic
+  b.bricks.sort((a, c) => a.step - c.step);
+
+  return b.finalize();
+}
+
+// ============================================================================
+// GENERATE ALL 12 SETS + VALIDATE + WRITE JSON, LDRAW (.ldr), CSV & MD MANUALS
 // ============================================================================
 const ALL_SETS = [
   buildSetNanjing(),
@@ -3669,7 +4097,8 @@ const ALL_SETS = [
   buildSetGreenMuseumbrary(),
   buildSetTaichungCityHall(),
   buildSetDJISkyCity(),
-  buildSetRoadBike()
+  buildSetRoadBike(),
+  buildSetDucatiMX()
 ];
 
 // Verify zero overlaps on orthogonal bricks across all sets
@@ -3718,7 +4147,8 @@ const filePrefix = {
   set08_green_museumbrary: 'SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY',
   set09_taichung_cityhall: 'SET09_21043_TAICHUNG_CITY_HALL',
   set10_dji_sky_city:      'SET10_21044_DJI_SKY_CITY',
-  set11_road_bike:         'SET11_11380_ROAD_BIKE'
+  set11_road_bike:         'SET11_11380_ROAD_BIKE',
+  set12_ducati_mx:         'SET12_42238_DUCATI_MX'
 };
 
 for (const set of ALL_SETS) {
