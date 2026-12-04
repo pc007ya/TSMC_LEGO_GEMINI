@@ -37,7 +37,7 @@
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 純白 (White) | #1 | **828** |
 | `2412b` | 垂直格柵核心筒組件 (2412b) | Tile 1 x 2 Grille (Vertical Core SNOT) | 淺藍灰 (Light Bluish Gray) | #194 | **788** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 深松綠 (Dark Green) | #141 | **680** |
-| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 曜石黑 (Black) | #26 | **668** |
+| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 曜石黑 (Black) | #26 | **666** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 沙漠米 (Tan) | #5 | **642** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 透亮水藍 (Trans-Light Blue) | #42 | **618** |
 | `3023` | 1×2 薄板 | Plate 1 x 2 | 透深寶藍 (Trans-Dark Blue) | #33 | **555** |
@@ -115,9 +115,9 @@
 | `3035` | 4×8 薄板 | Plate 4 x 8 | 曜石黑 (Black) | #26 | **32** |
 | `3035` | 4×8 薄板 | Plate 4 x 8 | 沙漠米 (Tan) | #5 | **31** |
 | `87079` | 2×4 平面光磚 | Tile 2 x 4 | 純白 (White) | #1 | **31** |
+| `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 曜石黑 (Black) | #26 | **30** |
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 深藍灰 (Dark Bluish Gray) | #199 | **29** |
 | `3010` | 1×4 牆磚 | Brick 1 x 4 | 透亮水藍 (Trans-Light Blue) | #42 | **28** |
-| `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 曜石黑 (Black) | #26 | **28** |
 | `2431` | 1×4 光磚 | Tile 1 x 4 | 純白 (White) | #1 | **27** |
 | `3010` | 1×4 牆磚 | Brick 1 x 4 | 純白 (White) | #1 | **26** |
 | `3022` | 2×2 薄板 | Plate 2 x 2 | 淺藍灰 (Light Bluish Gray) | #194 | **26** |

@@ -3236,7 +3236,7 @@ function buildSetRoadBike() {
   });
 
   // Key Orthographic Joint Coordinates (in 1.0-stud = 8.0mm units, measured from 6650287.pdf p.8 & p.227)
-  const RW = [-21.5, 17.0, 0];   // Rear wheel hub (lifted ~1.92 studs off ground by stand)
+  const RW = [-23.3, 17.0, 0];   // Rear wheel hub (shifted -1.8 studs back for clean +0.8 stud tyre-to-seat-tube aero clearance!)
   const FW = [22.3, 15.1, 0];    // Front wheel hub (tyre rests on Y = 0.02 studio floor)
   const BB = [-4.2, 13.7, 0];    // Bottom bracket / 64T crankset axle
   const SC = [-10.8, 35.4, 0];   // Seat cluster (Seat Tube / Top Tube junction)
@@ -3307,8 +3307,8 @@ function buildSetRoadBike() {
   // ==========================================================================
   // BAG 1: Removable Dark Bluish Gray Rear Wheel-Lift Training/Display Stand (p096/p132/p226)
   // ==========================================================================
-  b.beginStep(1, '組裝駐車訓練展示架前後橫向防滑底座與 4 顆橡膠滾輪', '依說明書第 1 包組裝前後兩組橫向底座（X = -35.0 與 -11.0）：中央為深藍灰光磚包覆橋座、兩側為黑色防滑圓管套筒，末端鎖上共 4 顆霧黑橡膠防滑滾輪。');
-  for (const xBar of [-35.0, -11.0]) {
+  b.beginStep(1, '組裝駐車訓練展示架前後橫向防滑底座與 4 顆橡膠滾輪', '依說明書第 1 包組裝前後兩組橫向底座（X = -36.8 與 -12.8）：中央為深藍灰光磚包覆橋座、兩側為黑色防滑圓管套筒，末端鎖上共 4 顆霧黑橡膠防滑滾輪。');
+  for (const xBar of [-36.8, -12.8]) {
     b.placeBeam3D('stand_leg_clad', 'DARK_BLUISH_GRAY', [xBar, 1.25, -4.6], [xBar, 1.25, 4.6], 0, true);
     b.placeBeam3D('aero_tube_4',    'BLACK',            [xBar, 1.15, -8.5], [xBar, 1.15, -4.2], 0, true);
     b.placeBeam3D('aero_tube_4',    'BLACK',            [xBar, 1.15,  4.2], [xBar, 1.15,  8.5], 0, true);
@@ -3326,25 +3326,25 @@ function buildSetRoadBike() {
     const zFoot = sgn * 6.5;
     const zTop = sgn * 2.55;
     // Smooth tile-clad Dark Bluish Gray A-frame legs (matches p096 & p226!)
-    b.tileSpan3D('stand_leg_clad', 'DARK_BLUISH_GRAY', [-34.6, 1.55, zFoot], [-22.2, 16.0, zTop], 0, 3);
-    b.tileSpan3D('aero_tile_1x4',  'DARK_BLUISH_GRAY', [-34.2, 1.35, zFoot * 0.94], [-22.0, 15.3, zTop * 0.92], 90, 4);
-    addInternalPins([-34.0, 2.4, zFoot * 0.97], [-22.5, 15.6, zTop * 0.96], 16, 'BLACK');
+    b.tileSpan3D('stand_leg_clad', 'DARK_BLUISH_GRAY', [-36.4, 1.55, zFoot], [-24.0, 16.0, zTop], 0, 3);
+    b.tileSpan3D('aero_tile_1x4',  'DARK_BLUISH_GRAY', [-36.0, 1.35, zFoot * 0.94], [-23.8, 15.3, zTop * 0.92], 90, 4);
+    addInternalPins([-35.8, 2.4, zFoot * 0.97], [-24.3, 15.6, zTop * 0.96], 16, 'BLACK');
 
-    b.tileSpan3D('stand_leg_clad', 'DARK_BLUISH_GRAY', [-11.4, 1.55, zFoot], [-21.4, 16.0, zTop], 0, 3);
-    b.tileSpan3D('aero_tile_1x4',  'DARK_BLUISH_GRAY', [-11.8, 1.35, zFoot * 0.94], [-21.6, 15.3, zTop * 0.92], 90, 4);
-    addInternalPins([-12.0, 2.4, zFoot * 0.97], [-21.6, 15.6, zTop * 0.96], 16, 'BLACK');
+    b.tileSpan3D('stand_leg_clad', 'DARK_BLUISH_GRAY', [-13.2, 1.55, zFoot], [-23.2, 16.0, zTop], 0, 3);
+    b.tileSpan3D('aero_tile_1x4',  'DARK_BLUISH_GRAY', [-13.6, 1.35, zFoot * 0.94], [-23.4, 15.3, zTop * 0.92], 90, 4);
+    addInternalPins([-13.8, 2.4, zFoot * 0.97], [-23.4, 15.6, zTop * 0.96], 16, 'BLACK');
   }
 
   b.beginStep(1, '安裝 A 字架頂點科技多孔補強板與黑色後軸快拆托座', '於左右 A 字頂端鎖上說明書 p.96 標誌性的深藍灰科技多孔三角補強板，以及帶有紅色軸端標記的曜石黑方形後軸快拆夾座。');
   for (const sgn of [-1, 1]) {
     // Only the apex gusset plate shows Technic pinholes (exact match to p096/p132/p226!)
-    b.place3D('technic_beam_5', 'DARK_BLUISH_GRAY', -21.8, 15.2, sgn * 2.72, 0, 0, -28, 4.6);
-    b.place3D('technic_beam_3', 'DARK_BLUISH_GRAY', -21.9, 14.3, sgn * 2.75, 0, 0, -28, 3.0);
+    b.place3D('technic_beam_5', 'DARK_BLUISH_GRAY', -23.6, 15.2, sgn * 2.72, 0, 0, -28, 4.6);
+    b.place3D('technic_beam_3', 'DARK_BLUISH_GRAY', -23.7, 14.3, sgn * 2.75, 0, 0, -28, 3.0);
     // Chunky Black square axle clamp housing + Red axle end cap (visible in p096!)
-    b.place3D('aero_tube_4',    'BLACK',            -21.5, 16.9, sgn * 2.38, 0, 0, -32, 2.6);
-    b.place3D('aero_tile_1x2',  'DARK_BLUISH_GRAY', -21.5, 17.55, sgn * 2.52, 90, 0, -32, 1.9);
-    b.place3D('technic_pin',    'RED',              -21.5, 17.0, sgn * 2.86, 0, 90, 0, 0.7);
-    addInternalPins([-22.4, 15.4, sgn * 2.65], [-21.2, 16.9, sgn * 2.45], 10, 'BLACK');
+    b.place3D('aero_tube_4',    'BLACK',            -23.3, 16.9, sgn * 2.38, 0, 0, -32, 2.6);
+    b.place3D('aero_tile_1x2',  'DARK_BLUISH_GRAY', -23.3, 17.55, sgn * 2.52, 90, 0, -32, 1.9);
+    b.place3D('technic_pin',    'RED',              -23.3, 17.0, sgn * 2.86, 0, 90, 0, 0.7);
+    addInternalPins([-24.2, 15.4, sgn * 2.65], [-23.0, 16.9, sgn * 2.45], 10, 'BLACK');
   }
 
   // ==========================================================================
@@ -3379,15 +3379,15 @@ function buildSetRoadBike() {
   b.place3D('aero_tile_1x2',  'LIGHT_BLUISH_GRAY', RW[0] + 2.05, RW[1] + 1.65, -1.42, 90, 0, -40, 1.4);
 
   // Rear derailleur hanger, parallelogram body & twin jockey wheels on +Z
-  b.placeBeam3D('aero_plate_1x3', 'BLACK',            [RW[0] + 0.2, RW[1] - 0.4, 1.75], [-21.0, 13.7, 1.68], 90, true);
-  b.placeBeam3D('aero_plate_1x3', 'DARK_BLUISH_GRAY', [-21.0, 13.9, 1.72],              [-20.8, 10.3, 1.72], 90, true);
-  b.placeBeam3D('aero_tile_1x4',  'BLACK',            [-21.0, 13.8, 1.18],              [-20.8, 10.4, 1.18], 90, true);
-  for (const [jx, jy] of [[-21.0, 13.7], [-20.8, 10.4]]) {
+  b.placeBeam3D('aero_plate_1x3', 'BLACK',            [RW[0] + 0.2, RW[1] - 0.4, 1.75], [-22.8, 13.7, 1.68], 90, true);
+  b.placeBeam3D('aero_plate_1x3', 'DARK_BLUISH_GRAY', [-22.8, 13.9, 1.72],              [-22.6, 10.3, 1.72], 90, true);
+  b.placeBeam3D('aero_tile_1x4',  'BLACK',            [-22.8, 13.8, 1.18],              [-22.6, 10.4, 1.18], 90, true);
+  for (const [jx, jy] of [[-22.8, 13.7], [-22.6, 10.4]]) {
     b.place3D('aero_plate_1x3', 'DARK_BLUISH_GRAY', jx, jy, 1.44, 0, 0, 0, 1.4);
     b.place3D('aero_plate_1x3', 'DARK_BLUISH_GRAY', jx, jy, 1.44, 0, 0, 90, 1.4);
     b.placeBeam3D('technic_pin', 'LIGHT_BLUISH_GRAY', [jx, jy, 1.12], [jx, jy, 1.82], 0, true);
   }
-  addInternalPins([RW[0], RW[1], -1.8], [-20.9, 11.0, 1.6], 12, 'BLACK');
+  addInternalPins([RW[0], RW[1], -1.8], [-22.7, 11.0, 1.6], 12, 'BLACK');
 
   b.beginStep(3, '建構亮紅階梯折角式雙後下叉（Stepped Aero Chainstays）', '還原說明書 p.96 與 p.226 的經典兩段折角後下叉：後段寬厚水平亮紅方塊銜接勾爪，中前段平滑斜降收攏至五通中軸。');
   for (const sgn of [-1, 1]) {
@@ -3564,12 +3564,13 @@ function buildSetRoadBike() {
     b.place3D('drop_bar_hook',   'BLACK', 22.2, 37.4, zBar, 0, 0, 0);
     b.placeBeam3D('aero_tube_4', 'BLACK', [22.2, 34.65, zBar], [19.4, 35.15, zBar], 0, true);
 
-    // Chunky Black STI Rubber Hoods + Sculpted Light Bluish Gray Wedge Brake/Shift Paddle (exact match to p226!)
-    b.placeBeam3D('aero_tube_4',     'BLACK',             [23.7, 39.6, zBar], [25.6, 41.35, zBar], 0, true);
-    b.place3D('aero_tile_1x2',       'DARK_BLUISH_GRAY',  25.5, 41.65, zBar, 0, 0, 42, 1.5);
-    b.place3D('sti_brake_lever',     'LIGHT_BLUISH_GRAY', 25.5, 37.9,  zBar, 0, 0, -4);
+    // Chunky Black STI Rubber Hoods clamped onto drop bar + Solid Pivot Mount + Light Bluish Gray STI Brake/Shift Lever
+    b.placeBeam3D('aero_tube_4',     'BLACK',             [23.3, 39.7, zBar], [25.3, 40.7, zBar], 0, true);
+    b.placeBeam3D('aero_tube_4',     'BLACK',             [24.4, 39.0, zBar], [25.2, 41.1, zBar], 0, true);
+    b.place3D('aero_tile_1x2',       'DARK_BLUISH_GRAY',  25.2, 41.25, zBar, 0, 0, 36, 1.5);
+    b.place3D('sti_brake_lever',     'LIGHT_BLUISH_GRAY', 25.05, 38.45, zBar, 0, 0, -5);
   }
-  addInternalPins([BAR_CLAMP[0], BAR_CLAMP[1], -7.0], [BAR_CLAMP[0], BAR_CLAMP[1], 7.0], 26, 'BLACK');
+  addInternalPins([BAR_CLAMP[0], BAR_CLAMP[1], -7.0], [BAR_CLAMP[0], BAR_CLAMP[1], 7.0], 24, 'BLACK');
 
   // ==========================================================================
   // BAG 8: 72-Link Tensioned Drivetrain Chain & Removable Cycling Water Bottle
@@ -3582,11 +3583,11 @@ function buildSetRoadBike() {
   }
   for (let i = 0; i <= 5; i++) {
     const a = ((-90 - (140 * i) / 5) * Math.PI) / 180;
-    chainWaypoints.push([-20.8 + 0.85 * Math.cos(a), 10.4 + 0.85 * Math.sin(a)]);
+    chainWaypoints.push([-22.6 + 0.85 * Math.cos(a), 10.4 + 0.85 * Math.sin(a)]);
   }
   for (let i = 0; i <= 5; i++) {
     const a = ((-30 + (150 * i) / 5) * Math.PI) / 180;
-    chainWaypoints.push([-21.0 + 0.85 * Math.cos(a), 13.7 + 0.85 * Math.sin(a)]);
+    chainWaypoints.push([-22.8 + 0.85 * Math.cos(a), 13.7 + 0.85 * Math.sin(a)]);
   }
   for (let i = 0; i <= 10; i++) {
     const a = ((225 - (143 * i) / 10) * Math.PI) / 180;

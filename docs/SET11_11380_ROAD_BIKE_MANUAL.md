@@ -25,7 +25,7 @@
 ### 🛍️ 第 1 包：可拆式深藍灰駐車訓練展示架與防滑滾輪
 
 #### STEP 1 — 組裝駐車訓練展示架前後橫向防滑底座與 4 顆橡膠滾輪
-- **要點**：依說明書第 1 包組裝前後兩組橫向底座（X = -35.0 與 -11.0）：中央為深藍灰光磚包覆橋座、兩側為黑色防滑圓管套筒，末端鎖上共 4 顆霧黑橡膠防滑滾輪。
+- **要點**：依說明書第 1 包組裝前後兩組橫向底座（X = -36.8 與 -12.8）：中央為深藍灰光磚包覆橋座、兩側為黑色防滑圓管套筒，末端鎖上共 4 顆霧黑橡膠防滑滾輪。
 - **本步驟取件 (52 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
@@ -285,8 +285,8 @@
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
-| **26×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
-| **15×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 曜石黑 (#26) |
+| **24×** | `2780` | 科技摩擦插銷 (2780) (Technic Pin with Friction Ridges) | 曜石黑 (#26) |
+| **17×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 曜石黑 (#26) |
 | **5×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 曜石黑 (#26) |
 | **3×** | `3069ba` | 1×2 車架平滑飾板 (3069b) (Tile 1 x 2 Smooth Frame Cladding) | 深藍灰 (#199) |
 | **2×** | `6535446` | 公路車彎把下把位彎管 (Bar Curved Drop Handlebar Bend) | 曜石黑 (#26) |
@@ -325,13 +325,13 @@
 
 | LEGO 料號 | 零件名稱 (繁中) | Part Name (EN) | 顏色 | Color ID | 數量 |
 | :---: | :--- | :--- | :--- | :---: | :---: |
-| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 曜石黑 (Black) | #26 | **558** |
+| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 曜石黑 (Black) | #26 | **556** |
 | `14696` | 金屬銀強化傳動鏈條目 (14696) | Technic Link Reinforced Beveled (Chain) | 金屬銀 (Flat Silver) | #315 | **72** |
 | `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 台積紅 (Bright Red) | #21 | **53** |
 | `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 台積紅 (Bright Red) | #21 | **52** |
 | `77850` | 1×3 圓端流線連接板 (77850) | Plate Special 1 x 3 Rounded Open Studs | 台積紅 (Bright Red) | #21 | **39** |
 | `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 曜石黑 (Black) | #26 | **38** |
-| `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 曜石黑 (Black) | #26 | **28** |
+| `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 曜石黑 (Black) | #26 | **30** |
 | `7967` | 1×11×2 雙彎張力輪輻連桿 (7967) | Technic Link 1 x 11 x 2 Angled Spoke | 深藍灰 (Dark Bluish Gray) | #199 | **24** |
 | `7978` | 224×12 破風輪圈弧段 (7978) | Wheel 224 x 12 Aero Rim Segment | 鈦金屬深灰 (Titanium Metallic) | #87 | **24** |
 | `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 深藍灰 (Dark Bluish Gray) | #199 | **22** |
