@@ -146,34 +146,34 @@ export const PARTS = {
   aero_plate_1x3:      { partId: '77850',   name: 'Plate Special 1 x 3 Rounded Open Studs',   zh: '1×3 圓端流線連接板 (77850)',       w: 3,  d: 1,  h: 1,  shape: 'aero_beam',    studs: false, centerOrigin: true },
   aero_tile_1x4:       { partId: '2431a',   name: 'Tile 1 x 4 Smooth Frame Cladding',         zh: '1×4 車架平滑飾板 (2431)',          w: 4,  d: 1,  h: 1,  shape: 'aero_beam',    studs: false, centerOrigin: true },
   aero_tile_1x2:       { partId: '3069ba',  name: 'Tile 1 x 2 Smooth Frame Cladding',         zh: '1×2 車架平滑飾板 (3069b)',         w: 2,  d: 1,  h: 1,  shape: 'aero_beam',    studs: false, centerOrigin: true },
-  technic_pin:         { partId: '2780',    name: 'Technic Pin with Friction Ridges',         zh: '科技摩擦插銷 (2780)',              w: 1,  d: 1,  h: 2,  shape: 'technic_pin',  studs: false, centerOrigin: true },
-  technic_axle_4:      { partId: '3705',    name: 'Technic Axle 4L',                          zh: '4L 科技十字軸 (3705)',             w: 4,  d: 1,  h: 1,  shape: 'technic_pin',  studs: false, centerOrigin: true },
-  macaroni_3x3:        { partId: '79393',   name: 'Tile 3 x 3 Curved Macaroni (Derailleur)',  zh: '3×3 彎月弧形前變速導板 (79393)',   w: 3,  d: 3,  h: 1,  shape: 'macaroni_arc', studs: false, centerOrigin: true },
+  technic_pin:         { partId: '2780',    name: 'Technic Pin with Friction Ridges',         zh: '科技摩擦插銷 (2780)',              w: 2,  d: 1,  h: 2, shape: 'technic_pin',  studs: false, centerOrigin: true },
+  technic_axle_4:      { partId: '3705',    name: 'Technic Axle 4L',                          zh: '4L 科技十字軸 (3705)',             w: 4,  d: 1,  h: 1, shape: 'technic_pin',  studs: false, centerOrigin: true },
+  macaroni_3x3:        { partId: '79393',   name: 'Tile 3 x 3 Curved Macaroni (Derailleur)',  zh: '3×3 彎月弧形前變速導板 (79393)',   w: 3,  d: 3,  h: 1, shape: 'macaroni_arc', studs: false, centerOrigin: true },
   drop_bar_hook:       { partId: '6535446', name: 'Bar Curved Drop Handlebar Bend',           zh: '公路車彎把下把位彎管',             w: 5,  d: 1,  h: 12, shape: 'drop_hook',    studs: false, centerOrigin: true },
   water_bottle_body:   { partId: '6473422', name: 'Cylinder 3 x 3 Cycling Water Bottle',      zh: '可拆卸運動水壺瓶身 (6473422)',     w: 4,  d: 3,  h: 7,  shape: 'water_bottle',  studs: false, centerOrigin: true },
   bottle_cap_shifter:  { partId: '3584',    name: 'Gear Shifter Dome (Bottle Cap)',           zh: '運動水壺吸嘴蓋 (3584)',            w: 2,  d: 2,  h: 5,  shape: 'bottle_cap',    studs: false, centerOrigin: true },
-  stand_roller_wheel:  { partId: '4617848', name: 'Wheel & Rubber Roller (Display Stand)',    zh: '訓練展示架防滑滾輪',               w: 2,  d: 2,  h: 5,  shape: 'stand_roller',  studs: false, centerOrigin: true },
+  stand_roller_wheel:  { partId: '4617848', name: 'Wheel & Rubber Roller (Display Stand)',    zh: '訓練展示架防滑滾輪 (92409)',       w: 2,  d: 1,  h: 5,  shape: 'stand_roller',  studs: false, centerOrigin: true },
   stand_leg_clad:      { partId: '6636d',   name: 'Tile-Clad Aero Stand Beam 1 x 6',          zh: '1×6 光磚包覆展示架斜桿',           w: 6,  d: 1,  h: 2,  shape: 'stand_leg_clad', studs: false, centerOrigin: true },
   aero_lug_3stud:      { partId: '77850r',  name: 'Plate Special 1 x 3 Rounded (3 Open Studs)', zh: '1×3 圓端三孔強化耳片 (77850)',   w: 3,  d: 1,  h: 1,  shape: 'aero_lug_3stud', studs: false, centerOrigin: true },
   sti_brake_lever:     { partId: '6535447', name: 'Slope Wedge Dual-Control Brake/Shift Blade', zh: '公路車雙控變速煞車撥片',         w: 2,  d: 1,  h: 10, shape: 'sti_lever',     studs: false, centerOrigin: true },
   saddle_shell:        { partId: '79756s',  name: 'Sculpted Racing Saddle Top Shell',         zh: '流線競速公路車坐墊殼體',           w: 11, d: 4,  h: 2,  shape: 'saddle_shell',  studs: false, centerOrigin: true },
 
-  // LEGO Technic #42238 Ducati Desmo450 MX Factory Motorcycle Elements (Verified from Manual 6661837.pdf)
+  // LEGO Technic #42238 Ducati Desmo450 MX Factory Motorcycle Elements (Verified from Manual 6661837.pdf & Studio 2.0 CAD)
   mx_tyre_knobby:      { partId: '6584943', name: 'Tyre 107 x 18 Off-Road Knobby MX',         zh: '越野巧克力塊狀重機外胎 (6584943)', w: 14, d: 2,  h: 34, shape: 'mx_tyre',       studs: false, centerOrigin: true },
-  mx_wheel_rim:        { partId: '6314354', name: 'Wheel 81.6 x 15 Motorcycle 10-Spoke Rim',  zh: '10輻越野重機鍛造輪框 (6314354)',   w: 10, d: 2,  h: 25, shape: 'mx_rim',        studs: false, centerOrigin: true },
+  mx_wheel_rim:        { partId: '6314354', name: 'Wheel 75.2 x 17 Motorcycle 10-Spoke Rim',  zh: '10輻越野重機鍛造輪框 (88517)',     w: 9,  d: 2,  h: 24, shape: 'mx_rim',        studs: false, centerOrigin: true },
   mx_fork_tube:        { partId: '6608410', name: 'Technic Shock Absorber Inverted Fork 14L', zh: '珍珠金倒立式前叉避震管 (6608410)', w: 14, d: 1,  h: 3,  shape: 'mx_fork',       studs: false, centerOrigin: true },
   mx_monoshock:        { partId: '6624701', name: 'Technic Shock Absorber 6.5L Hard Spring',  zh: '6.5L 亮黃彈簧中置後避震 (6624701)', w: 7,  d: 2,  h: 5,  shape: 'mx_shock',      studs: false, centerOrigin: true },
-  mx_engine_cyl:       { partId: '6285243', name: 'Technic Engine Cylinder Block Ribbed',     zh: '單缸散熱鰭片引擎氣缸 (6285243)',   w: 3,  d: 3,  h: 7,  shape: 'mx_engine',     studs: false, centerOrigin: true },
+  mx_engine_cyl:       { partId: '6285243', name: 'Technic Engine Cylinder Block Ribbed',     zh: '單缸散熱鰭片引擎氣缸 (4175)',      w: 3,  d: 2,  h: 4,  shape: 'mx_engine',     studs: false, centerOrigin: true },
   mx_exhaust_ring:     { partId: '6600684', name: 'Technic Ribbed Hose 7mm Exhaust Header',   zh: '金屬波紋排氣前段彎管節 (6600684)', w: 1,  d: 1,  h: 2,  shape: 'mx_exhaust_seg', studs: false, centerOrigin: true },
   mx_muffler:          { partId: '6524692', name: 'Technic Panel Fairing High-Mount Muffler', zh: '上繞式排氣尾段消音筒 (6524692)',   w: 7,  d: 2,  h: 5,  shape: 'mx_muffler',    studs: false, centerOrigin: true },
   mx_fender_blade:     { partId: '6549413', name: 'Technic Curved Tapered MX Fender Blade',   zh: '高位越野流線土除護板 (6549413)',   w: 9,  d: 2,  h: 3,  shape: 'mx_fender',     studs: false, centerOrigin: true },
   mx_fairing_panel:    { partId: '2395',    name: 'Technic Panel Curved #9 3 x 3 Tapered',    zh: '3×3 流線車殼側護板 (2395)',        w: 6,  d: 1,  h: 5,  shape: 'mx_panel',      studs: false, centerOrigin: true },
-  mx_plaque_222:       { partId: '3068bpr02', name: 'Tile 2 x 4 SNOT (222 DUCATI Racing Plate)', zh: '222 DUCATI 廠隊展示架銘牌',      w: 4,  d: 1,  h: 5,  shape: 'wall_tile',     studs: false, print: 'DUCATI_222', centerOrigin: true },
-  mx_front_plate:      { partId: '6318582', name: 'Tile 2 x 6 Front Racing Number Plate #222', zh: '222 DUCATI 車頭直式號碼牌',       w: 3,  d: 1,  h: 10, shape: 'mx_front_plate', studs: false, print: 'DUCATI_FRONT_222', centerOrigin: true },
-  mx_shroud:           { partId: '6400129', name: 'Technic Panel Curved Radiator Shroud 450',  zh: '450 DESMO MX 雙色水箱擾流板',     w: 6,  d: 1,  h: 12, shape: 'mx_shroud',     studs: false, print: 'DUCATI_450_SHROUD', centerOrigin: true },
-  mx_seat:             { partId: '6319983', name: 'Technic Panel Curved #21/#22 MX Seat',      zh: '流線越野長座墊曲面板 (6319983)',   w: 13, d: 3,  h: 4,  shape: 'mx_seat',       studs: false, centerOrigin: true },
-  mx_gear_16t:         { partId: '4640536', name: 'Technic Gear 16 Tooth Timing Sprocket',     zh: '16齒曲軸正時傳動齒輪 (4640536)',   w: 2,  d: 1,  h: 5,  shape: 'mx_gear_16t',   studs: false, centerOrigin: true },
-  mx_side_222:         { partId: '6115313', name: 'Technic Panel #5/#6 (222 DUCATI CORSE)',    zh: '222 DUCATI CORSE 側邊號碼板',     w: 9,  d: 1,  h: 5,  shape: 'mx_side_plate', studs: false, print: 'DUCATI_CORSE_222', centerOrigin: true }
+  mx_plaque_222:       { partId: '87079pr01', name: 'Tile 2 x 4 SNOT (222 DUCATI Racing Plate)', zh: '222 DUCATI 廠隊展示架銘牌 (87079)', w: 4, d: 1, h: 5, shape: 'wall_tile',     studs: false, print: 'DUCATI_222', centerOrigin: true },
+  mx_front_plate:      { partId: '6318582', name: 'Tile 2 x 6 Front Racing Number Plate #222', zh: '222 DUCATI 車頭直式號碼牌 (69729)', w: 3, d: 1, h: 10, shape: 'mx_front_plate', studs: false, print: 'DUCATI_FRONT_222', centerOrigin: true },
+  mx_shroud:           { partId: '6400129', name: 'Technic Panel Curved Radiator Shroud 450',  zh: '450 DESMO MX 雙色水箱擾流板 (80274)', w: 6, d: 1, h: 12, shape: 'mx_shroud',     studs: false, print: 'DUCATI_450_SHROUD', centerOrigin: true },
+  mx_seat:             { partId: '6319983', name: 'Technic Panel Curved #21/#22 MX Seat 5L',   zh: '5L 流線越野座墊曲面板 (11947)',    w: 5,  d: 2,  h: 2,  shape: 'mx_seat',       studs: false, centerOrigin: true },
+  mx_gear_16t:         { partId: '4640536', name: 'Technic Gear 16 Tooth Timing Sprocket',     zh: '16齒曲軸正時傳動齒輪 (94925)',     w: 2,  d: 1,  h: 5,  shape: 'mx_gear_16t',   studs: false, centerOrigin: true },
+  mx_side_222:         { partId: '6115313', name: 'Technic Panel #5/#6 11L (222 DUCATI CORSE)', zh: '11L 222 DUCATI CORSE 側號碼板 (64393)', w: 11, d: 2, h: 7, shape: 'mx_side_plate', studs: false, print: 'DUCATI_CORSE_222', centerOrigin: true }
 };
 
 export function brick(part, color, x, y, z, rot = 0, bag = 1, step = 1) {

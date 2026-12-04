@@ -1175,19 +1175,19 @@ export class LegoEngine {
       nip.position.x = 0.98;
       group.add(nip);
     } else if (part.shape === 'stand_roller') {
-      // Grooved Rubber Roller Wheel for Rear Training/Display Stand (axis along local Z)
-      const tyreGeo = new THREE.CylinderGeometry(1.08, 1.08, 0.92, 24);
+      // Grooved Rubber Roller Wheel 92409 (Studio 2.0 CAD: 17.5mm dia x 6.4mm thick -> r=1.09, h=0.80 studs)
+      const tyreGeo = new THREE.CylinderGeometry(1.09, 1.09, 0.80, 24);
       tyreGeo.rotateX(Math.PI / 2);
       const tyre = new THREE.Mesh(tyreGeo, mat);
       tyre.castShadow = true;
       tyre.receiveShadow = true;
       group.add(tyre);
 
-      const hubGeo = new THREE.CylinderGeometry(0.62, 0.62, 0.98, 18);
+      const hubGeo = new THREE.CylinderGeometry(0.62, 0.62, 0.84, 18);
       hubGeo.rotateX(Math.PI / 2);
       group.add(new THREE.Mesh(hubGeo, this._getMaterial('LIGHT_BLUISH_GRAY')));
 
-      const pinGeo = new THREE.CylinderGeometry(0.24, 0.24, 1.06, 12);
+      const pinGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.92, 12);
       pinGeo.rotateX(Math.PI / 2);
       group.add(new THREE.Mesh(pinGeo, this._getMaterial('BLACK')));
     } else if (part.shape === 'mx_tyre') {
@@ -1229,8 +1229,8 @@ export class LegoEngine {
         }
       }
     } else if (part.shape === 'mx_rim') {
-      // LEGO 6314354 10-Spoke Black MX Motorcycle Rim (fits snugly inside mx_tyre rIn=4.85)
-      const hoopGeo = new THREE.TorusGeometry(4.62, 0.34, 14, 48);
+      // LEGO 6314354 / 88517 10-Spoke Black MX Rim (Studio 2.0 CAD: 75.2mm dia x 17.0mm wide -> r=4.70 studs)
+      const hoopGeo = new THREE.TorusGeometry(4.70, 0.34, 14, 48);
       const hoop = new THREE.Mesh(hoopGeo, mat);
       hoop.scale.set(1, 1, 2.2);
       hoop.castShadow = true;
@@ -1449,16 +1449,16 @@ export class LegoEngine {
         group.add(bDecal);
       }
     } else if (part.shape === 'mx_seat') {
-      // Official #42238 Sculpted Curved Black Motocross Bench Seat (p107 Step 135: twin #21/#22 curved panels!)
+      // Official #42238 Sculpted Curved Black Motocross Seat Panel 11947 (Studio 2.0 CAD: 38.4 x 15.9 x 7.2 mm -> 4.8L x 1.2w paired)
       const span = (b.len || part.w) * STUD;
       const sh = new THREE.Shape();
-      sh.moveTo(-span / 2, -0.25);
-      sh.quadraticCurveTo(-span * 0.08, -0.62, span / 2, 0.25);
-      sh.lineTo(span / 2 - 0.5, 0.85);
-      sh.quadraticCurveTo(-span * 0.05, 0.22, -span / 2 + 0.3, 0.48);
+      sh.moveTo(-span / 2, -0.18);
+      sh.quadraticCurveTo(0, -0.32, span / 2, 0.14);
+      sh.lineTo(span / 2 - 0.25, 0.68);
+      sh.quadraticCurveTo(0, 0.42, -span / 2 + 0.2, 0.44);
       sh.closePath();
-      const sw = 2.45;
-      const geo = new THREE.ExtrudeGeometry(sh, { depth: sw, bevelEnabled: true, bevelThickness: 0.14, bevelSize: 0.12, bevelSegments: 2 });
+      const sw = 1.22;
+      const geo = new THREE.ExtrudeGeometry(sh, { depth: sw, bevelEnabled: true, bevelThickness: 0.10, bevelSize: 0.08, bevelSegments: 2 });
       geo.translate(0, 0, -sw / 2);
       const seat = new THREE.Mesh(geo, mat);
       seat.castShadow = true;

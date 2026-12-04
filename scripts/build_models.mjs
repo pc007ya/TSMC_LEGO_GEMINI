@@ -3820,7 +3820,7 @@ function buildSetDucatiMX() {
   placeBeam3D('technic_beam_5', 'BLACK', [-2.5, 4.2, 1.45], [1.3, 4.2, 1.45], 4.0);
   placeBeam3D('technic_beam_5', 'BLACK', [-2.5, 4.2, -1.45], [1.3, 4.2, -1.45], 4.0);
   place3D('mx_plaque_222', 'BLACK', -0.6, 3.0 * 2.5, 2.28, 0, 0, 0);
-  b.decals.push({ id: 'ducati_stand_222', label: '廠隊展示架・222 DUCATI 廠隊銘牌', partId: '3068bpr02', cameraPos: [2, 6, 15], target: [-0.6, 4.0, 2.28] });
+  b.decals.push({ id: 'ducati_stand_222', label: '廠隊展示架・222 DUCATI 廠隊銘牌', partId: '87079pr01', cameraPos: [2, 6, 15], target: [-0.6, 4.0, 2.28] });
 
   b.beginStep(2, '繞設細紋金屬波紋排氣管與上繞式消音尾段 (p.43–55)', '依官方 p055 與 p124 走線：波紋管由引擎前側下繞曲軸箱至右側，平滑後掠並以 38° 斜角銜接 6524692 淺藍灰上繞消音尾管！');
   const exKnots = [
@@ -3948,18 +3948,22 @@ function buildSetDucatiMX() {
   place3D('mx_front_plate', 'BLACK', 7.45, 20.1 * 2.5, 0, -28, 90, 0);
   b.decals.push({ id: 'ducati_front_222', label: '車頭競技號碼牌・#222 DUCATI CORSE', partId: '6318582', cameraPos: [22, 22, 12], target: [7.5, 20.1, 0] });
 
-  b.beginStep(3, '安裝流線曲面曜石黑越野長座墊 (p.100–108)', '依官方步驟 135 (p107) 以對稱曲面科技護板 (#21/#22) 順暢包覆油箱與副車架，打造無階梯感的廠車平直低重心黑座墊！');
-  placeBeam3D('mx_seat', 'BLACK', [-10.4, 19.6, 0], [3.2, 18.7, 0], 13.8);
+  b.beginStep(3, '安裝 6 片流線曲面曜石黑越野長座墊 (p.100–108)', '依官方步驟 135 (p107) 以 3 對（共 6 片）5L 對稱曲面科技護板 (11947) 順暢包覆油箱與副車架，打造廠車平直低重心黑座墊！');
+  for (const [x1, y1, x2, y2] of [[-10.4, 19.6, -5.8, 19.3], [-5.9, 19.3, -1.3, 19.0], [-1.4, 19.0, 3.2, 18.7]]) {
+    for (const sz of [-0.64, 0.64]) {
+      placeBeam3D('mx_seat', 'BLACK', [x1, y1, sz], [x2, y2, sz], 4.8);
+    }
+  }
   for (const sz of [-1.05, 1.05]) {
     placeBeam3D('technic_beam_5', 'RED', [-9.8, 18.6, sz], [-4.8, 17.2, sz], 5.3);
   }
 
-  b.beginStep(3, '安裝上揚 Ducati 紅尾翼與雙側 222 DUCATI CORSE 側號碼板 (p.109–116)', '依官方步驟 151 (p116) 鎖上銳利上揚的 Ducati 紅越野後土除、左右雙面 222 DUCATI CORSE 號碼板與下排氣防燙紅護板！', 'ducati_corse_side');
+  b.beginStep(3, '安裝上揚 Ducati 紅尾翼與雙側 222 DUCATI CORSE 側號碼板 (p.109–116)', '依官方步驟 151 (p116) 鎖上銳利上揚的 Ducati 紅越野後土除、左右雙面 11L 222 DUCATI CORSE 號碼板 (64393) 與下排氣防燙紅護板！', 'ducati_corse_side');
   placeBeam3D('mx_fender_blade', 'RED', [-9.8, 19.6, 0], [TAIL_TIP[0], TAIL_TIP[1], 0], 8.2);
   placeBeam3D('technic_beam_5',  'RED', [-10.0, 19.2, 0], [-14.8, 20.1, 0], 5.0);
   for (const sgn of [-1, 1]) {
     const zSide = sgn * 2.15;
-    placeBeam3D('mx_side_222',      'RED', [-15.2, 19.8, zSide], [-6.8, 16.2, zSide], 9.2);
+    placeBeam3D('mx_side_222',      'RED', [-15.4, 19.9, zSide], [-6.2, 16.0, zSide], 10.4);
     placeBeam3D('mx_fairing_panel', 'RED', [-9.2,  15.6, zSide], [-4.4, 13.6, zSide], 5.2);
     place3D('technic_pin', 'RED', -11.4, 18.2 * 2.5, zSide, 0, 90, 0, 0.9);
     place3D('technic_pin', 'RED', -7.2,  16.2 * 2.5, zSide, 0, 90, 0, 0.9);

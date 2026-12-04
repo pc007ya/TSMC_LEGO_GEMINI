@@ -60,9 +60,9 @@
 | `92438` | 8×16 基礎薄板 | Plate 8 x 16 | 淺藍灰 (Light Bluish Gray) | #194 | **150** |
 | `3005` | 1×1 柱磚 | Brick 1 x 1 | 透亮水藍 (Trans-Light Blue) | #42 | **144** |
 | `3062b` | 1×1 圓柱磚 | Brick, Round 1 x 1 | 紅棕 (Reddish Brown) | #192 | **116** |
-| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 寶藍 (Bright Blue) | #23 | **112** |
 | `24866` | 1×1 樹冠花葉片 | Plate, Round 1 x 1 Flower | 嫩芽綠 (Lime) | #119 | **111** |
 | `3009` | 1×6 長牆磚 | Brick 1 x 6 | 純白 (White) | #1 | **109** |
+| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 寶藍 (Bright Blue) | #23 | **108** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 透海藍 (Trans-Medium Blue) | #43 | **108** |
 | `3004` | 1×2 標準磚 | Brick 1 x 2 | 淺藍灰 (Light Bluish Gray) | #194 | **101** |
 | `3009` | 1×6 長牆磚 | Brick 1 x 6 | 淺藍灰 (Light Bluish Gray) | #194 | **100** |
@@ -150,9 +150,9 @@
 | `92438` | 8×16 基礎薄板 | Plate 8 x 16 | 沙漠米 (Tan) | #5 | **19** |
 | `3622` | 1×3 牆磚 | Brick 1 x 3 | 透亮水藍 (Trans-Light Blue) | #42 | **18** |
 | `2431` | 1×4 光磚 | Tile 1 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **17** |
-| `3705` | 4L 科技十字軸 (3705) | Technic Axle 4L | 寶藍 (Bright Blue) | #23 | **17** |
 | `4073` | 1×1 圓薄片 | Plate, Round 1 x 1 | 金屬銀 (Flat Silver) | #315 | **17** |
 | `15068` | 2×2 圓弧屋頂磚 | Slope, Curved 2 x 2 | 純白 (White) | #1 | **16** |
+| `3705` | 4L 科技十字軸 (3705) | Technic Axle 4L | 寶藍 (Bright Blue) | #23 | **16** |
 | `3741` | 園藝植栽樹苗 | Plant Flower Stem | 鮮綠 (Bright Green) | #37 | **16** |
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 透亮水藍 (Trans-Light Blue) | #42 | **15** |
 | `92438` | 8×16 基礎薄板 | Plate 8 x 16 | 曜石黑 (Black) | #26 | **15** |
@@ -217,6 +217,7 @@
 | `32525` | 1×11 科技厚連桿 | Technic Liftarm Thick 1 x 11 | 曜石黑 (Black) | #26 | **6** |
 | `3795` | 2×6 薄板 | Plate 2 x 6 | 淺藍灰 (Light Bluish Gray) | #194 | **6** |
 | `4073` | 1×1 圓薄片 | Plate, Round 1 x 1 | 紅棕 (Reddish Brown) | #192 | **6** |
+| `6319983` | 5L 流線越野座墊曲面板 (11947) | Technic Panel Curved #21/#22 MX Seat 5L | 曜石黑 (Black) | #26 | **6** |
 | `6636` | 1×6 長條光磚 | Tile 1 x 6 | 曜石黑 (Black) | #26 | **6** |
 | `77850` | 1×3 圓端流線連接板 (77850) | Plate Special 1 x 3 Rounded Open Studs | 曜石黑 (Black) | #26 | **6** |
 | `77850r` | 1×3 圓端三孔強化耳片 (77850) | Plate Special 1 x 3 Rounded (3 Open Studs) | 台積紅 (Bright Red) | #21 | **6** |
@@ -241,7 +242,7 @@
 | `32524` | 1×7 科技厚連桿 | Technic Liftarm Thick 1 x 7 | 淺藍灰 (Light Bluish Gray) | #194 | **4** |
 | `32525` | 1×11 科技厚連桿 | Technic Liftarm Thick 1 x 11 | 淺藍灰 (Light Bluish Gray) | #194 | **4** |
 | `3622` | 1×3 牆磚 | Brick 1 x 3 | 純白 (White) | #1 | **4** |
-| `4617848` | 訓練展示架防滑滾輪 | Wheel & Rubber Roller (Display Stand) | 霧黑橡膠 (Rubber Black) | #256 | **4** |
+| `4617848` | 訓練展示架防滑滾輪 (92409) | Wheel & Rubber Roller (Display Stand) | 霧黑橡膠 (Rubber Black) | #256 | **4** |
 | `63864` | 1×3 光磚 | Tile 1 x 3 | 深米棕 (Dark Tan) | #138 | **4** |
 | `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 深藍灰 (Dark Bluish Gray) | #199 | **4** |
 | `91405` | 16×16 基礎薄板 | Plate 16 x 16 | 深棕 (Dark Brown) | #308 | **4** |
@@ -267,7 +268,7 @@
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 金屬銀 (Flat Silver) | #315 | **3** |
 | `3710` | 1×4 薄板 | Plate 1 x 4 | 鮮綠 (Bright Green) | #37 | **3** |
 | `3795` | 2×6 薄板 | Plate 2 x 6 | 深藍灰 (Dark Bluish Gray) | #199 | **3** |
-| `4640536` | 16齒曲軸正時傳動齒輪 (4640536) | Technic Gear 16 Tooth Timing Sprocket | 淺藍灰 (Light Bluish Gray) | #194 | **3** |
+| `4640536` | 16齒曲軸正時傳動齒輪 (94925) | Technic Gear 16 Tooth Timing Sprocket | 淺藍灰 (Light Bluish Gray) | #194 | **3** |
 | `60474` | 4×4 大圓盤 | Plate, Round 4 x 4 | 金屬銀 (Flat Silver) | #315 | **3** |
 | `63864` | 1×3 光磚 | Tile 1 x 3 | 淺藍灰 (Light Bluish Gray) | #194 | **3** |
 | `6636` | 1×6 長條光磚 | Tile 1 x 6 | 深棕 (Dark Brown) | #308 | **3** |
@@ -300,11 +301,11 @@
 | `4032` | 2×2 圓薄板 | Plate, Round 2 x 2 | 深藍灰 (Dark Bluish Gray) | #199 | **2** |
 | `4073` | 1×1 圓薄片 | Plate, Round 1 x 1 | 台積紅 (Bright Red) | #21 | **2** |
 | `60474` | 4×4 大圓盤 | Plate, Round 4 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **2** |
-| `6115313` | 222 DUCATI CORSE 側邊號碼板 | Technic Panel #5/#6 (222 DUCATI CORSE) | 台積紅 (Bright Red) | #21 | **2** |
+| `6115313` | 11L 222 DUCATI CORSE 側號碼板 (64393) | Technic Panel #5/#6 11L (222 DUCATI CORSE) | 台積紅 (Bright Red) | #21 | **2** |
 | `6285654` | 公路車通風碟煞盤 | Technic Disc Brake Rotor | 金屬銀 (Flat Silver) | #315 | **2** |
 | `6285654` | 公路車通風碟煞盤 | Technic Disc Brake Rotor | 淺藍灰 (Light Bluish Gray) | #194 | **2** |
-| `6314354` | 10輻越野重機鍛造輪框 (6314354) | Wheel 81.6 x 15 Motorcycle 10-Spoke Rim | 曜石黑 (Black) | #26 | **2** |
-| `6400129` | 450 DESMO MX 雙色水箱擾流板 | Technic Panel Curved Radiator Shroud 450 | 曜石黑 (Black) | #26 | **2** |
+| `6314354` | 10輻越野重機鍛造輪框 (88517) | Wheel 75.2 x 17 Motorcycle 10-Spoke Rim | 曜石黑 (Black) | #26 | **2** |
+| `6400129` | 450 DESMO MX 雙色水箱擾流板 (80274) | Technic Panel Curved Radiator Shroud 450 | 曜石黑 (Black) | #26 | **2** |
 | `6535446` | 公路車彎把下把位彎管 | Bar Curved Drop Handlebar Bend | 曜石黑 (Black) | #26 | **2** |
 | `6535447` | 公路車雙控變速煞車撥片 | Slope Wedge Dual-Control Brake/Shift Blade | 淺藍灰 (Light Bluish Gray) | #194 | **2** |
 | `6549413` | 高位越野流線土除護板 (6549413) | Technic Curved Tapered MX Fender Blade | 台積紅 (Bright Red) | #21 | **2** |
@@ -349,7 +350,6 @@
 | `3039pr06` | 2×2 斜面印刷磚 (大疆天空之城) | Slope 2 x 2 (大疆天空之城 銘牌) | 曜石黑 (Black) | #26 | **1** |
 | `3062b` | 1×1 圓柱磚 | Brick, Round 1 x 1 | 深米棕 (Dark Tan) | #138 | **1** |
 | `3068bpr01` | 2×2 立面印刷磚 (TSMC 晶圓標) | Tile 2 x 2 SNOT (TSMC Wafer Logo) | 純白 (White) | #1 | **1** |
-| `3068bpr02` | 222 DUCATI 廠隊展示架銘牌 | Tile 2 x 4 SNOT (222 DUCATI Racing Plate) | 曜石黑 (Black) | #26 | **1** |
 | `3069b` | 1×2 光磚 | Tile 1 x 2 | 深棕 (Dark Brown) | #308 | **1** |
 | `3069bpr02` | 1×2 立面印刷磚 (Jasm 標誌) | Tile 1 x 2 SNOT (Printed JASM) | 純白 (White) | #1 | **1** |
 | `32523` | 1×3 科技厚連桿 | Technic Liftarm Thick 1 x 3 | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
@@ -368,13 +368,12 @@
 | `3941` | 2×2 圓塔磚 | Brick, Round 2 x 2 | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
 | `3941` | 2×2 圓塔磚 | Brick, Round 2 x 2 | 純白 (White) | #1 | **1** |
 | `3960` | 4×4 圓弧穹頂蓋 | Dish 4 x 4 Inverted | 純白 (White) | #1 | **1** |
-| `4640536` | 16齒曲軸正時傳動齒輪 (4640536) | Technic Gear 16 Tooth Timing Sprocket | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
+| `4640536` | 16齒曲軸正時傳動齒輪 (94925) | Technic Gear 16 Tooth Timing Sprocket | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
 | `60474` | 4×4 大圓盤 | Plate, Round 4 x 4 | 深棕 (Dark Brown) | #308 | **1** |
 | `60474` | 4×4 大圓盤 | Plate, Round 4 x 4 | 純白 (White) | #1 | **1** |
-| `6285243` | 單缸散熱鰭片引擎氣缸 (6285243) | Technic Engine Cylinder Block Ribbed | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
+| `6285243` | 單缸散熱鰭片引擎氣缸 (4175) | Technic Engine Cylinder Block Ribbed | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
 | `6285654` | 公路車通風碟煞盤 | Technic Disc Brake Rotor | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
-| `6318582` | 222 DUCATI 車頭直式號碼牌 | Tile 2 x 6 Front Racing Number Plate #222 | 曜石黑 (Black) | #26 | **1** |
-| `6319983` | 流線越野長座墊曲面板 (6319983) | Technic Panel Curved #21/#22 MX Seat | 曜石黑 (Black) | #26 | **1** |
+| `6318582` | 222 DUCATI 車頭直式號碼牌 (69729) | Tile 2 x 6 Front Racing Number Plate #222 | 曜石黑 (Black) | #26 | **1** |
 | `63864` | 1×3 光磚 | Tile 1 x 3 | 台積紅 (Bright Red) | #21 | **1** |
 | `6473422` | 可拆卸運動水壺瓶身 (6473422) | Cylinder 3 x 3 Cycling Water Bottle | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
 | `6524692` | 上繞式排氣尾段消音筒 (6524692) | Technic Panel Fairing High-Mount Muffler | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
@@ -386,3 +385,4 @@
 | `79393` | 3×3 彎月弧形前變速導板 (79393) | Tile 3 x 3 Curved Macaroni (Derailleur) | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
 | `79756s` | 流線競速公路車坐墊殼體 | Sculpted Racing Saddle Top Shell | 曜石黑 (Black) | #26 | **1** |
 | `87079` | 2×4 平面光磚 | Tile 2 x 4 | 台積紅 (Bright Red) | #21 | **1** |
+| `87079pr01` | 222 DUCATI 廠隊展示架銘牌 (87079) | Tile 2 x 4 SNOT (222 DUCATI Racing Plate) | 曜石黑 (Black) | #26 | **1** |

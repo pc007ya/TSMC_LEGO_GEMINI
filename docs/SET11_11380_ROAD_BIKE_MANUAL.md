@@ -34,7 +34,7 @@
 | **6×** | `2431a` | 1×4 車架平滑飾板 (2431) (Tile 1 x 4 Smooth Frame Cladding) | 深藍灰 (#199) |
 | **4×** | `3069ba` | 1×2 車架平滑飾板 (3069b) (Tile 1 x 2 Smooth Frame Cladding) | 淺藍灰 (#194) |
 | **4×** | `3705` | 4L 科技十字軸 (3705) (Technic Axle 4L) | 曜石黑 (#26) |
-| **4×** | `4617848` | 訓練展示架防滑滾輪 (Wheel & Rubber Roller (Display Stand)) | 霧黑橡膠 (#256) |
+| **4×** | `4617848` | 訓練展示架防滑滾輪 (92409) (Wheel & Rubber Roller (Display Stand)) | 霧黑橡膠 (#256) |
 | **4×** | `79756` | 1×4 雙側流線破風車架磚 (79756) (Brick Curved 1 x 4 x 2/3 Double No Studs) | 曜石黑 (#26) |
 | **2×** | `6636d` | 1×6 光磚包覆展示架斜桿 (Tile-Clad Aero Stand Beam 1 x 6) | 深藍灰 (#199) |
 
@@ -344,7 +344,7 @@
 | `77850r` | 1×3 圓端三孔強化耳片 (77850) | Plate Special 1 x 3 Rounded (3 Open Studs) | 台積紅 (Bright Red) | #21 | **6** |
 | `3069ba` | 1×2 車架平滑飾板 (3069b) | Tile 1 x 2 Smooth Frame Cladding | 深藍灰 (Dark Bluish Gray) | #199 | **5** |
 | `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 淺藍灰 (Light Bluish Gray) | #194 | **4** |
-| `4617848` | 訓練展示架防滑滾輪 | Wheel & Rubber Roller (Display Stand) | 霧黑橡膠 (Rubber Black) | #256 | **4** |
+| `4617848` | 訓練展示架防滑滾輪 (92409) | Wheel & Rubber Roller (Display Stand) | 霧黑橡膠 (Rubber Black) | #256 | **4** |
 | `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 深藍灰 (Dark Bluish Gray) | #199 | **4** |
 | `3069ba` | 1×2 車架平滑飾板 (3069b) | Tile 1 x 2 Smooth Frame Cladding | 曜石黑 (Black) | #26 | **3** |
 | `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 台積紅 (Bright Red) | #21 | **2** |
