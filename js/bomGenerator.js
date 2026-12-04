@@ -205,7 +205,23 @@ export function renderPartSVG(item) {
       </svg>`;
   }
 
-  if (item.shape === 'mx_muffler' || item.shape === 'mx_fender' || item.shape === 'mx_panel' || item.shape === 'mx_side_plate') {
+  if (item.shape === 'mx_gear_16t') {
+    return `
+      <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
+        <circle cx="22" cy="22" r="12" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-dasharray="3.2 1.8"/>
+        <circle cx="22" cy="22" r="4" fill="#555C63" stroke="${stroke}" stroke-width="1"/>
+      </svg>`;
+  }
+
+  if (item.shape === 'mx_front_plate') {
+    return `
+      <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
+        <rect x="12" y="7" width="20" height="30" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>
+        <rect x="15" y="16" width="14" height="16" rx="1" fill="#F6F7F9"/>
+      </svg>`;
+  }
+
+  if (item.shape === 'mx_muffler' || item.shape === 'mx_fender' || item.shape === 'mx_panel' || item.shape === 'mx_side_plate' || item.shape === 'mx_shroud' || item.shape === 'mx_seat') {
     return `
       <svg viewBox="0 0 44 44" class="part-svg" aria-hidden="true">
         <path d="M 7,26 Q 20,14 37,19 L 34,29 Q 19,26 9,31 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>

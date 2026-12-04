@@ -168,8 +168,12 @@ export const PARTS = {
   mx_muffler:          { partId: '6524692', name: 'Technic Panel Fairing High-Mount Muffler', zh: '上繞式排氣尾段消音筒 (6524692)',   w: 7,  d: 2,  h: 5,  shape: 'mx_muffler',    studs: false, centerOrigin: true },
   mx_fender_blade:     { partId: '6549413', name: 'Technic Curved Tapered MX Fender Blade',   zh: '高位越野流線土除護板 (6549413)',   w: 9,  d: 2,  h: 3,  shape: 'mx_fender',     studs: false, centerOrigin: true },
   mx_fairing_panel:    { partId: '2395',    name: 'Technic Panel Curved #9 3 x 3 Tapered',    zh: '3×3 流線車殼側護板 (2395)',        w: 6,  d: 1,  h: 5,  shape: 'mx_panel',      studs: false, centerOrigin: true },
-  mx_plaque_222:       { partId: '3068bpr02', name: 'Tile 2 x 4 SNOT (222 DUCATI Racing Plate)', zh: '222 DUCATI 廠隊賽號銘牌',        w: 4,  d: 1,  h: 5,  shape: 'wall_tile',     studs: false, print: 'DUCATI_222', centerOrigin: true },
-  mx_side_222:         { partId: '6115313', name: 'Technic Panel #5/#6 (222 DUCATI CORSE)',   zh: '222 DUCATI CORSE 側邊號碼板',      w: 8,  d: 1,  h: 5,  shape: 'mx_side_plate', studs: false, print: 'DUCATI_CORSE_222', centerOrigin: true }
+  mx_plaque_222:       { partId: '3068bpr02', name: 'Tile 2 x 4 SNOT (222 DUCATI Racing Plate)', zh: '222 DUCATI 廠隊展示架銘牌',      w: 4,  d: 1,  h: 5,  shape: 'wall_tile',     studs: false, print: 'DUCATI_222', centerOrigin: true },
+  mx_front_plate:      { partId: '6318582', name: 'Tile 2 x 6 Front Racing Number Plate #222', zh: '222 DUCATI 車頭直式號碼牌',       w: 3,  d: 1,  h: 10, shape: 'mx_front_plate', studs: false, print: 'DUCATI_FRONT_222', centerOrigin: true },
+  mx_shroud:           { partId: '6400129', name: 'Technic Panel Curved Radiator Shroud 450',  zh: '450 DESMO MX 雙色水箱擾流板',     w: 6,  d: 1,  h: 12, shape: 'mx_shroud',     studs: false, print: 'DUCATI_450_SHROUD', centerOrigin: true },
+  mx_seat:             { partId: '6319983', name: 'Technic Panel Curved #21/#22 MX Seat',      zh: '流線越野長座墊曲面板 (6319983)',   w: 13, d: 3,  h: 4,  shape: 'mx_seat',       studs: false, centerOrigin: true },
+  mx_gear_16t:         { partId: '4640536', name: 'Technic Gear 16 Tooth Timing Sprocket',     zh: '16齒曲軸正時傳動齒輪 (4640536)',   w: 2,  d: 1,  h: 5,  shape: 'mx_gear_16t',   studs: false, centerOrigin: true },
+  mx_side_222:         { partId: '6115313', name: 'Technic Panel #5/#6 (222 DUCATI CORSE)',    zh: '222 DUCATI CORSE 側邊號碼板',     w: 9,  d: 1,  h: 5,  shape: 'mx_side_plate', studs: false, print: 'DUCATI_CORSE_222', centerOrigin: true }
 };
 
 export function brick(part, color, x, y, z, rot = 0, bag = 1, step = 1) {

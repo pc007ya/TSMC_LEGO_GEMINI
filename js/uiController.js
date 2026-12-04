@@ -835,7 +835,7 @@ export class UIController {
         return `<circle cx="${u.toFixed(2)}" cy="${v.toFixed(2)}" r="4.62" fill="none" stroke="${fill}" stroke-width="0.72" opacity="${op}"/>` +
                `<circle cx="${u.toFixed(2)}" cy="${v.toFixed(2)}" r="1.15" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${sw}"/>`;
       }
-      if (view === 'side' && (p.shape === 'gear_64t' || p.shape === 'disc_rotor' || p.shape === 'gear_20t' || p.shape === 'stand_roller')) {
+      if (view === 'side' && (p.shape === 'gear_64t' || p.shape === 'disc_rotor' || p.shape === 'gear_20t' || p.shape === 'mx_gear_16t' || p.shape === 'stand_roller')) {
         const r = eu / 2;
         return `<circle cx="${u.toFixed(2)}" cy="${v.toFixed(2)}" r="${r.toFixed(2)}" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${sw}"/>`;
       }

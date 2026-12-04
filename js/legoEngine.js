@@ -352,25 +352,71 @@ export class LegoEngine {
       ctx.fillStyle = '#F8FAFC';
       ctx.fillText('DESMO450 MX', 364, 168);
     } else if (printKey === 'DUCATI_CORSE_222') {
-      // Side tail number plate graphic: White front badge with 222 + Ducati Red CORSE stripe
+      // Side tail number plate graphic (p131 & p135): White slanted 222 on rear-left, DUCATI CORSE on red forward-right
       ctx.fillStyle = '#C91A09';
       ctx.fillRect(0, 0, 512, 256);
       ctx.fillStyle = '#F6F7F9';
       ctx.beginPath();
-      ctx.moveTo(18, 22);
-      ctx.lineTo(232, 22);
-      ctx.lineTo(184, 234);
-      ctx.lineTo(18, 234);
+      ctx.moveTo(12, 16);
+      ctx.lineTo(230, 16);
+      ctx.lineTo(180, 240);
+      ctx.lineTo(12, 240);
       ctx.closePath();
       ctx.fill();
       ctx.fillStyle = '#181A1E';
-      ctx.font = 'italic 900 104px "Inter", sans-serif';
+      ctx.font = 'italic 900 108px "Inter", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('222', 114, 134);
+      ctx.fillText('222', 110, 134);
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'italic 800 42px "Inter", sans-serif';
-      ctx.fillText('DUCATI CORSE', 366, 128);
+      ctx.font = 'italic 800 44px "Inter", sans-serif';
+      ctx.fillText('DUCATI CORSE', 362, 128);
+    } else if (printKey === 'DUCATI_FRONT_222') {
+      // Official #42238 Vertical Front Number Plate (p107 & p124): Black top + DUCATI CORSE + large white tilted 222 badge
+      ctx.fillStyle = '#181A1E';
+      ctx.fillRect(0, 0, 512, 256);
+      ctx.fillStyle = '#F6F7F9';
+      ctx.beginPath();
+      ctx.moveTo(46, 92);
+      ctx.lineTo(466, 92);
+      ctx.lineTo(444, 242);
+      ctx.lineTo(68, 242);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#F97316';
+      ctx.font = 'italic 800 32px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('DUCATI CORSE', 256, 52);
+      ctx.fillStyle = '#181A1E';
+      ctx.font = 'italic 900 132px "Inter", sans-serif';
+      ctx.fillText('222', 256, 172);
+    } else if (printKey === 'DUCATI_450_SHROUD') {
+      // Official #42238 Radiator Shroud graphic (p124 & p131): Black upper 450 DESMO MX + Red/Orange racing fade lower scoop
+      const grad = ctx.createLinearGradient(0, 0, 512, 256);
+      grad.addColorStop(0, '#181A1E');
+      grad.addColorStop(0.42, '#1D2024');
+      grad.addColorStop(0.58, '#FE6B18');
+      grad.addColorStop(1, '#C91A09');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 256);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'italic 900 68px "Inter", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('450', 34, 68);
+      ctx.font = '700 28px "Inter", sans-serif';
+      ctx.fillStyle = '#E2E8F0';
+      ctx.fillText('DESMO MX', 36, 118);
+      // Diagonal racing speed stripes
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 10;
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(240 + i * 36, 256);
+        ctx.lineTo(360 + i * 36, 0);
+        ctx.stroke();
+      }
     }
 
     const tex = new THREE.CanvasTexture(canvas);
@@ -1306,46 +1352,45 @@ export class LegoEngine {
       this._addSubtleEdges(cap, capGeo, false);
       group.add(cap);
     } else if (part.shape === 'mx_exhaust_seg') {
-      // LEGO 6600684 Corrugated Ribbed Metallic Exhaust Pipe Segment along local X
+      // LEGO 6600684 Sleek Corrugated Ribbed Metallic Exhaust Hose Segment along local X (p055 & p131!)
       const span = (b.len || 1.15) * STUD;
-      const pipeGeo = new THREE.CylinderGeometry(0.42, 0.42, span, 14);
+      const pipeGeo = new THREE.CylinderGeometry(0.26, 0.26, span + 0.06, 14);
       pipeGeo.rotateZ(Math.PI / 2);
       const pipe = new THREE.Mesh(pipeGeo, mat);
       pipe.castShadow = true;
       group.add(pipe);
 
-      const ribGeo = new THREE.TorusGeometry(0.44, 0.085, 8, 16);
+      const ribGeo = new THREE.TorusGeometry(0.28, 0.055, 8, 16);
       ribGeo.rotateY(Math.PI / 2);
-      const ribCount = Math.max(2, Math.round(span * 2.8));
+      const ribCount = Math.max(3, Math.round(span * 4.2));
       for (let i = 0; i < ribCount; i++) {
         const rib = new THREE.Mesh(ribGeo, mat);
         rib.position.x = -span / 2 + ((i + 0.5) * span) / ribCount;
         group.add(rib);
       }
     } else if (part.shape === 'mx_muffler') {
-      // LEGO 6524692 High-Mount Chamfered Akrapovic-Style MX Exhaust Canister along local X
+      // LEGO 6524692 Sleek High-Mount Chamfered Akrapovic-Style MX Exhaust Canister along local X (p131!)
       const span = (b.len || part.w) * STUD;
       const sh = new THREE.Shape();
-      sh.moveTo(-span / 2, -0.72);
-      sh.lineTo(span / 2 - 0.6, -0.92);
-      sh.lineTo(span / 2, -0.45);
-      sh.lineTo(span / 2, 0.68);
-      sh.lineTo(span / 2 - 0.6, 0.96);
-      sh.lineTo(-span / 2, 0.72);
+      sh.moveTo(-span / 2, -0.58);
+      sh.lineTo(span / 2 - 0.55, -0.74);
+      sh.lineTo(span / 2, -0.34);
+      sh.lineTo(span / 2, 0.56);
+      sh.lineTo(span / 2 - 0.55, 0.78);
+      sh.lineTo(-span / 2, 0.58);
       sh.closePath();
-      const bodyGeo = new THREE.ExtrudeGeometry(sh, { depth: 1.45, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.12, bevelSegments: 2 });
-      bodyGeo.translate(0, 0, -0.725);
+      const bodyGeo = new THREE.ExtrudeGeometry(sh, { depth: 1.12, bevelEnabled: true, bevelThickness: 0.10, bevelSize: 0.10, bevelSegments: 2 });
+      bodyGeo.translate(0, 0, -0.56);
       const body = new THREE.Mesh(bodyGeo, mat);
       body.castShadow = true;
       body.receiveShadow = true;
       this._addSubtleEdges(body, bodyGeo, false);
       group.add(body);
 
-      // Dark Bluish Gray rear exhaust tip outlet
-      const tipGeo = new THREE.CylinderGeometry(0.36, 0.42, 0.55, 14);
+      const tipGeo = new THREE.CylinderGeometry(0.28, 0.34, 0.48, 14);
       tipGeo.rotateZ(Math.PI / 2);
       const tip = new THREE.Mesh(tipGeo, this._getMaterial('DARK_BLUISH_GRAY'));
-      tip.position.x = -span / 2 - 0.22;
+      tip.position.x = -span / 2 - 0.20;
       group.add(tip);
     } else if (part.shape === 'mx_fender') {
       // LEGO 6549413 Sleek Curved & Tapered MX High Fender Blade along local X
@@ -1363,6 +1408,82 @@ export class LegoEngine {
       mesh.receiveShadow = true;
       this._addSubtleEdges(mesh, geo, false);
       group.add(mesh);
+    } else if (part.shape === 'mx_front_plate') {
+      // Official #42238 Vertical Front Racing Number Plate (p107 & p124): 3.0w x 3.8h x 0.45d facing +Z
+      const pw = 3.0, ph = 3.9, pd = 0.44;
+      const plateGeo = this._getBoxGeo(pw, ph, pd);
+      const mats = printMat ? [mat, mat, mat, mat, printMat, mat] : mat;
+      const plate = new THREE.Mesh(plateGeo, mats);
+      plate.castShadow = true;
+      plate.receiveShadow = true;
+      this._addSubtleEdges(plate, plateGeo, false);
+      group.add(plate);
+    } else if (part.shape === 'mx_shroud') {
+      // Official #42238 L-Shaped Sculpted Radiator Shroud 450 DESMO MX (p124 & p131!)
+      const sh = new THREE.Shape();
+      sh.moveTo(-2.8,  1.25);
+      sh.lineTo( 2.6,  0.95);
+      sh.lineTo( 2.9, -2.55);
+      sh.lineTo( 0.85, -2.35);
+      sh.lineTo( 0.35, -0.25);
+      sh.lineTo(-2.6, -0.10);
+      sh.closePath();
+      const depth = 0.46;
+      const geo = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 1 });
+      geo.translate(0, 0, -depth / 2);
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      this._addSubtleEdges(mesh, geo, false);
+      group.add(mesh);
+
+      if (printMat) {
+        // Upper 450 DESMO MX badge + lower angled red/orange scoop decal on both faces
+        const decalGeo = new THREE.PlaneGeometry(4.6, 2.3);
+        const fDecal = new THREE.Mesh(decalGeo, printMat);
+        fDecal.position.set(0.2, -0.2, depth / 2 + 0.08);
+        group.add(fDecal);
+        const bDecal = new THREE.Mesh(decalGeo, printMat);
+        bDecal.position.set(0.2, -0.2, -(depth / 2 + 0.08));
+        bDecal.rotation.y = Math.PI;
+        group.add(bDecal);
+      }
+    } else if (part.shape === 'mx_seat') {
+      // Official #42238 Sculpted Curved Black Motocross Bench Seat (p107 Step 135: twin #21/#22 curved panels!)
+      const span = (b.len || part.w) * STUD;
+      const sh = new THREE.Shape();
+      sh.moveTo(-span / 2, -0.25);
+      sh.quadraticCurveTo(-span * 0.08, -0.62, span / 2, 0.25);
+      sh.lineTo(span / 2 - 0.5, 0.85);
+      sh.quadraticCurveTo(-span * 0.05, 0.22, -span / 2 + 0.3, 0.48);
+      sh.closePath();
+      const sw = 2.45;
+      const geo = new THREE.ExtrudeGeometry(sh, { depth: sw, bevelEnabled: true, bevelThickness: 0.14, bevelSize: 0.12, bevelSegments: 2 });
+      geo.translate(0, 0, -sw / 2);
+      const seat = new THREE.Mesh(geo, mat);
+      seat.castShadow = true;
+      seat.receiveShadow = true;
+      this._addSubtleEdges(seat, geo, false);
+      group.add(seat);
+    } else if (part.shape === 'mx_gear_16t') {
+      // Pure metallic 16-Tooth Technic Timing/Sprocket Gear (4640536, zero green hub!)
+      const rCore = 1.05;
+      const discGeo = new THREE.CylinderGeometry(rCore, rCore, 0.52, 24);
+      discGeo.rotateX(Math.PI / 2);
+      const disc = new THREE.Mesh(discGeo, mat);
+      disc.castShadow = true;
+      group.add(disc);
+      const toothGeo = this._getBoxGeo(0.28, 0.22, 0.48);
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2;
+        const t = new THREE.Mesh(toothGeo, mat);
+        t.position.set(Math.cos(a) * (rCore + 0.10), Math.sin(a) * (rCore + 0.10), 0);
+        t.rotation.z = a;
+        group.add(t);
+      }
+      const hubGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.62, 12);
+      hubGeo.rotateX(Math.PI / 2);
+      group.add(new THREE.Mesh(hubGeo, this._getMaterial('DARK_BLUISH_GRAY')));
     } else if (part.shape === 'mx_panel' || part.shape === 'mx_side_plate') {
       // Tapered Technic Fairing Panel (#2395 / #6115313) with optional 222 DUCATI CORSE graphic
       const span = (b.len || part.w) * STUD;
