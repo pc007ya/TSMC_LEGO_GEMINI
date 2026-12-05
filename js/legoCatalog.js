@@ -28,6 +28,7 @@ export const COLORS = {
   RUBBER_BLACK:      { id: '256', name: 'Rubber Black',      zh: '霧黑橡膠',   hex: '#1B1E22', roughness: 0.62, metalness: 0.03 },
   ORANGE:            { id: '25',  name: 'Orange',            zh: '亮橘',       hex: '#FE8A18', roughness: 0.24, metalness: 0.02 },
   YELLOW:            { id: '24',  name: 'Bright Yellow',     zh: '亮黃',       hex: '#F2CD37', roughness: 0.22, metalness: 0.03 },
+  MAGENTA:           { id: '124', name: 'Magenta',           zh: '魔法粉紫',   hex: '#C4458B', roughness: 0.22, metalness: 0.04 },
   PEARL_GOLD:        { id: '297', name: 'Pearl Gold',        zh: '珍珠金',     hex: '#D4AF5A', roughness: 0.26, metalness: 0.26 },
   TRANS_RED:         { id: '36',  name: 'Trans-Red',         zh: '透亮尾燈紅', hex: '#E01A1A', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.84 },
   TRANS_LIGHT_BLUE:  { id: '42',  name: 'Trans-Light Blue',  zh: '透亮水藍',   hex: '#3AC5ED', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.68 },

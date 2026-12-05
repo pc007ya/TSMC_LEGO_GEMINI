@@ -312,7 +312,8 @@ export class UIController {
         set09_taichung_cityhall: 'docs/SET09_21043_TAICHUNG_CITY_HALL.ldr',
         set10_dji_sky_city: 'docs/SET10_21044_DJI_SKY_CITY.ldr',
         set11_road_bike: 'docs/SET11_11380_ROAD_BIKE.ldr',
-        set12_ducati_mx: 'docs/SET12_42238_DUCATI_MX.ldr'
+        set12_ducati_mx: 'docs/SET12_42238_DUCATI_MX.ldr',
+        set13_frieren_21592: 'docs/SET13_21592_FRIEREN.ldr'
       };
       const href = ldrMap[this.currentSet.id];
       if (!href) return;
@@ -336,7 +337,8 @@ export class UIController {
         set09_taichung_cityhall: 'SET09_21043_TAICHUNG_CITY_HALL_BOM.csv',
         set10_dji_sky_city: 'SET10_21044_DJI_SKY_CITY_BOM.csv',
         set11_road_bike: 'SET11_11380_ROAD_BIKE_BOM.csv',
-        set12_ducati_mx: 'SET12_42238_DUCATI_MX_BOM.csv'
+        set12_ducati_mx: 'SET12_42238_DUCATI_MX_BOM.csv',
+        set13_frieren_21592: 'SET13_21592_FRIEREN_BOM.csv'
       };
       const filename = files[this.currentSet.id];
       if (!filename) return;
@@ -757,7 +759,7 @@ export class UIController {
     const host = this.el.step2dDiagram;
     if (!host || !this.currentSet) return;
 
-    const isVehicle = this.currentSet.id === 'set11_road_bike' || this.currentSet.id === 'set12_ducati_mx';
+    const isVehicle = this.currentSet.id === 'set11_road_bike' || this.currentSet.id === 'set12_ducati_mx' || this.currentSet.id === 'set13_frieren_21592';
     const view = this._step2dViewOverride || (isVehicle ? 'side' : 'top');
     if (this.el.step2dViewTabs) {
       this.el.step2dViewTabs.querySelectorAll('.step-2d-tab').forEach(btn => {
