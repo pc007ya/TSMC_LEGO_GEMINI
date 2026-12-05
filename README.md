@@ -4,7 +4,7 @@
 
 本專案依據台積電全球五大代表性廠區樂高建築參考圖，打造完整的 **Three.js 3D 互動樂高展示與組裝工坊**，包含真實樂高比例積木、頂部橫欄快速切換、典藏盒裝開箱、編號分包零件袋拆袋、官方風格組裝說明書與逐項核對的模型零件表。
 
-## 🏛️ 收錄十三款建築與典藏盒組（共 49,031 個模型配置）
+## 🏛️ 收錄十三款建築與典藏盒組（共 49,056 個模型配置）
 
 | 編號 | 盒組名稱 | 底座 (凸點) | 總零件數 | 料號 × 顏色列 | 步驟 / 貼紙 | 說明書 / BOM / LDraw |
 | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -20,7 +20,7 @@
 | **#21044** | **大疆天空之城 MOC-244414 1:800 精準還原版 (`DJI Sky City`)** | **30 × 22** | **3,481** | 83 | 13 步 / 6 包 / 1 貼紙 | [MD](./docs/SET10_21044_DJI_SKY_CITY_MANUAL.md) · [CSV](./docs/SET10_21044_DJI_SKY_CITY_BOM.csv) · [LDR](./docs/SET10_21044_DJI_SKY_CITY.ldr) |
 | **#11380** | **LEGO Icons 公路車 (`Road Bike`)** | **76 × 24** | **1,015** | 39 | 24 步 / 8 包 / 0 貼紙 | [MD](./docs/SET11_11380_ROAD_BIKE_MANUAL.md) · [CSV](./docs/SET11_11380_ROAD_BIKE_BOM.csv) · [LDR](./docs/SET11_11380_ROAD_BIKE.ldr) |
 | **#42238** | **Ducati Desmo450 MX Factory 摩托車 (`Ducati Desmo450 MX`)** | **39 × 14** | **457** | 46 | 18 步 / 3 包 / 3 貼紙 | [MD](./docs/SET12_42238_DUCATI_MX_MANUAL.md) · [CSV](./docs/SET12_42238_DUCATI_MX_BOM.csv) · [LDR](./docs/SET12_42238_DUCATI_MX.ldr) |
-| **#21592** | **掘作のフリーレン (`Minecraft #21592 Alternative Build — Frieren`)** | **18 × 10** | **171** | 56 | 18 步 / 3 包 / 0 貼紙 | [MD](./docs/SET13_21592_FRIEREN_MANUAL.md) · [CSV](./docs/SET13_21592_FRIEREN_BOM.csv) · [LDR](./docs/SET13_21592_FRIEREN.ldr) |
+| **#21592** | **掘作のフリーレン (`Minecraft #21592 Alternative Build — Frieren`)** | **18 × 10** | **196** | 59 | 18 步 / 3 包 / 0 貼紙 | [MD](./docs/SET13_21592_FRIEREN_MANUAL.md) · [CSV](./docs/SET13_21592_FRIEREN_BOM.csv) · [LDR](./docs/SET13_21592_FRIEREN.ldr) |
 
 👉 [五廠區料號核對摘要](./docs/TSMC_LEGO_BOM_AUDIT.md) · [合併核對 CSV](./docs/TSMC_LEGO_BOM_AUDIT.csv) · [設計總覽](./docs/TSMC_LEGO_MASTER_DESIGN.md)
 
