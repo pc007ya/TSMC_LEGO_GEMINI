@@ -4046,7 +4046,7 @@ function buildSetFrieren() {
     shortName: '芙莉蓮',
     name: '掘作のフリーレン (Minecraft #21592 改組)',
     englishName: 'LEGO Minecraft #21592 Alternative Build — Frieren (掘作のフリーレン)',
-    location: 'Atelier Piccolo / M.Rosso 創意改組 (依 178 步說明書還原)',
+    location: 'Atelier Piccolo / M.Rosso 創意改組 (100% 採用 #21592-1 原盒零件池)',
     footprint: '18 × 10',
     age: '9+',
     year: '2026',
@@ -4055,12 +4055,12 @@ function buildSetFrieren() {
     cameraPos: [15, 16, 30],
     cameraTarget: [0.8, 7.6, 0],
     refImage: 'assets/ref/set13.jpg',
-    refCaption: 'LEGO Minecraft #21592 創意改組作品《掘作のフリーレン》（含銀白雙馬尾、精靈耳紅耳環、條紋內搭白大衣、咖啡色旅行皮箱與紫紅寶石魔法杖）',
-    description: '依據 178 步《掘作のフリーレン》組裝說明書完整建置！僅運用 Minecraft #21592 配色零件重現葬送的芙莉蓮經典造型：深棕長靴、米金滾邊外擴白裙、黑白灰橫條紋毛衣內搭、雙側白大衣翻領與長袖、精靈尖耳配亮紅耳環、層次銀白中分瀏海與外揚長雙馬尾，並附上拼色皮革旅行皮箱與紫紅寶石魔法杖。',
+    refCaption: 'LEGO Minecraft #21592-1《Chicken Jockey Desert Attack》原盒 428 顆零件池改組作品《掘作のフリーレン》（全數零件皆核對 BrickLink #21592-1 官方清單）',
+    description: '100% 採用 LEGO Minecraft #21592-1 原盒零件池建置！完整還原說明書真實機械結構：14418/14417 球形頸部關節、48336/63868 握把C型夾雙臂關節、26047 圓點握把手掌、30350 雙夾外擴白裙、44728 側向支架大衣前襟、24866 鮮紅花朵耳環、3707 紅8L長軸貫穿73230軸孔磚雙馬尾，以及 4519 3L軸串接 32123 深粉紅半軸套的魔晶石魔法杖！',
     bags: [
-      { id: 1, title: '第 1 包：深棕長靴、外擴白裙與條紋軀幹', subtitle: '長靴、骨盆內核、米金滾邊四面外擴白裙與條紋白大衣軀幹 (Step 1–75)', color: '#6B3D24' },
-      { id: 2, title: '第 2 包：雙臂白袖、精靈臉部與銀白雙馬尾', subtitle: '白大衣長袖、像素雙眼、精靈耳紅耳環、銀白瀏海與長雙馬尾 (Step 76–144)', color: '#60A5FA' },
-      { id: 3, title: '第 3 包：皮革旅行皮箱與紫紅寶石魔法杖', subtitle: '多色拼皮手提旅行箱與紫紅魔晶石魔法杖 (Step 145–178)', color: '#C4458B' }
+      { id: 1, title: '第 1 包：長靴、腰部鎖板、球關節與四面外擴白裙', subtitle: '7891階梯靴、4×6腰部鎖板、30350/60478四面裙翼、44728大衣前襟與14418球形頸座 (Step 1–75)', color: '#6B3D24' },
+      { id: 2, title: '第 2 包：夾扣長袖、淺肉色精靈臉與 8L 紅軸雙馬尾', subtitle: '48336/63868肩部夾扣臂、26047握把掌、淺肉色像素臉、24866紅花耳環與3707/73230雙馬尾 (Step 76–144)', color: '#60A5FA' },
+      { id: 3, title: '第 3 包：拼皮旅行皮箱與深粉紅半軸套魔法杖', subtitle: '7891/3068多色拼皮手提箱與3005/36841/4519/32123魔晶石魔法杖 (Step 145–178)', color: '#C870A0' }
     ]
   });
 
@@ -4083,254 +4083,335 @@ function buildSetFrieren() {
   };
 
   // =========================================================================
-  // BAG 1: Boots, Pelvic Core, Flared White/Tan Skirt & Striped Sweater Torso
+  // BAG 1: Boots, Pelvic Core, Waist Lock Bridge, Hinged Skirt & White Coat Torso
+  // All parts strictly from LEGO #21592-1 Chicken Jockey Desert Attack (428 pcs)!
   // =========================================================================
-  b.beginStep(1, '砌築雙腳深棕長靴與暖棕鞋頭 (PDF Step 1–16)', '依說明書底層結構對稱組裝左右深棕長靴（X = -2..0 與 0..2），鞋尖鑲嵌紅棕／亮橘點綴並接上深黑褲襪。');
-  // Left & Right Dark Brown Boots (Y = 0..8 plates) + Black tights (Y = 8..10)
+  b.beginStep(1, '以 7891 紅棕階梯支架砌築雙腳長靴與鞋頭 (PDF Step 1–16)', '使用 #21592-1 原盒 7891 紅棕階梯支架、深棕／中棕薄板與黑色褲襪磚對稱砌出雙腳長靴。');
+  // Left & Right Boots (X = -2..-1 and 0..2, Y = 0..10) using real #21592-1 parts
   for (const lx of [-2, 0]) {
-    b.place('plate_2x2', 'DARK_BROWN', lx, 0, -1, 0);
-    b.place('brick_2x2', 'DARK_BROWN', lx, 1, -1, 0);
-    b.place('brick_2x2', 'DARK_BROWN', lx, 4, -1, 0);
-    b.place('plate_2x2', 'DARK_BROWN', lx, 7, -1, 0);
-    // Boot toes protruding at Z = 1 (p-029!)
-    b.place('plate_1x2', 'DARK_BROWN', lx, 0, 1, 1);
-    b.place('plate_1x1', 'REDDISH_BROWN', lx, 1, 1, 0);
-    b.place('plate_1x1', 'DARK_BROWN', lx + 1, 1, 1, 0);
-    b.place('plate_1x2', 'DARK_BROWN', lx, 2, 1, 1);
-    b.place('plate_1x1', 'TAN', lx, 3, 1, 0);
-    b.place('plate_1x1', 'DARK_BROWN', lx + 1, 3, 1, 0);
-    // Black tights above boots
-    b.place('plate_2x2', 'BLACK', lx, 8, -1, 0);
-    b.place('plate_2x2', 'BLACK', lx, 9, -1, 0);
+    b.place('bracket_1x3_step', 'REDDISH_BROWN', lx,     0, -1, 0); // 7891 x4 (pool: 9)
+    b.place('bracket_1x3_step', 'REDDISH_BROWN', lx + 1, 0, -1, 0);
+    b.place('bracket_1x3_step', 'REDDISH_BROWN', lx,     4, -1, 0);
+    b.place('bracket_1x3_step', 'REDDISH_BROWN', lx + 1, 4, -1, 0);
   }
+  // Boot toes & warm brown highlights (pool: DARK_BROWN 3024 x2, MEDIUM_NOUGAT 3023 x4, REDDISH_BROWN 3023 x2)
+  b.place('plate_1x1', 'DARK_BROWN',    -2, 0, 2, 0);
+  b.place('plate_1x1', 'DARK_BROWN',     1, 0, 2, 0);
+  b.place('plate_1x2', 'MEDIUM_NOUGAT', -2, 1, 2, 1);
+  b.place('plate_1x2', 'MEDIUM_NOUGAT',  0, 1, 2, 1);
+  b.place('plate_1x2', 'REDDISH_BROWN', -2, 2, 2, 1);
+  b.place('plate_1x2', 'REDDISH_BROWN',  0, 2, 2, 1);
+  // Black tights connecting boots to pelvis (Y = 8..10)
+  b.place('plate_1x1', 'BLACK', -2, 8,  0, 0);
+  b.place('plate_1x1', 'BLACK',  1, 8,  0, 0);
+  b.place('brick_1x2', 'BLACK', -1, 8,  0, 1); // 3004 BLACK x1 (pool: 1)
+  b.place('plate_1x2', 'DARK_TAN', -2, 8, -1, 1);
+  b.place('plate_1x1', 'DARK_TAN',  0, 8, -1, 0);
+  b.place('plate_1x1', 'DARK_TAN',  1, 8, -1, 0);
+  b.place('plate_1x2', 'LIGHT_BLUISH_GRAY', -2, 9, -1, 1);
+  b.place('plate_1x2', 'LIGHT_BLUISH_GRAY',  0, 9, -1, 1);
 
-  b.beginStep(1, '建構骨盆、腰部承重鎖板與軀幹內部骨架 (PDF Step 17–26)', '在雙腿上方疊起骨盆核心，並以 4×6 承重鎖板緊密銜接下半身與上半身大衣前襟、條紋毛衣及後背！');
-  b.place('plate_4x4', 'DARK_BROWN',        -2, 10, -2, 0);
-  b.place('brick_2x4', 'DARK_BROWN',        -2, 11, -1, 1);
-  b.place('plate_2x4', 'LIGHT_BLUISH_GRAY', -2, 14, -1, 1);
-  b.place('plate_2x4', 'LIGHT_BLUISH_GRAY', -2, 15, -1, 1);
-  // Orange & Tan inner waist detailing (p-029!)
-  b.place('plate_1x2', 'ORANGE', -2, 14, -2, 1);
-  b.place('plate_1x2', 'ORANGE',  0, 14, -2, 1);
-  // Solid Waist-to-Torso Interlocking Bridge Plate at Y = 16 (X = -3..3, Z = -2..3)
-  // Physically locks lower body (Y = 0..16) to front coat lapels, striped sweater, side torso & back coat (Y = 17..26)!
+  b.beginStep(1, '建構骨盆核心、4×6 腰部承重鎖板與軀幹骨架 (PDF Step 17–26)', '在雙腿上方疊起骨盆核心，以 #21592-1 的 3032 4×6 純白薄板鎖固上下半身，並安裝 44728 側向支架與 60478 端面握把轉軸！');
+  b.place('plate_2x3', 'TAN',               -2, 10, -1, 1); // 3021 TAN #1 of 2
+  b.place('plate_1x3', 'REDDISH_BROWN',     -2, 11, -1, 1);
+  b.place('plate_1x3', 'REDDISH_BROWN',     -2, 11,  0, 1);
+  b.place('brick_1x2', 'TAN',               -2, 12, -1, 1); // 3004 TAN #1,2 of 5
+  b.place('brick_1x2', 'TAN',                0, 12, -1, 1);
+  b.place('plate_1x2', 'LIGHT_BLUISH_GRAY', -2, 15, -1, 1);
+  b.place('plate_1x2', 'LIGHT_BLUISH_GRAY',  0, 15, -1, 1);
+  // Solid Waist-to-Torso Interlocking Bridge at Y = 16 (3032 WHITE 4x6 #1 of 2, + 3666 WHITE 1x6 #1 of 2!)
   b.place('plate_4x6', 'WHITE', -3, 16, -2, 1);
   b.place('plate_1x6', 'WHITE', -3, 16,  2, 1);
-  // Central upper torso structural spine (X = -2..2, Z = -1..1, Y = 17..26)
-  b.place('brick_2x4', 'DARK_BLUISH_GRAY',  -2, 17, -1, 1);
-  b.place('brick_2x4', 'LIGHT_BLUISH_GRAY', -2, 20, -1, 1);
-  b.place('brick_2x4', 'DARK_BLUISH_GRAY',  -2, 23, -1, 1);
-  // Side torso core blocks (X = -3..-2 and X = 2..3, Z = -1..1, Y = 17..26) anchoring shoulder axle!
-  for (const sx of [-3, 2]) {
-    b.place('brick_1x2', 'WHITE', sx, 17, -1, 0);
-    b.place('brick_1x2', 'WHITE', sx, 20, -1, 0);
-    b.place('brick_1x2', 'WHITE', sx, 23, -1, 0);
-  }
+  // Central & side upper torso core seated directly on Y = 16
+  b.place('brick_1x4', 'LIGHT_BLUISH_GRAY', -2, 17,  0, 1); // 3010 LBG x1 (pool: 1)
+  b.place('brick_1x2', 'TAN',               -2, 20,  0, 1); // 3004 TAN #3,4 of 5
+  b.place('brick_1x2', 'TAN',                0, 20,  0, 1);
+  b.place('brick_1x2', 'WHITE',             -2, 23,  0, 1); // 3004 WHITE #1,2 of 8
+  b.place('brick_1x2', 'WHITE',              0, 23,  0, 1);
+  // Side torso walls (X = -3 and X = 2) anchoring the 48336 shoulder bar handles!
+  b.place('brick_1x2', 'WHITE', -3, 17, -1, 0); // 3004 WHITE #3,4
+  b.place('brick_1x2', 'WHITE',  2, 17, -1, 0);
+  b.place('brick_1x2', 'WHITE', -3, 20, -1, 0); // 3004 WHITE #5,6
+  b.place('brick_1x2', 'WHITE',  2, 20, -1, 0);
+  b.place('brick_1x2', 'TAN',   -3, 23, -1, 0); // 3004 TAN #5 of 5
+  b.place('brick_1x1', 'LIGHT_BLUISH_GRAY', 2, 23, -1, 0); // 3005 LBG #1,2 of 2
+  b.place('brick_1x1', 'LIGHT_BLUISH_GRAY', 2, 23,  0, 0);
 
-  b.beginStep(1, '安裝前後裙片轉軸與米金滾邊外擴白裙 (PDF Step 27–38)', '於腰部鎖板前後安裝水平鉸鏈轉軸，並以 ±16° 微傾角扣上平滑純白裙擺與沙漠米金色滾邊（p.29 步驟 28）！');
-  // Front & Back horizontal skirt hinge axles along X (default orientation of technic_axle_4 is X-axis!)
-  place3D('technic_axle_4', 'DARK_BLUISH_GRAY', 0, 15.8,  1.65, 0, 0, 0, 3.8);
-  place3D('technic_axle_4', 'DARK_BLUISH_GRAY', 0, 15.8, -1.65, 0, 0, 0, 3.8);
-  // Front flared white skirt flap (top meets front hinge bar at Y = 15.8, Z = +1.65)
-  place3D('tile_2x2',  'WHITE', -1.0, 15.8,  1.85, 74, 0, 0);
-  place3D('tile_2x2',  'WHITE',  1.0, 15.8,  1.85, 74, 0, 0);
-  place3D('plate_2x2', 'WHITE', -1.0, 15.6,  1.50, 74, 0, 0);
-  place3D('plate_2x2', 'WHITE',  1.0, 15.6,  1.50, 74, 0, 0);
-  for (const hx of [-1.5, -0.5, 0.5, 1.5]) {
-    place3D('tile_1x1',  'TAN', hx, 11.9, 2.30, 74, 0, 0);
-    place3D('plate_1x1', 'TAN', hx, 11.8, 1.95, 74, 0, 0);
-  }
-  // Back flared white skirt flap (top meets back hinge bar at Y = 15.8, Z = -1.65)
-  place3D('tile_2x2',  'WHITE', -1.0, 15.8, -1.85, -74, 0, 0);
-  place3D('tile_2x2',  'WHITE',  1.0, 15.8, -1.85, -74, 0, 0);
-  place3D('plate_2x2', 'WHITE', -1.0, 15.6, -1.50, -74, 0, 0);
-  place3D('plate_2x2', 'WHITE',  1.0, 15.6, -1.50, -74, 0, 0);
-  for (const hx of [-1.5, -0.5, 0.5, 1.5]) {
-    place3D('tile_1x1',  'TAN', hx, 11.9, -2.30, -74, 0, 0);
-    place3D('plate_1x1', 'TAN', hx, 11.8, -1.95, -74, 0, 0);
-  }
+  b.beginStep(1, '安裝 60478/5066 裙翼轉軸與 30350 前後外擴白裙 (PDF Step 27–38)', '對應說明書 p.24 & p.68：使用 60478 紅棕端面握把板與 5066 深灰底部握把板作為腰部鉸鏈，扣上 30350 雙C夾純白裙片與 63864 沙漠米滾邊！');
+  // Real #21592-1 front & back waist hinge bars (60478 REDDISH_BROWN x2, 5066 DBG x2)
+  place3D('plate_1x2_endbar', 'REDDISH_BROWN', -0.5, 15.8,  1.55, 0, 90, 0);
+  place3D('plate_1x2_endbar', 'REDDISH_BROWN',  0.5, 15.8, -1.55, 0, -90, 0);
+  place3D('plate_2x2_bar',    'DARK_BLUISH_GRAY', 0, 15.8,  1.40, 0, 90, 0);
+  place3D('plate_2x2_bar',    'DARK_BLUISH_GRAY', 0, 15.8, -1.40, 0, -90, 0);
+  // Front hinged white skirt panel: real 30350 White Tile 2x3 with Horizontal Clips (pool: 2) + level Tan hem!
+  place3D('tile_2x3_clips', 'WHITE',  0.0, 15.6,  1.85, 74, 0, 0);
+  place3D('plate_2x3',      'WHITE',  0.0, 15.4,  1.50, 74, 0, 0); // 3021 WHITE #1 of 6
+  place3D('tile_2x2',       'TAN',    0.0, 12.0,  2.28, 74, 0, 0); // 3068 TAN #1 of 1 (level, zero twist!)
+  // Back hinged white skirt panel: second 30350 White Tile 2x3 with Clips + level Tan hem!
+  place3D('tile_2x3_clips', 'WHITE',  0.0, 15.6, -1.85, -74, 0, 0);
+  place3D('plate_2x3',      'WHITE',  0.0, 15.4, -1.50, -74, 0, 0); // 3021 WHITE #2 of 6
+  place3D('tile_1x2',       'TAN',   -0.5, 12.0, -2.28, -74, 0, 0);
+  place3D('tile_1x2',       'TAN',    0.5, 12.0, -2.28, -74, 0, 0);
 
-  b.beginStep(1, '安裝左右裙翼轉軸與外張白色百褶裙翼 (PDF Step 39–52)', '於腰際左右兩側裝設縱向裙翼轉軸，並以 ±18° 斜張角掛上純白凸點飾板與米金底邊（p.145）。');
+  b.beginStep(1, '安裝左右 63868 夾扣與外張白色百褶裙翼 (PDF Step 39–52)', '於左右兩側以 #21592-1 的 63868 沙漠米 C 型夾板扣住腰部握把，掛上 3021 純白凸點裙翼與 3623 米金底邊（p.76）！');
   for (const sgn of [-1, 1]) {
-    // Side skirt hinge axle along Z (ry = 90 rotates X-axis axle to Z-axis!)
-    place3D('technic_axle_4', 'DARK_BLUISH_GRAY', sgn * 2.35, 15.8, 0, 0, 90, 0, 3.4);
-    place3D('plate_2x4', 'WHITE', sgn * 2.55, 14.2, 0, 0, 0, -sgn * 72);
-    place3D('plate_1x4', 'TAN',   sgn * 3.05, 10.6, 0, 0, 0, -sgn * 72);
+    place3D('plate_1x2_clip', 'TAN',   sgn * 2.35, 15.6, 0, 0, sgn > 0 ? 0 : 180, 0); // 63868 TAN x2 (pool: 2)
+    place3D('plate_2x3',      'WHITE', sgn * 2.55, 14.2, 0, 0, 0, -sgn * 72);         // 3021 WHITE #3,4 of 6
+    place3D('plate_1x3',      'TAN',   sgn * 3.05, 10.6, 0, 0, 0, -sgn * 72);         // 3623 TAN #1,2 of 11
   }
 
-  b.beginStep(1, '拼砌胸前黑白灰橫條紋毛衣與雙側純白大衣前襟 (PDF Step 53–65)', '於腰部鎖板上方逐層疊砌黑、白、深灰、深棕橫條紋毛衣，兩側包覆大片純白平滑大衣前襟（p.60 & p.145）！');
-  // Center chest horizontal stripes (X = -1..1, Z = 1, Y = 17..26, seated directly on Y = 16 waist bridge!)
-  const stripeColors = ['BLACK', 'WHITE', 'DARK_BROWN', 'WHITE', 'DARK_BLUISH_GRAY', 'WHITE', 'BLACK', 'WHITE', 'BLACK'];
-  for (let i = 0; i < stripeColors.length; i++) {
-    b.place('plate_1x2', stripeColors[i], -1, 17 + i, 1, 1);
-  }
-  // Left & Right Smooth White Coat Lapels flanking the stripes (X = -3..-1 & 1..3, Z = 1..3, seated directly on Y = 16!)
+  b.beginStep(1, '以 15573 跳板與 44728 支架拼砌條紋毛衣及 87079 大衣前襟 (PDF Step 53–65)', '對應說明書 p.30 & p.68：中央以 15573 跳板與多色 1×2 薄板疊出條紋毛衣，兩側以 44728 側向支架扣上 2 片 87079 2×4 純白光磚前襟！');
+  // Center chest horizontal stripes (X = -1..1, Z = 1, Y = 17..26) using real #21592-1 1x2 plates & jumper!
+  b.place('jumper_1x2', 'WHITE',             -1, 17, 1, 1); // 15573 WHITE #1 of 3
+  b.place('plate_1x2',  'DARK_TAN',          -1, 18, 1, 1); // 3023 DARK_TAN #2 of 3
+  b.place('plate_1x2',  'WHITE',             -1, 19, 1, 1);
+  b.place('plate_1x2',  'LIGHT_BLUISH_GRAY', -1, 20, 1, 1);
+  b.place('plate_1x2',  'WHITE',             -1, 21, 1, 1);
+  b.place('plate_1x2',  'DARK_TAN',          -1, 22, 1, 1); // 3023 DARK_TAN #3 of 3
+  b.place('plate_1x2',  'WHITE',             -1, 23, 1, 1);
+  b.place('plate_1x2',  'LIGHT_BLUISH_GRAY', -1, 24, 1, 1);
+  b.place('plate_1x1',  'DARK_BLUISH_GRAY',  -1, 25, 1, 0); // 3024 DBG (pool: 5)
+  b.place('plate_1x1',  'DARK_BLUISH_GRAY',   0, 25, 1, 0);
+  // Left & Right Smooth White Coat Lapels: 44728 White SNOT Brackets + the EXACT 2x 87079 White Tile 2x4 from #21592-1!
   for (const lx of [-3, 1]) {
-    b.place('brick_2x2', 'WHITE', lx, 17, 1, 0);
-    b.place('brick_2x2', 'WHITE', lx, 20, 1, 0);
-    b.place('brick_2x2', 'WHITE', lx, 23, 1, 0);
-    place3D('tile_2x4', 'WHITE', lx + 1.0, 21.5, 3.05, 90, 0, 0);
+    b.place('bracket_1x2_2x2', 'WHITE', lx, 17, 1, 0); // 44728 WHITE #1..6 of 9
+    b.place('bracket_1x2_2x2', 'WHITE', lx, 20, 1, 0);
+    b.place('bracket_1x2_2x2', 'WHITE', lx, 23, 1, 0);
+    place3D('tile_2x4', 'WHITE', lx + 1.0, 21.5, 3.05, 90, 0, 0); // 87079 WHITE x2 (pool: 2!)
   }
 
-  b.beginStep(1, '封閉純白大衣後背、肩部橫穿轉軸與頸部關節 (PDF Step 66–75)', '以 1×6 純白背板完整封閉大衣背面（無中空斷層），貫穿雙肩水平轉軸並立起頸部關節座！');
-  // Back white coat wall (Z = -2..-1, X = -3..3, Y = 17..26 — zero collision with Z = -1..1 core!)
-  b.place('brick_1x6', 'WHITE', -3, 17, -2, 1);
-  b.place('brick_1x6', 'WHITE', -3, 20, -2, 1);
-  b.place('brick_1x6', 'WHITE', -3, 23, -2, 1);
-  // Top shoulders & tan shoulder trim (p-001 & p-145!)
-  b.place('plate_2x6', 'WHITE', -3, 26, -2, 1);
-  b.place('plate_2x6', 'WHITE', -3, 26,  0, 1);
-  b.place('plate_1x6', 'WHITE', -3, 26,  2, 1);
+  b.beginStep(1, '封閉純白大衣後背、安裝 48336 肩軸與 14418 球形頸座 (PDF Step 66–75)', '以 3622 1×3 純白磚與 26603 2×3 光磚完整封閉大衣背面，左右裝上 48336 肩部握把轉軸，中央裝設 14418 球形頸部關節母座！');
+  // Back white coat wall (Z = -2, X = -3..3, Y = 17..26) using real #21592-1 3622 White 1x3 & 3666 1x6!
+  b.place('brick_1x3', 'WHITE', -3, 17, -2, 1); // 3622 WHITE #1,2,3 of 3
+  b.place('brick_1x3', 'WHITE',  0, 17, -2, 1);
+  b.place('brick_1x3', 'WHITE', -3, 20, -2, 1);
+  b.place('brick_1x2', 'WHITE',  0, 20, -2, 1); // 3004 WHITE #7 of 8
+  b.place('brick_1x1', 'WHITE',  2, 20, -2, 0); // 3005 WHITE #1 of 2
+  b.place('plate_1x6', 'WHITE', -3, 23, -2, 1); // 3666 WHITE #2 of 2
+  b.place('plate_1x3', 'WHITE', -3, 24, -2, 1); // 3623 WHITE #1,2 of 4
+  b.place('plate_1x3', 'WHITE',  0, 24, -2, 1);
+  b.place('plate_1x4', 'WHITE', -3, 25, -2, 1); // 3710 WHITE #1 of 7
+  b.place('plate_1x2', 'WHITE',  1, 25, -2, 1);
+  // Smooth 26603 White Tile 2x3 finishing back coat (#1,2 of 3)
+  place3D('tile_2x3', 'WHITE', -1.5, 21.5, -2.15, -90, 0, 0);
+  place3D('tile_2x3', 'WHITE',  1.5, 21.5, -2.15, -90, 0, 0);
+  // Top shoulders & tan shoulder trim (3021 WHITE #5,6 of 6 + 3710 WHITE + 3069 TAN)
+  b.place('plate_2x3', 'WHITE', -3, 26, -2, 1);
+  b.place('plate_2x3', 'WHITE',  0, 26, -2, 1);
+  b.place('plate_1x4', 'WHITE', -2, 26,  0, 1); // 3710 WHITE #2 of 7
+  b.place('plate_1x1', 'WHITE', -3, 26,  0, 0);
+  b.place('plate_1x1', 'WHITE',  2, 26,  0, 0);
+  b.place('plate_1x4', 'WHITE', -2, 26,  1, 1); // 3710 WHITE #3 of 7
+  b.place('plate_1x1', 'WHITE', -3, 26,  1, 0);
+  b.place('plate_1x1', 'WHITE',  2, 26,  1, 0);
   b.place('tile_1x2',  'TAN',   -3, 27, -1, 0);
   b.place('tile_1x2',  'TAN',    2, 27, -1, 0);
-  b.place('tile_1x2',  'WHITE', -2, 27,  0, 0);
+  b.place('tile_1x2',  'WHITE', -2, 27,  0, 0); // 3069 WHITE #1,2 of 4
   b.place('tile_1x2',  'WHITE',  1, 27,  0, 0);
-  // Full-width Horizontal Shoulder Pivot Axle along X (X = -4.1..+4.1, Y = 23.5, Z = 0) physically mounting both arms!
-  place3D('technic_axle_4', 'DARK_BLUISH_GRAY', 0, 23.5, 0, 0, 0, 0, 8.2);
-  // Shoulder pivot collar bushings at X = ±2.95 bridging torso side wall & arm sleeves
-  for (const sgn of [-1, 1]) {
-    place3D('round_brick_1x1', 'DARK_BLUISH_GRAY', sgn * 2.95, 23.5, 0, 0, 0, -sgn * 90);
-  }
-  // Snug 1-plate neck joint + vertical neck spine axle (rz = 90 -> Y-axis!) locking torso to head!
-  b.place('round_plate_1x1', 'DARK_BLUISH_GRAY', -1, 27, 0, 0);
-  b.place('round_plate_1x1', 'DARK_BLUISH_GRAY',  0, 27, 0, 0);
-  place3D('technic_axle_4', 'DARK_BLUISH_GRAY', 0, 27.5, 0.2, 0, 0, 90, 2.2);
+  // REAL #21592-1 Shoulder Bar Handles (48336 WHITE x2, pool: 2) mounting directly on torso sides (X = ±2.6, Y = 23.5)!
+  place3D('plate_1x2_handle', 'WHITE', -2.6, 23.5, 0, 0, 180, 0);
+  place3D('plate_1x2_handle', 'WHITE',  2.6, 23.5, 0, 0,   0, 0);
+  // REAL #21592-1 Mixel Ball Joint Neck Socket (14418 LBG x1, pool: 2 — matches p-024 & p-076!)
+  b.place('ball_joint_socket', 'LIGHT_BLUISH_GRAY', -1, 27, 0, 1);
 
   // =========================================================================
-  // BAG 2: White Coat Sleeves & Hands, Face, Elf Ears, Red Earrings, Bangs & Twintails
+  // BAG 2: Clip-Mounted Arms & Bar Hands, Light Nougat Face, Red Flower Earrings & Red 8L Axle Twintails
   // =========================================================================
-  b.beginStep(2, '將雙側純白大衣長袖套入肩部轉軸並加裝米色手掌 (PDF Step 76–88)', '對照說明書 p.85 步驟 84：將左右寬鬆純白袖筒穩固套合於肩部水平轉軸，下接沙漠米色雙手。');
+  b.beginStep(2, '以 63868 深灰夾扣將雙袖扣上肩軸並加裝 26047 握把掌 (PDF Step 76–88)', '完全還原說明書 p.84–87：以 63868 深灰水平C型夾扣住身體兩側 48336 轉軸，下接 44728/3023 白袖與 26047 沙漠米圓點握把雙手！');
   for (const sgn of [-1, 1]) {
     const ax = sgn > 0 ? 3 : -5;
-    b.place('brick_2x2', 'WHITE', ax, 22, -1, 0);
-    b.place('brick_2x2', 'WHITE', ax, 19, -1, 0);
-    b.place('plate_2x2', 'WHITE', ax, 25, -1, 0);
-    b.place('tile_1x2',  'WHITE', ax + (sgn > 0 ? 1 : 0), 26, -1, 0);
-    // Cuff & Tan hand
-    b.place('plate_1x2', 'TAN',   ax + (sgn > 0 ? 0 : 1), 18, -1, 0);
-    b.place('brick_1x1', 'TAN',   ax + (sgn > 0 ? 0 : 1), 15,  0, 0);
-    b.place('round_plate_1x1', 'TAN', ax + (sgn > 0 ? 0 : 1), 14, 0, 0);
+    // REAL #21592-1 Horizontal Clip (63868 DBG x2, pool: 2) clipping arm directly onto 48336 shoulder bar!
+    place3D('plate_1x2_clip', 'DARK_BLUISH_GRAY', sgn * 3.2, 23.5, 0, 0, sgn > 0 ? -90 : 90, 0);
+    // White coat sleeve using 44728 WHITE brackets (#7,8 of 9), 44728 LBG (#1,2 of 2), 3022 WHITE 2x2 (#1,2 of 2)!
+    b.place('bracket_1x2_2x2', 'WHITE',             ax, 22, -1, 0);
+    b.place('bracket_1x2_2x2', 'LIGHT_BLUISH_GRAY', ax, 19, -1, 0); // 44728 LBG x2 (pool: 2) — saves 12x 3023 WHITE!
+    b.place('plate_2x2',       'WHITE',             ax, 25, -1, 0);
+    b.place('tile_1x2',        'WHITE',             ax + (sgn > 0 ? 1 : 0), 26, -1, 0); // 3069 WHITE #3,4 of 4
+    // Cuff & REAL #21592-1 Hand: 26047 Tan Plate 1x1 Round with Bar Handle (pool: 2 — matches p-086!)
+    b.place('plate_1x1', 'TAN',          ax + (sgn > 0 ? 0 : 1), 18, -1, 0); // 3024 TAN #1,2 of 2
+    b.place('plate_1x1', 'LIGHT_NOUGAT', ax + (sgn > 0 ? 0 : 1), 18,  0, 0); // 3024 LIGHT_NOUGAT #1,2 of 5
+    b.place('plate_1x1', 'MEDIUM_NOUGAT',ax + (sgn > 0 ? 0 : 1), 17,  0, 0); // 3024 MEDIUM_NOUGAT #1,2 of 5
+    place3D('plate_1x1_handle', 'TAN', sgn * 3.5, 15.8, 0.4, 90, 0, 0);
   }
 
-  b.beginStep(2, '建置頭部內核、沙漠米色臉龐與黑色像素雙眼 (PDF Step 89–114)', '於頸部關節上方建構 6×4 Q 版頭部骨架，正面以垂直米色磚塊鑲嵌芙莉蓮清冷的黑色像素雙眼（p.120 & p.145）。');
-  b.place('plate_4x6', 'WHITE', -3, 28, -2, 1);
-  // Inner head core
-  b.place('brick_2x6', 'TAN',   -3, 29, -1, 1);
-  b.place('brick_2x6', 'TAN',   -3, 32, -1, 1);
-  // Front face layer (Z = 1): Tan cheeks & nose + crisp BLACK eyes at X = -2 and X = 1!
-  b.place('brick_1x6', 'TAN',   -3, 29,  1, 1);
-  b.place('brick_1x1', 'TAN',   -3, 32,  1, 0);
-  b.place('brick_1x1', 'BLACK', -2, 32,  1, 0); // Right eye
-  b.place('brick_1x2', 'TAN',   -1, 32,  1, 1); // Nose bridge
-  b.place('brick_1x1', 'BLACK',  1, 32,  1, 0); // Left eye
-  b.place('brick_1x1', 'TAN',    2, 32,  1, 0);
+  b.beginStep(2, '扣合 14417 球關節並砌築淺肉色精靈臉龐與像素雙眼 (PDF Step 89–114)', '以 14417 深灰球形公關節扣合頸座，並使用 #21592-1 原盒淺肉色 (Light Nougat) 3023/3005/3070 零件砌出細緻臉龐與黑色像素雙眼！');
+  // REAL #21592-1 Mixel Ball Joint Pin (14417 DBG x1, pool: 2) snapping into 14418 socket!
+  b.place('ball_joint_pin', 'DARK_BLUISH_GRAY', -1, 28, 0, 1);
+  // Head baseplate: 2nd 3032 White Plate 4x6 (pool: 2)
+  b.place('plate_4x6', 'WHITE', -3, 29, -2, 1);
+  // Inner head core using real #21592-1 Light Nougat & Tan plates/bricks
+  b.place('plate_2x3', 'LIGHT_NOUGAT', -3, 30, -1, 1); // 3021 LIGHT_NOUGAT x2 (pool: 2)
+  b.place('plate_2x3', 'LIGHT_NOUGAT',  0, 30, -1, 1);
+  b.place('plate_2x2', 'TAN',          -2, 31, -1, 0); // 3022 TAN #1..6 of 6
+  b.place('plate_2x2', 'TAN',           0, 31, -1, 0);
+  b.place('plate_2x2', 'TAN',          -2, 32, -1, 0);
+  b.place('plate_2x2', 'TAN',           0, 32, -1, 0);
+  b.place('plate_2x2', 'TAN',          -2, 33, -1, 0);
+  b.place('plate_2x2', 'TAN',           0, 33, -1, 0);
+  b.place('plate_2x3', 'TAN',          -3, 34, -1, 1); // 3021 TAN #2 of 2
+  b.place('plate_1x3', 'TAN',           0, 34, -1, 1); // 3623 TAN #3,4 of 11
+  b.place('plate_1x3', 'TAN',           0, 34,  0, 1);
+  // Front Light Nougat face layer (Z = 1, Y = 30..35) with crisp BLACK pixel eyes!
+  for (let py = 30; py <= 32; py++) {
+    b.place('plate_1x2', 'LIGHT_NOUGAT', -3, py, 1, 1); // 3023 LIGHT_NOUGAT (pool: 12!)
+    b.place('plate_1x2', 'LIGHT_NOUGAT', -1, py, 1, 1);
+    b.place('plate_1x2', 'LIGHT_NOUGAT',  1, py, 1, 1);
+  }
+  // Eye row (Y = 33..35): Light Nougat cheeks & nose bridge + BLACK pixel eyes at X = -2 and X = 1
+  b.place('brick_1x1', 'LIGHT_NOUGAT', -3, 33, 1, 0); // 3005 LIGHT_NOUGAT x2 (pool: 2)
+  b.place('brick_1x1', 'LIGHT_NOUGAT',  2, 33, 1, 0);
+  b.place('plate_1x2', 'LIGHT_NOUGAT', -1, 33, 1, 1);
+  b.place('plate_1x2', 'LIGHT_NOUGAT', -1, 34, 1, 1);
+  b.place('plate_1x2', 'LIGHT_NOUGAT', -1, 35, 1, 1);
+  // Black pixel eyes (using real #21592-1 BLACK 3070 x2, 3024 x1, DBG 3024 x3, LBG 3024 x2)
+  place3D('tile_1x1',  'BLACK', -1.5, 34.0, 2.05, 90, 0, 0);
+  place3D('tile_1x1',  'BLACK',  1.5, 34.0, 2.05, 90, 0, 0);
+  b.place('plate_1x1', 'BLACK',             -2, 33, 1, 0);
+  b.place('plate_1x1', 'DARK_BLUISH_GRAY',  -2, 34, 1, 0);
+  b.place('plate_1x1', 'DARK_BLUISH_GRAY',  -2, 35, 1, 0);
+  b.place('plate_1x1', 'DARK_BLUISH_GRAY',   1, 33, 1, 0);
+  b.place('plate_1x1', 'LIGHT_BLUISH_GRAY',  1, 34, 1, 0);
+  b.place('plate_1x1', 'LIGHT_BLUISH_GRAY',  1, 35, 1, 0);
+  // Smooth vertical Light Nougat face tiles (3070 LIGHT_NOUGAT x8, pool: 11!)
+  for (const fx of [-2.5, -0.5, 0.5, 2.5]) {
+    place3D('tile_1x1', 'LIGHT_NOUGAT', fx, 31.5, 2.05, 90, 0, 0);
+    place3D('tile_1x1', 'LIGHT_NOUGAT', fx, 34.0, 2.05, 90, 0, 0);
+  }
 
-  b.beginStep(2, '加裝對稱精靈尖耳與經典鮮紅圓形耳環 (PDF Step 115–122)', '依說明書 p.120 步驟 119 於臉頰兩側對稱裝上沙漠米色精靈尖耳，耳垂下方點綴鮮紅色圓形耳環！');
+  b.beginStep(2, '加裝 73825 精靈尖耳與 24866 鮮紅花朵耳環 (PDF Step 115–122)', '完全比照說明書 p.118 步驟 117：使用 73825 淺肉色側向支架與沙漠米耳片，並於耳垂下方扣上 #21592-1 原盒 24866 鮮紅色花朵耳環！');
   for (const sgn of [-1, 1]) {
-    // Symmetric Pointed Tan Elf Ears: right at X = 3..5, left at X = -5..-3 (zero collision with head!)
     const earBaseX = sgn > 0 ? 3 : -5;
     const earTopX  = sgn > 0 ? 3 : -4;
-    b.place('plate_1x2', 'TAN', earBaseX, 32, 0, 1);
-    b.place('plate_1x1', 'TAN', earTopX,  33, 0, 0);
-    // Signature Bright Red round earring anchored directly against cheek at X = ±3.0
-    place3D('round_brick_1x1', 'RED',   sgn * 3.05, 29.8, 0.75, 0, 0, -sgn * 90);
-    place3D('round_plate_1x1', 'BLACK', sgn * 3.85, 29.8, 0.75, 0, 0, -sgn * 90);
+    b.place('plate_1x2', 'TAN', earBaseX, 33, 0, 1); // 3023 TAN #1,2 of 3
+    b.place('plate_1x1', 'LIGHT_NOUGAT', earTopX, 34, 0, 0); // 3024 LIGHT_NOUGAT #3,4 of 5
+    // REAL #21592-1 Light Nougat Bracket 73825 (pool: 2) + Red Flower 24866 (pool: 2 — matches p-118!)
+    place3D('bracket_1x1_up', 'LIGHT_NOUGAT', sgn * 3.05, 30.8, 0.75, 0, 0, -sgn * 90);
+    place3D('flower_1x1',     'RED',          sgn * 3.45, 30.8, 0.75, 0, 0, -sgn * 90);
   }
 
-  b.beginStep(2, '疊砌層次銀白中分瀏海與頭頂髮冠 (PDF Step 123–135)', '對應說明書 p.135 步驟 134：以純白磚塊與階梯光磚在額頭上方交會出中分倒 V 字銀白瀏海與圓潤頭頂！');
-  // Full 4×6 white hair base plate at Y = 35 (X = -3..3, Z = -2..2)
-  b.place('plate_4x6', 'WHITE', -3, 35, -2, 1);
-  // Front forehead bangs overhanging eyes (Z = 2, Y = 35..38)
-  b.place('brick_1x2', 'WHITE', -3, 35,  2, 1);
-  b.place('brick_1x2', 'WHITE',  1, 35,  2, 1);
-  b.place('plate_1x2', 'WHITE', -1, 37,  2, 1);
-  // Stepped white hair crown (Y = 36..41)
-  b.place('brick_2x6', 'WHITE', -3, 36, -2, 1);
-  b.place('brick_2x6', 'WHITE', -3, 36,  0, 1);
-  b.place('plate_2x4', 'WHITE', -2, 39, -1, 1);
-  b.place('tile_1x4',  'WHITE', -2, 40,  0, 1);
-  b.place('tile_1x4',  'WHITE', -2, 40, -1, 1);
+  b.beginStep(2, '疊砌層次銀白中分瀏海與 3040 斜面頭頂髮冠 (PDF Step 123–135)', '對應說明書 p.135 步驟 134：以 11212 3×3 薄板、3040 純白 45° 斜面磚與 3710 光滑白磚交會出中分倒 V 字瀏海與頭頂髮冠！');
+  // White hair base at Y = 36 (2x 11212 WHITE 3x3, pool: 2!)
+  b.place('plate_3x3', 'WHITE', -3, 36, -2, 0);
+  b.place('plate_3x3', 'WHITE',  0, 36, -2, 0);
+  b.place('plate_1x2', 'WHITE', -3, 36,  1, 1);
+  b.place('plate_1x2', 'WHITE', -1, 36,  1, 1);
+  b.place('plate_1x2', 'WHITE',  1, 36,  1, 1);
+  // Front forehead bangs overhanging eyes (Z = 2, Y = 36..39) + REAL 3040 White 45° Slopes (pool: 2!)
+  b.place('slope_45_1x2', 'WHITE', -3, 36,  2, 1);
+  b.place('slope_45_1x2', 'WHITE',  1, 36,  2, 1);
+  b.place('jumper_1x2',   'WHITE', -1, 38,  2, 1); // 15573 WHITE #2 of 3
+  // Stepped white hair crown (Y = 37..40)
+  b.place('plate_1x4', 'WHITE', -2, 37, -1, 1); // 3710 WHITE #4 of 7
+  b.place('plate_1x4', 'WHITE', -2, 37,  0, 1); // 3710 WHITE #5 of 7
+  b.place('plate_1x2', 'WHITE', -2, 37,  1, 1);
+  b.place('plate_1x2', 'WHITE',  0, 37,  1, 1);
+  b.place('plate_1x2', 'WHITE', -2, 38, -1, 1);
+  b.place('plate_1x2', 'WHITE',  0, 38, -1, 1);
+  b.place('jumper_1x2','WHITE', -1, 38,  0, 1); // 15573 WHITE #3 of 3
+  b.place('tile_2x3',  'WHITE', -1, 39, -1, 1); // 26603 WHITE #3 of 3
+  b.place('tile_1x1',  'WHITE', -2, 39,  0, 0); // 3070 WHITE (pool: 12!)
+  b.place('tile_1x1',  'WHITE',  1, 39,  0, 0);
 
-  b.beginStep(2, '封閉純白後腦髮殼與雙馬尾水平轉軸 (PDF Step 136–139)', '補齊純白後腦頭髮並於頭頂左右兩側貫穿水平轉軸與純白髮束轉接座，穩固支撐長雙馬尾（p.105 步驟 104）。');
-  b.place('brick_1x6', 'WHITE', -3, 29, -2, 1);
-  b.place('brick_1x6', 'WHITE', -3, 32, -2, 1);
-  // Horizontal twintail pivot axle running along X through upper head (X = -4.1..+4.1, Y = 37.2, Z = -0.1)
-  place3D('technic_axle_4', 'DARK_BLUISH_GRAY', 0, 37.2, -0.1, 0, 0, 0, 8.2);
+  b.beginStep(2, '封閉後腦髮殼並貫穿 3707 紅 8L 長軸與 73230 軸孔磚 (PDF Step 136–139)', '完全還原說明書 p.138 & p.142：以 #21592-1 唯一一支 3707 紅色 8L 長十字軸貫穿後腦，左右套上 73230 純白十字軸孔磚承接雙馬尾！');
+  b.place('brick_1x2', 'WHITE', -3, 30, -2, 1); // 3004 WHITE #8 of 8
+  b.place('bracket_1x2_2x2', 'WHITE', -1, 30, -2, 0); // 44728 WHITE #9 of 9
+  b.place('brick_1x1', 'WHITE',  1, 30, -2, 0); // 3005 WHITE #2 of 2
+  b.place('plate_1x2', 'WHITE', -2, 33, -2, 1);
+  b.place('plate_1x2', 'WHITE',  0, 33, -2, 1);
+  b.place('plate_1x2', 'LIGHT_BLUISH_GRAY', -2, 34, -2, 1); // 3023 LBG #7 of 7
+  b.place('plate_1x1', 'WHITE',  0, 34, -2, 0);
+  b.place('plate_1x1', 'WHITE',  1, 34, -2, 0);
+  b.place('plate_1x1', 'WHITE', -2, 35, -2, 0);
+  b.place('plate_1x1', 'WHITE', -1, 35, -2, 0);
+  b.place('plate_1x1', 'WHITE',  0, 35, -2, 0);
+  // REAL #21592-1 Red Technic Axle 8L (3707 RED x1, pool: 1 — matches p-142!)
+  place3D('axle_8l', 'RED', 0, 37.8, -0.2, 0, 0, 0, 8.0);
+  // REAL #21592-1 White Brick 1x1 with Axle Hole (73230 WHITE x2, pool: 4 — matches p-138 & p-142!)
   for (const sgn of [-1, 1]) {
-    place3D('round_brick_1x1', 'WHITE', sgn * 3.05, 37.2, -0.1, 0, 0, -sgn * 90);
+    place3D('brick_1x1_axle', 'WHITE', sgn * 3.55, 36.4, -0.2, 0, 0, 0);
   }
 
-  b.beginStep(2, '將左右飄逸銀白長雙馬尾扣合至頭頂轉軸 (PDF Step 140–144)', '依說明書 p.145 步驟 144 將左右兩束長達 8 凸點的外揚銀白雙馬尾扣合於頭頂轉軸，芙莉蓮本體完工！');
-  // Twintails: rx = 90 makes studs face FRONT (+Z) & length d run DOWN (-Y); rz = sgn * 22 sweeps them cleanly DOWN & OUTWARD!
+  b.beginStep(2, '將左右 3710/3623 飄逸銀白長雙馬尾扣上 73230 軸孔座 (PDF Step 140–144)', '依說明書 p.142 步驟 141 將左右外揚銀白長雙馬尾扣合於 73230 十字軸孔磚與 3707 紅色長軸，芙莉蓮本體完工！');
   const tailAngle = 22;
   const tailRad = (tailAngle * Math.PI) / 180;
   for (const sgn of [-1, 1]) {
-    const x0 = sgn * 3.75;
-    const y0 = 37.5; // plates — top directly engages the Y = 37.2 twintail pivot axle!
+    const x0 = sgn * 3.80;
+    const y0 = 37.6;
     const segPt = (sStud) => [
       x0 + sgn * sStud * Math.sin(tailRad),
       y0 - sStud * Math.cos(tailRad) * 2.5
     ];
-    // Upper 4-stud ribbon (backing + front studded strip, p-179!)
-    const [u1x, u1y] = segPt(1.5);
-    place3D('plate_1x4', 'WHITE', u1x, u1y, -0.35, 90, 0, sgn * tailAngle);
-    place3D('plate_1x4', 'WHITE', u1x, u1y,  0.05, 90, 0, sgn * tailAngle);
-    // Lower 4-stud sweeping tip with exposed front studs (joined continuously at s = 5.2!)
-    const [u2x, u2y] = segPt(5.2);
-    place3D('plate_1x4', 'WHITE', u2x, u2y, -0.20, 90, 0, sgn * tailAngle);
-    place3D('plate_1x3', 'WHITE', u2x + sgn * 0.15, u2y - 1.1, 0.20, 90, 0, sgn * tailAngle);
+    // Upper ribbon (3623 WHITE #3,4 of 4) & lower sweeping tip (3710 WHITE #6,7 of 7 with exposed studs!)
+    const [u1x, u1y] = segPt(1.6);
+    place3D('plate_1x3', 'WHITE', u1x, u1y, -0.25, 90, 0, sgn * tailAngle);
+    place3D('tile_1x1',  'WHITE', u1x, u1y + 1.8, 0.15, 90, 0, sgn * tailAngle);
+    const [u2x, u2y] = segPt(5.0);
+    place3D('plate_1x4', 'WHITE', u2x, u2y, -0.15, 90, 0, sgn * tailAngle);
+    place3D('tile_1x1',  'WHITE', u2x + sgn * 0.1, u2y - 1.2, 0.25, 90, 0, sgn * tailAngle);
   }
 
   // =========================================================================
   // BAG 3: Leather Travel Suitcase (PDF Step 145–166) & Magic Staff (Step 167–178)
   // =========================================================================
-  b.beginStep(3, '組裝咖啡色旅行皮箱底座與深棕邊框 (PDF Step 145–153)', '依說明書 p.150 步驟 149 於芙莉蓮左側地面（X = 5..11）拼出深棕與深米棕相間的復古旅行皮箱底座。');
-  b.place('plate_2x6', 'DARK_BROWN', 5, 0, -1, 1);
-  b.place('plate_1x6', 'DARK_BROWN', 5, 1, -1, 1);
-  b.place('plate_1x6', 'DARK_BROWN', 5, 1,  0, 1);
-  b.place('brick_1x1', 'DARK_BROWN', 5, 2, -1, 0);
-  b.place('brick_1x1', 'DARK_BROWN', 10, 2, -1, 0);
-  b.place('brick_1x1', 'DARK_BROWN', 5, 2,  0, 0);
-  b.place('brick_1x1', 'DARK_BROWN', 10, 2, 0, 0);
+  b.beginStep(3, '組裝咖啡色旅行皮箱底座與 7891 紅棕側框 (PDF Step 145–153)', '以 #21592-1 原盒 7891 紅棕階梯支架與深米棕／中棕膚薄板拼出復古旅行皮箱底座（p.150）。');
+  b.place('plate_2x3',        'DARK_TAN',      5, 0, -1, 1); // 3021 DARK_TAN x1 (pool: 1)
+  b.place('plate_2x3',        'MEDIUM_NOUGAT', 8, 0, -1, 1); // 3021 MEDIUM_NOUGAT x1 (pool: 1)
+  b.place('bracket_1x3_step', 'REDDISH_BROWN', 5, 1, -1, 1); // 7891 #9 of 9 (Y = 1..5, X = 5..8)
+  b.place('brick_2x2',        'TAN',           8, 1, -1, 0); // 3003 TAN x1 (pool: 1, Y = 1..4)
+  b.place('plate_1x3',        'TAN',           8, 4, -1, 1); // 3623 TAN #5 of 11
 
-  b.beginStep(3, '疊砌皮箱深米棕箱面與紅棕／亮橘皮革束帶 (PDF Step 154–161)', '還原封面與 p.179 的多色拼皮質感：中央採用深米棕平滑箱板，兩側垂直包覆紅棕與亮橘皮革綁帶！');
-  b.place('brick_2x4', 'DARK_TAN',      6, 2, -1, 1);
-  b.place('brick_2x4', 'DARK_TAN',      6, 5, -1, 1);
-  b.place('brick_2x4', 'DARK_TAN',      6, 8, -1, 1);
-  for (const sx of [5, 10]) {
-    b.place('brick_1x2', 'REDDISH_BROWN', sx, 5, -1, 0);
-    b.place('brick_1x2', 'ORANGE',        sx, 8, -1, 0);
-  }
-  // Horizontal front stud strip along suitcase bottom (rx=90, rz=90 maps d=6 along X & studs facing +Z!)
-  place3D('plate_1x6', 'DARK_BROWN', 8.0, 1.3, 0.95, 90, 0, 90);
+  b.beginStep(3, '疊砌皮箱 3068 深米棕箱面與 36841 亮橘皮革束帶 (PDF Step 154–161)', '還原封面與 p.179 的多色拼皮質感：中央採用 3068 深米棕光磚箱面，兩側垂直包覆中棕與亮橘 36841 皮革綁帶！');
+  b.place('brick_1x2', 'MEDIUM_NOUGAT', 6, 5, -1, 1); // 3004 MEDIUM_NOUGAT x2 (pool: 2)
+  b.place('brick_1x2', 'MEDIUM_NOUGAT', 8, 5, -1, 1);
+  b.place('brick_1x2', 'DARK_TAN',      7, 8, -1, 1); // 3004 DARK_TAN x1 (pool: 1)
+  b.place('plate_1x2', 'MEDIUM_NOUGAT', 6, 5,  0, 1);
+  b.place('plate_1x2', 'MEDIUM_NOUGAT', 8, 5,  0, 1);
+  // Solid side pillars at X = 5 and X = 10 (Y = 5..10) so suitcase lid sits 100% flush with zero gap!
+  b.place('plate_1x1', 'DARK_TAN',       5, 5, -1, 0); // 3024 DARK_TAN (pool: 8)
+  b.place('plate_1x1', 'DARK_TAN',       5, 6, -1, 0);
+  b.place('plate_1x1', 'DARK_TAN',       5, 7, -1, 0);
+  b.place('plate_1x1', 'DARK_TAN',      10, 5, -1, 0);
+  b.place('plate_1x1', 'DARK_TAN',      10, 6, -1, 0);
+  b.place('plate_1x1', 'DARK_TAN',      10, 7, -1, 0);
+  b.place('bracket_1x1_down', 'ORANGE',  5, 8, -1, 0); // 36841 ORANGE #1,2 of 3 (Y = 8..10)
+  b.place('bracket_1x1_down', 'ORANGE', 10, 8, -1, 0);
+  b.place('plate_1x1',        'ORANGE',  5, 10, -1, 0);
+  b.place('plate_1x1',        'ORANGE', 10, 10, -1, 0);
+  b.place('plate_1x1', 'MEDIUM_NOUGAT',  6, 8,  0, 0);
+  b.place('plate_1x1', 'MEDIUM_NOUGAT',  9, 8,  0, 0);
+  b.place('plate_1x1', 'MEDIUM_NOUGAT',  5, 8,  0, 0);
+  // Smooth front Dark Tan suitcase panels (3068 DARK_TAN x2, pool: 2!) + bottom reddish-brown stud strip
+  place3D('tile_2x2', 'DARK_TAN', 7.0, 5.5, 1.05, 90, 0, 0);
+  place3D('tile_2x2', 'DARK_TAN', 9.0, 5.5, 1.05, 90, 0, 0);
+  place3D('tile_1x3', 'REDDISH_BROWN', 6.5, 1.3, 1.05, 90, 0, 90); // 63864 REDDISH_BROWN x2 (pool: 2)
+  place3D('tile_1x3', 'REDDISH_BROWN', 9.5, 1.3, 1.05, 90, 0, 90);
 
-  b.beginStep(3, '封閉旅行皮箱頂蓋、扣環與提把 (PDF Step 162–166)', '加上深棕箱蓋、米色雙扣與中央提把，完成芙莉蓮隨身攜帶的魔導書旅行箱！');
-  b.place('plate_2x6', 'REDDISH_BROWN', 5, 11, -1, 1);
-  b.place('tile_1x2',  'DARK_BROWN',    7, 12, -1, 1);
-  b.place('tile_1x2',  'DARK_BROWN',    7, 12,  0, 1);
-  b.place('plate_1x1', 'TAN',           7, 13,  0, 0);
-  b.place('plate_1x1', 'TAN',           8, 13,  0, 0);
+  b.beginStep(3, '封閉旅行皮箱頂蓋、扣環與提把 (PDF Step 162–166)', '加上紅棕箱蓋、深米棕扣飾與沙漠米雙扣提把，完成芙莉蓮隨身攜帶的魔導書旅行箱！');
+  b.place('plate_1x3', 'TAN',           5, 11, -1, 1); // 3623 TAN #6,7 of 11
+  b.place('plate_1x3', 'TAN',           8, 11, -1, 1);
+  b.place('tile_1x2',  'DARK_TAN',      6, 12, -1, 1); // 3069 DARK_TAN x2 (pool: 2)
+  b.place('tile_1x2',  'DARK_TAN',      8, 12, -1, 1);
+  b.place('tile_1x2',  'REDDISH_BROWN', 7, 12,  0, 1); // 3069 REDDISH_BROWN x1 (pool: 1)
 
-  b.beginStep(3, '組裝深米棕長柄魔法杖桿、亮橘裝飾環與右手握持卡榫 (PDF Step 167–172)', '依說明書 p.168 與 p.176 以深米棕方磚串起修長杖桿，嵌入亮橘裝飾環並以手部握持卡榫穩固銜接右手！');
-  // Magic Staff held by Frieren's right hand (X = -3.5, Y = 15.5, Z = 0.5), tilted outward rz = 11°!
-  // Exact parametric accumulation: 1 brick = 1.2 studs, 1 plate = 0.4 studs -> ZERO gap!
+  b.beginStep(3, '以 8 顆 3005 深米棕方磚與 36841 橘支架組裝魔法杖桿 (PDF Step 167–172)', '完全比照說明書 p.176：將 #21592-1 原盒全數 8 顆 3005 深米棕 1×1 方磚串起修長杖桿，中段嵌入 36841 亮橘支架環並以 2780 黑插銷銜接右手！');
   const staffBaseX = -4.25;
-  const staffTilt = 11; // degrees tilting outward to the left (-X)
+  const staffTilt = 11;
   const rad = (staffTilt * Math.PI) / 180;
   const staffPt = (sStud) => [
     staffBaseX - sStud * Math.sin(rad),
     (sStud * Math.cos(rad) + 0.3) * 2.5
   ];
+  // Uses ALL 8x 3005 DARK_TAN Brick 1x1 + 1x 3024 ORANGE Plate 1x1
   const shaftPieces = [
-    { part: 'brick_1x1', color: 'DARK_TAN', h: 1.2 },
-    { part: 'brick_1x1', color: 'DARK_TAN', h: 1.2 },
-    { part: 'brick_1x1', color: 'DARK_TAN', h: 1.2 },
-    { part: 'brick_1x1', color: 'DARK_TAN', h: 1.2 },
-    { part: 'plate_1x1', color: 'ORANGE',   h: 0.4 },
-    { part: 'brick_1x1', color: 'DARK_TAN', h: 1.2 },
-    { part: 'brick_1x1', color: 'DARK_TAN', h: 1.2 },
-    { part: 'brick_1x1', color: 'DARK_TAN', h: 1.2 },
-    { part: 'brick_1x1', color: 'DARK_TAN', h: 1.2 }
+    { part: 'brick_1x1',        color: 'DARK_TAN', h: 1.2 },
+    { part: 'brick_1x1',        color: 'DARK_TAN', h: 1.2 },
+    { part: 'brick_1x1',        color: 'DARK_TAN', h: 1.2 },
+    { part: 'brick_1x1',        color: 'DARK_TAN', h: 1.2 },
+    { part: 'plate_1x1',        color: 'ORANGE',   h: 0.4 },
+    { part: 'brick_1x1',        color: 'DARK_TAN', h: 1.2 },
+    { part: 'brick_1x1',        color: 'DARK_TAN', h: 1.2 },
+    { part: 'brick_1x1',        color: 'DARK_TAN', h: 1.2 },
+    { part: 'brick_1x1',        color: 'DARK_TAN', h: 1.2 }
   ];
   let curS = 0;
   for (const sp of shaftPieces) {
@@ -4338,29 +4419,29 @@ function buildSetFrieren() {
     place3D(sp.part, sp.color, sx, sy, 0.55, 0, 0, staffTilt);
     curS += sp.h;
   }
-  // Horizontal grip pin along X physically connecting Frieren's right hand (X = -3.5, Y = 15.5) to staff shaft (X = -5.4, Y = 15.5)
-  place3D('technic_axle_4', 'DARK_BLUISH_GRAY', -4.45, 15.5, 0.55, 0, 0, 0, 2.0);
+  // REAL #21592-1 Black Technic Pin (2780 BLACK x1, pool: 3) connecting right hand (26047) to staff shaft!
+  place3D('technic_pin', 'BLACK', -4.45, 15.5, 0.55, 0, 0, 0, 1.9);
 
-  b.beginStep(3, '組裝魔法杖金色 C 型杖首與紫紅魔晶石 (PDF Step 173–177)', '依說明書 p.176 步驟 175 以沙漠米色薄板構築 C 型杖冠，中央鑲嵌三層魔法粉紫圓形魔晶石！');
-  // Staff crown continues seamlessly from curS (10.0 studs)
+  b.beginStep(3, '以 4519 3L軸與 3 顆 32123 深粉紅半軸套組裝魔法杖魔晶石 (PDF Step 173–177)', '完全還原說明書 p.176 步驟 175：以 3623 沙漠米 1×3 薄板構築 C 型杖冠，中央以 #21592-1 唯一一支 4519 淺灰 3L 軸串起 3 顆 32123 深粉紅半軸套魔晶石！');
   const [cBotX, cBotY] = staffPt(curS);
   const [cMidX, cMidY] = staffPt(curS + 0.4);
   const [cTopX, cTopY] = staffPt(curS + 1.6);
   const perpX = Math.cos(rad);
   const perpY = Math.sin(rad) * 2.5;
-  // Lower & upper horizontal C-bracket jaws
-  place3D('plate_1x2', 'TAN', cBotX, cBotY, 0.55, 0, 90, staffTilt);
-  place3D('plate_1x2', 'TAN', cTopX, cTopY, 0.55, 0, 90, staffTilt);
-  // Right vertical spine of C-crown
-  place3D('brick_1x1', 'TAN', cMidX + 0.55 * perpX, cMidY + 0.55 * perpY, 0.55, 0, 0, staffTilt);
-  // Iconic Magenta Crystal Gem glowing inside the C-crown (p-001, p-176, p-179!)
-  place3D('round_plate_1x1', 'MAGENTA', cMidX - 0.15 * perpX, cMidY - 0.15 * perpY + 0.8, 0.90, 90, 0, staffTilt);
-  place3D('round_tile_1x1',  'MAGENTA', cMidX - 0.15 * perpX, cMidY - 0.15 * perpY + 0.8, 1.25, 90, 0, staffTilt);
+  // Tan C-bracket jaws (3623 TAN 1x3 x2) + 36841 Orange accent bracket (#3 of 3)
+  place3D('plate_1x3', 'TAN', cBotX, cBotY, 0.55, 0, 90, staffTilt);
+  place3D('plate_1x3', 'TAN', cTopX, cTopY, 0.55, 0, 90, staffTilt);
+  place3D('bracket_1x1_down', 'ORANGE', cMidX + 0.55 * perpX, cMidY + 0.55 * perpY, 0.55, 0, 0, staffTilt);
+  // REAL #21592-1 LBG 3L Axle (4519 x1, pool: 1) + 3x Dark Pink Half Bushings (32123 DARK_PINK x3, pool: 3!)
+  place3D('axle_3l',      'LIGHT_BLUISH_GRAY', cMidX - 0.10 * perpX, cMidY - 0.10 * perpY + 0.9, 0.70, 0, 90, staffTilt, 1.6);
+  place3D('half_bushing', 'DARK_PINK',         cMidX - 0.10 * perpX, cMidY - 0.10 * perpY + 0.9, 0.55, 0, 90, staffTilt);
+  place3D('half_bushing', 'DARK_PINK',         cMidX - 0.10 * perpX, cMidY - 0.10 * perpY + 0.9, 0.98, 0, 90, staffTilt);
+  place3D('half_bushing', 'DARK_PINK',         cMidX - 0.10 * perpX, cMidY - 0.10 * perpY + 0.9, 1.40, 0, 90, staffTilt);
 
-  b.beginStep(3, '魔法杖杖頂收邊與全體展示定位完工 (PDF Step 178)', '加上杖冠頂部米色平滑收邊與側面純白飾板並完成展示定位，《掘作のフリーレン》正式完工！');
+  b.beginStep(3, '魔法杖杖頂收邊與全體展示定位完工 (PDF Step 178)', '加上杖冠頂部 3069 沙漠米平滑光磚與側面純白光磚並完成展示定位，《掘作のフリーレン》100% #21592 原盒改組完工！');
   const [cCapX, cCapY] = staffPt(curS + 2.0);
   place3D('tile_1x2', 'TAN',   cCapX, cCapY, 0.55, 0, 90, staffTilt);
-  place3D('tile_1x2', 'WHITE', cMidX + 0.65 * perpX, cMidY + 0.65 * perpY + 1.0, 1.00, 90, 0, staffTilt);
+  place3D('tile_1x1', 'WHITE', cMidX + 0.65 * perpX, cMidY + 0.65 * perpY + 1.0, 1.00, 90, 0, staffTilt);
 
   return b.finalize();
 }

@@ -28,6 +28,9 @@ export const COLORS = {
   RUBBER_BLACK:      { id: '256', name: 'Rubber Black',      zh: '霧黑橡膠',   hex: '#1B1E22', roughness: 0.62, metalness: 0.03 },
   ORANGE:            { id: '25',  name: 'Orange',            zh: '亮橘',       hex: '#FE8A18', roughness: 0.24, metalness: 0.02 },
   YELLOW:            { id: '24',  name: 'Bright Yellow',     zh: '亮黃',       hex: '#F2CD37', roughness: 0.22, metalness: 0.03 },
+  LIGHT_NOUGAT:      { id: '78',  name: 'Light Nougat',      zh: '淺肉色',     hex: '#F6D7B3', roughness: 0.28, metalness: 0.02 },
+  MEDIUM_NOUGAT:     { id: '84',  name: 'Medium Nougat',     zh: '中棕膚',     hex: '#AA7D55', roughness: 0.30, metalness: 0.02 },
+  DARK_PINK:         { id: '47',  name: 'Dark Pink',         zh: '深粉紅',     hex: '#C870A0', roughness: 0.22, metalness: 0.04 },
   MAGENTA:           { id: '124', name: 'Magenta',           zh: '魔法粉紫',   hex: '#C4458B', roughness: 0.22, metalness: 0.04 },
   PEARL_GOLD:        { id: '297', name: 'Pearl Gold',        zh: '珍珠金',     hex: '#D4AF5A', roughness: 0.26, metalness: 0.26 },
   TRANS_RED:         { id: '36',  name: 'Trans-Red',         zh: '透亮尾燈紅', hex: '#E01A1A', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.84 },
@@ -174,7 +177,28 @@ export const PARTS = {
   mx_shroud:           { partId: '6400129', name: 'Technic Panel Curved Radiator Shroud 450',  zh: '450 DESMO MX 雙色水箱擾流板 (80274)', w: 6, d: 1, h: 12, shape: 'mx_shroud',     studs: false, print: 'DUCATI_450_SHROUD', centerOrigin: true },
   mx_seat:             { partId: '6319983', name: 'Technic Panel Curved #21/#22 MX Seat 5L',   zh: '5L 流線越野座墊曲面板 (11947)',    w: 5,  d: 2,  h: 2,  shape: 'mx_seat',       studs: false, centerOrigin: true },
   mx_gear_16t:         { partId: '4640536', name: 'Technic Gear 16 Tooth Timing Sprocket',     zh: '16齒曲軸正時傳動齒輪 (94925)',     w: 2,  d: 1,  h: 5,  shape: 'mx_gear_16t',   studs: false, centerOrigin: true },
-  mx_side_222:         { partId: '6115313', name: 'Technic Panel #5/#6 11L (222 DUCATI CORSE)', zh: '11L 222 DUCATI CORSE 側號碼板 (64393)', w: 11, d: 2, h: 7, shape: 'mx_side_plate', studs: false, print: 'DUCATI_CORSE_222', centerOrigin: true }
+  mx_side_222:         { partId: '6115313', name: 'Technic Panel #5/#6 11L (222 DUCATI CORSE)', zh: '11L 222 DUCATI CORSE 側號碼板 (64393)', w: 11, d: 2, h: 7, shape: 'mx_side_plate', studs: false, print: 'DUCATI_CORSE_222', centerOrigin: true },
+
+  // LEGO Minecraft #21592-1 Chicken Jockey Desert Attack Real Parts Pool (Verified vs BrickLink / Brick Owl 428-pc Inventory)
+  plate_3x3:           { partId: '11212',   name: 'Plate 3 x 3',                              zh: '3×3 方型薄板 (11212)',             w: 3,  d: 3,  h: 1, shape: 'plate',           studs: true },
+  jumper_1x2:          { partId: '15573',   name: 'Plate Special 1 x 2 with 1 Stud',          zh: '1×2 單點置中跳板 (15573)',         w: 1,  d: 2,  h: 1, shape: 'jumper_1x2',      studs: false },
+  axle_8l:             { partId: '3707',    name: 'Technic Axle 8L',                          zh: '8L 科技長十字軸 (3707)',           w: 8,  d: 1,  h: 1, shape: 'technic_pin',     studs: false, centerOrigin: true },
+  axle_3l:             { partId: '4519',    name: 'Technic Axle 3L',                          zh: '3L 科技十字軸 (4519)',             w: 3,  d: 1,  h: 1, shape: 'technic_pin',     studs: false, centerOrigin: true },
+  half_bushing:        { partId: '32123',   name: 'Technic Bush 1/2 Smooth',                  zh: '1/2 科技半軸套 (32123)',           w: 1,  d: 1,  h: 1, shape: 'half_bushing',    studs: false, centerOrigin: true },
+  brick_1x1_axle:      { partId: '73230',   name: 'Brick Special 1 x 1 with Axle Hole',       zh: '1×1 十字軸孔方磚 (73230)',         w: 1,  d: 1,  h: 3, shape: 'brick_axle_hole', studs: true },
+  ball_joint_socket:   { partId: '14418',   name: 'Plate Special 1 x 2 with Towball Socket',  zh: '1×2 球形關節母座 (14418)',         w: 1,  d: 2,  h: 1, shape: 'ball_socket',     studs: true },
+  ball_joint_pin:      { partId: '14417',   name: 'Plate Special 1 x 2 with Middle Towball',  zh: '1×2 球形關節公球 (14417)',         w: 1,  d: 2,  h: 1, shape: 'ball_pin',        studs: true },
+  plate_1x2_clip:      { partId: '63868',   name: 'Plate Special 1 x 2 with Horizontal Clip', zh: '1×2 端面水平C型夾板 (63868)',      w: 1,  d: 2,  h: 1, shape: 'plate_clip',      studs: true },
+  plate_1x2_handle:    { partId: '48336',   name: 'Plate Special 1 x 2 with Side Bar Handle', zh: '1×2 側邊握把轉軸板 (48336)',       w: 1,  d: 2,  h: 1, shape: 'plate_handle',    studs: true },
+  plate_1x2_endbar:    { partId: '60478',   name: 'Plate Special 1 x 2 with End Bar Handle',  zh: '1×2 端面握把轉軸板 (60478)',       w: 1,  d: 2,  h: 1, shape: 'plate_endbar',    studs: true },
+  plate_2x2_bar:       { partId: '5066',    name: 'Plate Special 2 x 2 with Bottom Bar',      zh: '2×2 底部握把轉軸板 (5066)',        w: 2,  d: 2,  h: 1, shape: 'plate_handle',    studs: true },
+  plate_1x1_handle:    { partId: '26047',   name: 'Plate Round 1 x 1 with Bar Handle',        zh: '1×1 圓點握把關節板 (26047)',       w: 1,  d: 1,  h: 1, shape: 'round_handle',    studs: true },
+  bracket_1x2_2x2:     { partId: '44728',   name: 'Bracket 1 x 2 - 2 x 2',                    zh: '1×2 轉 2×2 側向支架 (44728)',      w: 2,  d: 2,  h: 3, shape: 'snot_bracket',    studs: true },
+  bracket_1x1_down:    { partId: '36841',   name: 'Bracket 1 x 1 - 1 x 1 Down',               zh: '1×1 下折側向支架 (36841)',         w: 1,  d: 1,  h: 2, shape: 'snot_bracket_1x1', studs: true },
+  bracket_1x1_up:      { partId: '73825',   name: 'Bracket 1 x 1 - 1 x 2 Up',                 zh: '1×1 轉 1×2 上折支架 (73825)',      w: 1,  d: 1,  h: 2, shape: 'snot_bracket_1x1', studs: true },
+  bracket_1x3_step:    { partId: '7891',    name: 'Bracket 1 x 3 with Plate and Step',        zh: '1×3 階梯側向支架磚 (7891)',        w: 1,  d: 3,  h: 4, shape: 'brick',           studs: true },
+  tile_2x3_clips:      { partId: '30350',   name: 'Tile Special 2 x 3 with Horizontal Clips', zh: '2×3 雙水平C型夾光磚 (30350)',      w: 2,  d: 3,  h: 1, shape: 'tile_clips',      studs: false },
+  slope_45_1x2:        { partId: '3040',    name: 'Slope 45° 2 x 1',                          zh: '1×2 45° 屋頂斜面磚 (3040)',        w: 1,  d: 2,  h: 3, shape: 'slope',           studs: false }
 };
 
 export function brick(part, color, x, y, z, rot = 0, bag = 1, step = 1) {

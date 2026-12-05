@@ -1053,6 +1053,117 @@ export class LegoEngine {
       const colGeo = new THREE.CylinderGeometry(0.30, 0.30, 0.16, 12);
       colGeo.rotateZ(Math.PI / 2);
       group.add(new THREE.Mesh(colGeo, mat));
+    } else if (part.shape === 'half_bushing') {
+      // LEGO 32123 Technic Bush 1/2 Smooth: compact cylindrical disk with dark cross-axle recess
+      const diskGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.44, 16);
+      diskGeo.rotateZ(Math.PI / 2);
+      const disk = new THREE.Mesh(diskGeo, mat);
+      disk.castShadow = true;
+      group.add(disk);
+      const holeMat = this._getMaterial('BLACK');
+      const slotA = new THREE.Mesh(this._getBoxGeo(0.46, 0.34, 0.12), holeMat);
+      const slotB = new THREE.Mesh(this._getBoxGeo(0.46, 0.12, 0.34), holeMat);
+      group.add(slotA, slotB);
+    } else if (part.shape === 'brick_axle_hole') {
+      // LEGO 73230 Brick 1x1 with Axle Hole on side (+X/-X)
+      const body = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, h - GAP, d - GAP * 2), mat);
+      body.position.y = h / 2;
+      body.castShadow = true;
+      body.receiveShadow = true;
+      group.add(body);
+      const holeMat = this._getMaterial('DARK_BLUISH_GRAY');
+      const axA = new THREE.Mesh(this._getBoxGeo(w - GAP * 1.4, 0.46, 0.16), holeMat);
+      const axB = new THREE.Mesh(this._getBoxGeo(w - GAP * 1.4, 0.16, 0.46), holeMat);
+      axA.position.y = h * 0.52;
+      axB.position.y = h * 0.52;
+      group.add(axA, axB);
+    } else if (part.shape === 'jumper_1x2') {
+      // LEGO 15573 Plate 1x2 with 1 Centered Stud
+      const body = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, h - GAP, d - GAP * 2), mat);
+      body.position.y = h / 2;
+      body.castShadow = true;
+      body.receiveShadow = true;
+      group.add(body);
+      const stud = new THREE.Mesh(this.studGeom, mat);
+      stud.position.set(0, h + STUD_H / 2, 0);
+      stud.castShadow = true;
+      group.add(stud);
+    } else if (part.shape === 'ball_socket') {
+      // LEGO 14418 Plate 1x2 with End Mixel Ball Joint Socket Cup
+      const body = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, h - GAP, d - GAP * 2), mat);
+      body.position.y = h / 2;
+      body.castShadow = true;
+      group.add(body);
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.32, 0.42, 12), mat);
+      cup.position.set(0, h + 0.12, 0);
+      cup.castShadow = true;
+      group.add(cup);
+    } else if (part.shape === 'ball_pin') {
+      // LEGO 14417 Plate 1x2 with Middle Mixel Towball
+      const body = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, h - GAP, d - GAP * 2), mat);
+      body.position.y = h / 2;
+      body.castShadow = true;
+      group.add(body);
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), mat);
+      ball.position.set(0, -0.22, 0);
+      ball.castShadow = true;
+      group.add(ball);
+    } else if (part.shape === 'plate_clip') {
+      // LEGO 63868 Plate 1x2 with Horizontal End C-Clip
+      const body = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, h - GAP, d - GAP * 2), mat);
+      body.position.y = h / 2;
+      body.castShadow = true;
+      group.add(body);
+      const clipTop = new THREE.Mesh(this._getBoxGeo(0.54, 0.14, 0.36), mat);
+      const clipBot = new THREE.Mesh(this._getBoxGeo(0.54, 0.14, 0.36), mat);
+      clipTop.position.set(0, h * 0.85, d / 2 + 0.16);
+      clipBot.position.set(0, h * 0.15, d / 2 + 0.16);
+      group.add(clipTop, clipBot);
+    } else if (part.shape === 'plate_handle' || part.shape === 'plate_endbar') {
+      // LEGO 48336 / 60478 Plate 1x2 with Bar Handle
+      const body = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, h - GAP, d - GAP * 2), mat);
+      body.position.y = h / 2;
+      body.castShadow = true;
+      group.add(body);
+      const barGeo = new THREE.CylinderGeometry(0.14, 0.14, d * 0.9, 10);
+      barGeo.rotateX(Math.PI / 2);
+      const bar = new THREE.Mesh(barGeo, mat);
+      bar.position.set(w / 2 + 0.16, h / 2, 0);
+      bar.castShadow = true;
+      group.add(bar);
+    } else if (part.shape === 'round_handle') {
+      // LEGO 26047 Plate Round 1x1 with 3.2mm Bar Handle (Frieren's hands!)
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, h - GAP, 14), mat);
+      disc.position.y = h / 2;
+      disc.castShadow = true;
+      group.add(disc);
+      const barGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.86, 10);
+      barGeo.rotateZ(Math.PI / 2);
+      const bar = new THREE.Mesh(barGeo, mat);
+      bar.position.set(0, h / 2, 0.52);
+      bar.castShadow = true;
+      group.add(bar);
+    } else if (part.shape === 'snot_bracket' || part.shape === 'snot_bracket_1x1') {
+      // LEGO 44728 / 36841 SNOT Bracket: top plate + vertical SNOT wall flange
+      const topPlate = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, PLATE - GAP, d - GAP * 2), mat);
+      topPlate.position.y = h - PLATE / 2;
+      topPlate.castShadow = true;
+      group.add(topPlate);
+      const flange = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, h - GAP, PLATE), mat);
+      flange.position.set(0, h / 2, d / 2 - PLATE / 2);
+      flange.castShadow = true;
+      group.add(flange);
+    } else if (part.shape === 'tile_clips') {
+      // LEGO 30350 Tile 2x3 with Horizontal Clips on top edge
+      const body = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, h - GAP, d - GAP * 2), mat);
+      body.position.y = h / 2;
+      body.castShadow = true;
+      group.add(body);
+      for (const cx of [-0.45, 0.45]) {
+        const lug = new THREE.Mesh(this._getBoxGeo(0.28, h * 0.9, 0.32), mat);
+        lug.position.set(cx, h / 2, -d / 2 - 0.14);
+        group.add(lug);
+      }
     } else if (part.shape === 'macaroni_arc') {
       // LEGO 79393 3x3 90° Curved Macaroni Tile: smooth top (+Z) + hollow recessed underside (-Z) with 3 anti-stud clutch tubes
       const rIn = 1.65;
