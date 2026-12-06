@@ -533,6 +533,81 @@ export class LegoEngine {
       ctx.beginPath();
       ctx.arc(cx - 4, cy, 11, 0, Math.PI * 2);
       ctx.fill();
+    } else if (printKey === 'MINIFIG_TORSO_RIDER') {
+      // Official #60512 Rider MTB Zip Jacket (6610089): Bright Blue with Dark Blue shoulders, Lime diagonal trail stripes & zipper
+      ctx.fillStyle = '#0055BF';
+      ctx.fillRect(0, 0, 512, 256);
+      // Dark blue upper chest / collar yoke
+      ctx.fillStyle = '#1B3A63';
+      ctx.fillRect(0, 0, 512, 74);
+      // Lime diagonal MTB jersey speed stripes
+      ctx.fillStyle = '#9FC33A';
+      ctx.beginPath();
+      ctx.moveTo(0, 172); ctx.lineTo(512, 82); ctx.lineTo(512, 128); ctx.lineTo(0, 218);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#1B3A63';
+      ctx.beginPath();
+      ctx.moveTo(0, 214); ctx.lineTo(512, 124); ctx.lineTo(512, 152); ctx.lineTo(0, 242);
+      ctx.closePath(); ctx.fill();
+      // Center silver jacket zipper
+      ctx.fillStyle = '#CBD5E1';
+      ctx.fillRect(249, 20, 14, 236);
+      ctx.fillStyle = '#1D2024';
+      ctx.fillRect(246, 20, 4, 236);
+      ctx.fillRect(262, 20, 4, 236);
+    } else if (printKey === 'MINIFIG_TORSO_MECHANIC') {
+      // Official #60512 Mechanic Jacket (6310580): Teal open jacket over Dark Purple MTB jersey with magenta/white graphic
+      ctx.fillStyle = '#008F9B';
+      ctx.fillRect(0, 0, 512, 256);
+      // Dark purple inner jersey
+      ctx.fillStyle = '#3F3691';
+      ctx.fillRect(142, 0, 228, 256);
+      // White & magenta chest graphic stripe
+      ctx.fillStyle = '#F6F7F9';
+      ctx.fillRect(160, 88, 192, 48);
+      ctx.fillStyle = '#C4458B';
+      ctx.beginPath();
+      ctx.moveTo(176, 128); ctx.lineTo(256, 94); ctx.lineTo(336, 128); ctx.closePath();
+      ctx.fill();
+      // Jacket lapels & zipper trim
+      ctx.fillStyle = '#1D2024';
+      ctx.fillRect(136, 0, 10, 256);
+      ctx.fillRect(366, 0, 10, 256);
+      // Pocket lines on teal jacket
+      ctx.strokeStyle = '#006B75';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(24, 154, 88, 72);
+      ctx.strokeRect(400, 154, 88, 72);
+    } else if (printKey === 'MINIFIG_FACE_SMILE') {
+      // Authentic LEGO Minifigure Smiling Face (6288000 / 6215170)
+      ctx.fillStyle = '#F2CD37';
+      ctx.fillRect(0, 0, 512, 256);
+      // Eyebrows
+      ctx.strokeStyle = '#352218';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(174, 72); ctx.quadraticCurveTo(202, 58, 228, 70); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(284, 70); ctx.quadraticCurveTo(310, 58, 338, 72); ctx.stroke();
+      // Classic LEGO black oval eyes with crisp white catchlights
+      ctx.fillStyle = '#1D2024';
+      ctx.beginPath(); ctx.ellipse(202, 114, 16, 20, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(310, 114, 16, 20, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(197, 106, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(305, 106, 6, 0, Math.PI * 2); ctx.fill();
+      // Confident LEGO smile with white teeth grin
+      ctx.strokeStyle = '#1D2024';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.moveTo(192, 166);
+      ctx.quadraticCurveTo(256, 212, 320, 166);
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.moveTo(202, 170);
+      ctx.quadraticCurveTo(256, 198, 310, 170);
+      ctx.quadraticCurveTo(256, 182, 202, 170);
+      ctx.fill();
     }
 
     const tex = new THREE.CanvasTexture(canvas);
@@ -1572,69 +1647,179 @@ export class LegoEngine {
         group.add(ew);
       }
     } else if (part.shape === 'minifig_legs') {
-      // Authentic LEGO Minifigure Hips + Dual Legs (w=1, d=2, h=5 -> 2.0 studs tall)
-      const hips = new THREE.Mesh(this._getBoxGeo(0.86, 0.36, 1.76), mat);
-      hips.position.y = h - 0.18;
-      hips.castShadow = true;
-      group.add(hips);
-      for (const lz of [-0.46, 0.46]) {
-        const leg = new THREE.Mesh(this._getBoxGeo(0.82, h - 0.36, 0.76), mat);
-        leg.position.set(0, (h - 0.36) / 2, lz);
+      // Authentic LEGO Minifigure Hips + Dual Legs + Feet (local origin bottom-center, facing +X, height = 1.84 studs)
+      const legH = 1.84;
+      // Waist belt plate & rounded hip hinge barrel
+      const belt = new THREE.Mesh(this._getBoxGeo(0.92, 0.28, 1.86), mat);
+      belt.position.set(0, legH - 0.14, 0);
+      belt.castShadow = true;
+      belt.receiveShadow = true;
+      group.add(belt);
+      const hipCyl = new THREE.CylinderGeometry(0.42, 0.42, 1.84, 16);
+      hipCyl.rotateX(Math.PI / 2);
+      const hipMesh = new THREE.Mesh(hipCyl, mat);
+      hipMesh.position.set(0, legH - 0.42, 0);
+      hipMesh.castShadow = true;
+      group.add(hipMesh);
+      // Center hip divider tab
+      const tab = new THREE.Mesh(this._getBoxGeo(0.76, 0.42, 0.14), mat);
+      tab.position.set(0, legH - 0.56, 0);
+      group.add(tab);
+      // Dual sculpted legs + forward-jutting LEGO feet
+      for (const lz of [-0.47, 0.47]) {
+        const leg = new THREE.Mesh(this._getBoxGeo(0.84, legH - 0.46, 0.80), mat);
+        leg.position.set(0, (legH - 0.46) / 2, lz);
         leg.castShadow = true;
+        leg.receiveShadow = true;
+        this._addSubtleEdges(leg, leg.geometry, false);
         group.add(leg);
-        const foot = new THREE.Mesh(this._getBoxGeo(0.96, 0.32, 0.76), mat);
-        foot.position.set(0.08, 0.16, lz);
+        const foot = new THREE.Mesh(this._getBoxGeo(1.04, 0.34, 0.80), mat);
+        foot.position.set(0.10, 0.17, lz);
+        foot.castShadow = true;
+        foot.receiveShadow = true;
         group.add(foot);
       }
     } else if (part.shape === 'minifig_torso') {
-      // Authentic LEGO Minifigure Tapered Torso + Arms + Hands (w=1, d=2, h=4 -> 1.6 studs tall)
-      const torso = new THREE.Mesh(this._getBoxGeo(0.86, h, 1.56), mat);
-      torso.position.y = h / 2;
-      torso.castShadow = true;
-      group.add(torso);
-      const handMat = this._getMaterial('YELLOW');
-      for (const az of [-0.96, 0.96]) {
-        const arm = new THREE.Mesh(this._getBoxGeo(0.46, h * 0.85, 0.38), mat);
-        arm.position.set(0.12, h * 0.48, az);
-        arm.rotation.z = -0.22;
-        arm.castShadow = true;
-        group.add(arm);
-        const hand = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.28, 12), handMat);
-        hand.position.set(0.32, h * 0.14, az);
-        hand.rotation.z = Math.PI / 2;
-        group.add(hand);
+      // Authentic LEGO Minifigure Tapered Trapezoidal Torso + Neck + Curved Arms + C-Claw Hands (facing +X, height = 1.52 studs)
+      const torsoH = 1.52;
+      const torsoD = 0.92;
+      // Extrude classic LEGO trapezoid silhouette in Z-Y plane along X
+      const tShape = new THREE.Shape();
+      tShape.moveTo(-0.93, 0);
+      tShape.lineTo(0.93, 0);
+      tShape.lineTo(0.77, torsoH - 0.10);
+      tShape.quadraticCurveTo(0.75, torsoH, 0.62, torsoH);
+      tShape.lineTo(-0.62, torsoH);
+      tShape.quadraticCurveTo(-0.75, torsoH, -0.77, torsoH - 0.10);
+      tShape.closePath();
+      const tGeo = new THREE.ExtrudeGeometry(tShape, { depth: torsoD, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.03, bevelSegments: 2 });
+      tGeo.translate(0, 0, -torsoD / 2);
+      tGeo.rotateY(Math.PI / 2);
+      const torsoMesh = new THREE.Mesh(tGeo, mat);
+      torsoMesh.castShadow = true;
+      torsoMesh.receiveShadow = true;
+      group.add(torsoMesh);
+      // Printed jacket front chest graphic on +X face
+      if (printMat) {
+        const chest = new THREE.Mesh(new THREE.PlaneGeometry(1.48, torsoH * 0.88), printMat);
+        chest.position.set(torsoD / 2 + 0.055, torsoH * 0.49, 0);
+        chest.rotation.y = Math.PI / 2;
+        group.add(chest);
+      }
+      // Neck post on top of torso
+      const neckMat = this._getMaterial('YELLOW');
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.29, 0.28, 16), neckMat);
+      neck.position.set(0, torsoH + 0.12, 0);
+      group.add(neck);
+      // Curved LEGO arms & C-shaped claw hands (Lime gloves for Rider, Yellow hands for Mechanic)
+      const handMat = (part.print === 'MINIFIG_TORSO_RIDER') ? this._getMaterial('LIME') : this._getMaterial('YELLOW');
+      for (const sgn of [-1, 1]) {
+        const shoulderZ = sgn * 0.84;
+        const shSphere = new THREE.Mesh(new THREE.SphereGeometry(0.25, 14, 12), mat);
+        shSphere.position.set(0.02, torsoH - 0.24, shoulderZ);
+        shSphere.castShadow = true;
+        group.add(shSphere);
+        // Upper arm sloping slightly outward & down
+        const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.23, 0.72, 14), mat);
+        upperArm.position.set(0.08, torsoH - 0.56, sgn * 0.96);
+        upperArm.rotation.x = sgn * 0.26;
+        upperArm.rotation.z = 0.16;
+        upperArm.castShadow = true;
+        group.add(upperArm);
+        // Elbow joint & forward-angled forearm
+        const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 10), mat);
+        elbow.position.set(0.14, torsoH - 0.88, sgn * 1.05);
+        group.add(elbow);
+        const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.21, 0.56, 14), mat);
+        forearm.position.set(0.32, torsoH - 1.04, sgn * 1.05);
+        forearm.rotation.z = 1.02;
+        forearm.castShadow = true;
+        group.add(forearm);
+        // Wrist pin + authentic C-shaped LEGO claw hand (260° open torus!)
+        const wrist = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.20, 10), handMat);
+        wrist.position.set(0.56, torsoH - 1.14, sgn * 1.05);
+        wrist.rotation.z = Math.PI / 2;
+        group.add(wrist);
+        const claw = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.085, 10, 18, Math.PI * 1.48), handMat);
+        claw.position.set(0.74, torsoH - 1.14, sgn * 1.05);
+        claw.rotation.z = -Math.PI * 0.74;
+        claw.castShadow = true;
+        group.add(claw);
       }
     } else if (part.shape === 'minifig_head') {
-      // Authentic LEGO Minifigure Yellow Cylindrical Head with Stud & Smile
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.24, 14), mat);
-      neck.position.y = 0.12;
-      group.add(neck);
-      const head = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.88, 20), mat);
-      head.position.y = 0.64;
-      head.castShadow = true;
-      group.add(head);
-      const topStud = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.18, 14), mat);
-      topStud.position.y = 1.14;
-      group.add(topStud);
-      const eyeMat = this._getMaterial('BLACK');
-      for (const ez of [-0.18, 0.18]) {
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), eyeMat);
-        eye.position.set(0.54, 0.72, ez);
-        group.add(eye);
+      // Authentic LEGO 3626c Lathe-Sculpted Head with Beveled Crown/Chin, Top Stud & Smiling Print (facing +X)
+      const pts = [
+        new THREE.Vector2(0.00, 0.00),
+        new THREE.Vector2(0.36, 0.00),
+        new THREE.Vector2(0.46, 0.08),
+        new THREE.Vector2(0.58, 0.22),
+        new THREE.Vector2(0.60, 0.34),
+        new THREE.Vector2(0.60, 0.88),
+        new THREE.Vector2(0.54, 1.02),
+        new THREE.Vector2(0.40, 1.10),
+        new THREE.Vector2(0.29, 1.10),
+        new THREE.Vector2(0.29, 1.28),
+        new THREE.Vector2(0.00, 1.28)
+      ];
+      const headGeo = new THREE.LatheGeometry(pts, 28);
+      const headMesh = new THREE.Mesh(headGeo, mat);
+      headMesh.castShadow = true;
+      headMesh.receiveShadow = true;
+      group.add(headMesh);
+      // Curved front face graphic patch centered on +X (theta from -55° to +55° around +X)
+      if (printMat) {
+        const faceGeo = new THREE.CylinderGeometry(0.612, 0.612, 0.62, 20, 1, true, Math.PI * 0.14, Math.PI * 0.72);
+        const faceMesh = new THREE.Mesh(faceGeo, printMat);
+        faceMesh.position.y = 0.58;
+        group.add(faceMesh);
       }
-      const smile = new THREE.Mesh(this._getBoxGeo(0.06, 0.06, 0.26), eyeMat);
-      smile.position.set(0.54, 0.48, 0);
-      group.add(smile);
     } else if (part.shape === 'minifig_helmet') {
-      // Authentic LEGO Minifigure MTB Full-Face Helmet / Hairpiece
-      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.68, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.68), mat);
-      dome.position.y = 0.42;
-      dome.castShadow = true;
-      group.add(dome);
-      const visor = new THREE.Mesh(this._getBoxGeo(0.46, 0.12, 0.92), mat);
-      visor.position.set(0.54, 0.72, 0);
-      visor.rotation.z = -0.18;
+      // Authentic LEGO 6207255 Full-Face MTB Downhill Helmet WRAPPING AROUND THE HEAD (local y=0 matches head y=0, facing +X!)
+      // Outer shell covering back (-X), sides (±Z) & top dome while leaving front face (+X, phi=PI) open
+      const backDome = new THREE.Mesh(new THREE.SphereGeometry(0.74, 24, 18, -Math.PI * 0.66, Math.PI * 1.32, 0, Math.PI * 0.82), mat);
+      backDome.position.set(-0.02, 0.62, 0);
+      backDome.castShadow = true;
+      group.add(backDome);
+      // Top brow dome closing over forehead above eyes
+      const topBrow = new THREE.Mesh(new THREE.SphereGeometry(0.73, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.42), mat);
+      topBrow.position.set(0.00, 0.66, 0);
+      topBrow.castShadow = true;
+      group.add(topBrow);
+      // Sculpted MTB Chin Guard Bar wrapping under the yellow chin
+      const chinArc = new THREE.Mesh(new THREE.CylinderGeometry(0.73, 0.68, 0.24, 20, 1, false, Math.PI * 0.16, Math.PI * 0.68), mat);
+      chinArc.position.set(0.04, 0.20, 0);
+      chinArc.castShadow = true;
+      group.add(chinArc);
+      // Forward-extending MTB Sun Visor Peak
+      const visor = new THREE.Mesh(this._getBoxGeo(0.56, 0.10, 0.96), mat);
+      visor.position.set(0.64, 1.06, 0);
+      visor.rotation.z = -0.16;
+      visor.castShadow = true;
       group.add(visor);
+    } else if (part.shape === 'minifig_hair_bun') {
+      // Authentic LEGO 6491486 Female Mechanic Hairpiece with Swept Bangs & Top Bun (local y=0 matches head y=0, facing +X!)
+      const capBack = new THREE.Mesh(new THREE.SphereGeometry(0.70, 22, 16, -Math.PI * 0.68, Math.PI * 1.36, 0, Math.PI * 0.78), mat);
+      capBack.position.set(-0.03, 0.66, 0);
+      capBack.castShadow = true;
+      group.add(capBack);
+      const topCrown = new THREE.Mesh(new THREE.SphereGeometry(0.69, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.44), mat);
+      topCrown.position.set(0.0, 0.70, 0);
+      topCrown.castShadow = true;
+      group.add(topCrown);
+      // Swept forehead bangs framing the brow
+      const bangL = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 10), mat);
+      bangL.scale.set(0.85, 0.55, 1.35);
+      bangL.position.set(0.46, 0.98, 0.24);
+      group.add(bangL);
+      const bangR = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 10), mat);
+      bangR.scale.set(0.85, 0.50, 1.15);
+      bangR.position.set(0.44, 0.96, -0.26);
+      group.add(bangR);
+      // Iconic top ponytail bun
+      const bun = new THREE.Mesh(new THREE.SphereGeometry(0.36, 18, 14), mat);
+      bun.position.set(-0.08, 1.44, 0);
+      bun.castShadow = true;
+      group.add(bun);
     } else if (part.shape === 'macaroni_arc') {
       // LEGO 79393 3x3 90° Curved Macaroni Tile: smooth top (+Z) + hollow recessed underside (-Z) with 3 anti-stud clutch tubes
       const rIn = 1.65;

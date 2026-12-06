@@ -1,7 +1,7 @@
 # LEGO Architecture #60512 — LEGO City #60512 — 登山車運輸車大冒險
 
 > **LEGO City #60512 — Mountain Bike Adventure Van**  
-> 📍 LEGO City 戶外越野系列 (2026) ｜ 底座尺寸：**22 × 14 凸點** ｜ 總零件數：**155 PCS** ｜ 獨立料號：**85 種** ｜ 分包：**3 包** ｜ 步驟：**13 步** ｜ LDraw 檔：[`SET14_60512_MTB_VAN.ldr`](./SET14_60512_MTB_VAN.ldr)
+> 📍 LEGO City 戶外越野系列 (2026) ｜ 底座尺寸：**22 × 14 凸點** ｜ 總零件數：**157 PCS** ｜ 獨立料號：**87 種** ｜ 分包：**3 包** ｜ 步驟：**13 步** ｜ LDraw 檔：[`SET14_60512_MTB_VAN.ldr`](./SET14_60512_MTB_VAN.ldr)
 
 ## 1. 盒組設計簡介
 
@@ -12,7 +12,7 @@
 | 袋號 | 分包主題 | 對應步驟 | 零件數 | 獨立料號 |
 | :---: | :--- | :---: | :---: | :---: |
 | **BAG 1** | undefined | Step 1–4 | **53** | 29 |
-| **BAG 2** | undefined | Step 5–9 | **64** | 38 |
+| **BAG 2** | undefined | Step 5–9 | **66** | 40 |
 | **BAG 3** | undefined | Step 10–13 | **38** | 27 |
 
 ## 3. 樂高官方風格組裝說明書
@@ -20,7 +20,7 @@
 ### 🛍️ undefined
 
 #### STEP 1 — 越野車手人偶、嫩芽綠登山車與單車打氣筒
-- **要點**：先組裝第一位戴著深藍越野安全帽的車手人偶、嫩芽綠 (Lime) 避震登山車與藍色直立打氣筒，置於車身前方展示區。
+- **要點**：先組裝第一位戴著深藍全罩越野安全帽的車手人偶、嫩芽綠 (Lime) 避震登山車與藍色直立打氣筒，置於車身前方展示區。
 - **本步驟取件 (11 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
@@ -29,11 +29,11 @@
 | **2×** | `6064174` | 越野登山車粗紋車輪組 (6064174) (Mountain Bike Knobby Tire & Spoke Wheel) | 霧黑橡膠 (#256) |
 | **1×** | `3023` | 1×2 薄板 (Plate 1 x 2) | 寶藍 (#23) |
 | **1×** | `3626c` | 人偶微笑黃色頭部 (6288000) (Minifigure Head Smiling) | 亮黃 (#24) |
-| **1×** | `6207255` | 登山車越野安全帽/髮型 (6207255) (Minifigure MTB Helmet / Hairpiece) | 海軍深藍 (#140) |
+| **1×** | `6207255` | 登山車全罩越野安全帽 (6207255) (Minifigure MTB Full-Face Helmet) | 海軍深藍 (#140) |
 | **1×** | `6603898` | 越野登山車車架組含前叉與車把 (6603898) (Mountain Bike Frame with Fork & Handlebar) | 嫩芽綠 (#119) |
+| **1×** | `6610089` | 車手藍綠越野上衣與雙臂 (6610089) (Minifigure Torso MTB Rider Jacket) | 寶藍 (#23) |
 | **1×** | `87994` | 3L 塔頂吊臂圓桿 (Bar 3L (Crane Boom)) | 淺藍灰 (#194) |
 | **1×** | `970c00` | 人偶下身與雙腿 (4586410) (Minifigure Hips and Legs) | 海軍深藍 (#140) |
-| **1×** | `973c00` | 人偶上衣與雙臂 (6310580) (Minifigure Torso with Arms & Hands) | 寶藍 (#23) |
 
 #### STEP 2 — 2×16 車體大樑、前後輪軸座與 4 顆 30.4×14 越野粗輪胎
 - **要點**：以 2×16 深藍灰大樑串聯前後輪軸座，並裝上四顆 30.4×14 越野塊狀橡膠輪胎與六輻銀灰輪框，確立全車接地高度。
@@ -81,7 +81,7 @@
 ### 🛍️ undefined
 
 #### STEP 5 — 單車技師人偶、湖水青綠登山車、維修立架與備胎組
-- **要點**：組裝第二位單車技師人偶（青綠外套＋深紫長褲＋板手）、4×4 圓盤單車維修立架與湖水青綠 (Teal) 登山車，並擺放兩顆備用越野車胎。
+- **要點**：組裝第二位單車技師人偶（青綠紫外套＋深紫長褲＋丸子頭＋板手）、4×4 圓盤單車維修立架與湖水青綠 (Teal) 登山車，並擺放兩顆備用越野車胎。
 - **本步驟取件 (14 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
@@ -93,10 +93,10 @@
 | **1×** | `3626c` | 人偶微笑黃色頭部 (6288000) (Minifigure Head Smiling) | 亮黃 (#24) |
 | **1×** | `3960` | 4×4 圓弧穹頂蓋 (Dish 4 x 4 Inverted) | 淺藍灰 (#194) |
 | **1×** | `4006` | 單車維修開口板手 (400626) (Minifigure Utensil Open-End Wrench) | 深藍灰 (#199) |
-| **1×** | `6207255` | 登山車越野安全帽/髮型 (6207255) (Minifigure MTB Helmet / Hairpiece) | 深棕 (#308) |
+| **1×** | `6310580` | 技師青綠紫條紋上衣與雙臂 (6310580) (Minifigure Torso Mechanic Teal Jacket) | 湖水青綠 (#3) |
+| **1×** | `6491486` | 技師棕色丸子頭造型髮件 (6491486) (Minifigure Hair Swept with Top Bun) | 深棕 (#308) |
 | **1×** | `6603898` | 越野登山車車架組含前叉與車把 (6603898) (Mountain Bike Frame with Fork & Handlebar) | 湖水青綠 (#3) |
 | **1×** | `970c00` | 人偶下身與雙腿 (4586410) (Minifigure Hips and Legs) | 深紫羅蘭 (#85) |
-| **1×** | `973c00` | 人偶上衣與雙臂 (6310580) (Minifigure Torso with Arms & Hands) | 湖水青綠 (#3) |
 
 #### STEP 6 — 經典亮橘車身腰線、紅橘尾燈組、黃色頭燈與車頭防撞護桿
 - **要點**：繞行車身第 10 層薄板鋪設搶眼的亮橘 (Orange) 探險腰線，並安裝車尾雙紅/橘透明尾燈、車頭透黃頭燈與銀灰越野防撞護桿。
@@ -133,14 +133,16 @@
 
 #### STEP 8 — 沙漠米流線引擎蓋、曜石黑中央飾條與雙側後視鏡
 - **要點**：以弧形斜面磚塑造沙漠米車頭引擎蓋與黑色中央賽車條紋，並於 A 柱兩側裝設黑色後視鏡。
-- **本步驟取件 (14 件)**：
+- **本步驟取件 (16 件)**：
 
 | 數量 | LEGO 料號 | 零件名稱 | 顏色 |
 | :---: | :---: | :--- | :--- |
-| **4×** | `3024` | 1×1 單點薄板 (Plate 1 x 1) | 沙漠米 (#5) |
 | **2×** | `15068` | 2×2 圓弧屋頂磚 (Slope, Curved 2 x 2) | 沙漠米 (#5) |
-| **2×** | `3005` | 1×1 柱磚 (Brick 1 x 1) | 曜石黑 (#26) |
 | **2×** | `3022` | 2×2 薄板 (Plate 2 x 2) | 沙漠米 (#5) |
+| **2×** | `3024` | 1×1 單點薄板 (Plate 1 x 1) | 沙漠米 (#5) |
+| **2×** | `3024` | 1×1 單點薄板 (Plate 1 x 1) | 曜石黑 (#26) |
+| **2×** | `3070b` | 1×1 單格光磚 (Tile 1 x 1) | 沙漠米 (#5) |
+| **2×** | `3070b` | 1×1 單格光磚 (Tile 1 x 1) | 曜石黑 (#26) |
 | **1×** | `15068` | 2×2 圓弧屋頂磚 (Slope, Curved 2 x 2) | 曜石黑 (#26) |
 | **1×** | `3022` | 2×2 薄板 (Plate 2 x 2) | 曜石黑 (#26) |
 | **1×** | `3069b` | 1×2 光磚 (Tile 1 x 2) | 曜石黑 (#26) |
@@ -212,16 +214,14 @@
 | **1×** | `4073` | 1×1 圓薄片 (Plate, Round 1 x 1) | 透亮水藍 (#42) |
 | **1×** | `48336` | 1×2 側邊握把轉軸板 (48336) (Plate Special 1 x 2 with Side Bar Handle) | 深藍灰 (#199) |
 
-## 4. 完整零件清單 BOM (155 PCS)
+## 4. 完整零件清單 BOM (157 PCS)
 
 | LEGO 料號 | 零件名稱 (繁中) | Part Name (EN) | 顏色 | Color ID | 數量 |
 | :---: | :--- | :--- | :--- | :---: | :---: |
-| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 曜石黑 (Black) | #26 | **6** |
+| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 曜石黑 (Black) | #26 | **8** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 亮橘 (Orange) | #25 | **6** |
 | `6064174` | 越野登山車粗紋車輪組 (6064174) | Mountain Bike Knobby Tire & Spoke Wheel | 霧黑橡膠 (Rubber Black) | #256 | **6** |
 | `3710` | 1×4 薄板 | Plate 1 x 4 | 沙漠米 (Tan) | #5 | **5** |
-| `3005` | 1×1 柱磚 | Brick 1 x 1 | 曜石黑 (Black) | #26 | **4** |
-| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 沙漠米 (Tan) | #5 | **4** |
 | `3460` | 1×8 細長薄板 | Plate 1 x 8 | 亮橘 (Orange) | #25 | **4** |
 | `3710` | 1×4 薄板 | Plate 1 x 4 | 曜石黑 (Black) | #26 | **4** |
 | `55981` | 18×14 六輻越野輪圈 (6109684) | Wheel 18 x 14 Off-Road 6-Spoke Rim | 淺藍灰 (Light Bluish Gray) | #194 | **4** |
@@ -234,6 +234,7 @@
 | `2412b` | 1×2 散熱格柵光磚 | Tile, Modified 1 x 2 Grille | 淺藍灰 (Light Bluish Gray) | #194 | **2** |
 | `2454` | 1×1×2 高柱磚 | Brick 1 x 1 x 2 | 沙漠米 (Tan) | #5 | **2** |
 | `3004` | 1×2 標準磚 | Brick 1 x 2 | 淺藍灰 (Light Bluish Gray) | #194 | **2** |
+| `3005` | 1×1 柱磚 | Brick 1 x 1 | 曜石黑 (Black) | #26 | **2** |
 | `3005` | 1×1 柱磚 | Brick 1 x 1 | 沙漠米 (Tan) | #5 | **2** |
 | `3010` | 1×4 牆磚 | Brick 1 x 4 | 紅棕 (Reddish Brown) | #192 | **2** |
 | `3010` | 1×4 牆磚 | Brick 1 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **2** |
@@ -243,10 +244,13 @@
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 透亮方向橘 (Trans-Orange) | #57 | **2** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 透亮尾燈紅 (Trans-Red) | #36 | **2** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 透亮頭燈黃 (Trans-Yellow) | #46 | **2** |
+| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 沙漠米 (Tan) | #5 | **2** |
 | `3031` | 4×4 薄板 | Plate 4 x 4 | 曜石黑 (Black) | #26 | **2** |
 | `3031` | 4×4 薄板 | Plate 4 x 4 | 深藍灰 (Dark Bluish Gray) | #199 | **2** |
 | `3062b` | 1×1 圓柱磚 | Brick, Round 1 x 1 | 寶藍 (Bright Blue) | #23 | **2** |
 | `3068b` | 2×2 平面光磚 | Tile 2 x 2 | 紅棕 (Reddish Brown) | #192 | **2** |
+| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 沙漠米 (Tan) | #5 | **2** |
+| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 曜石黑 (Black) | #26 | **2** |
 | `3626c` | 人偶微笑黃色頭部 (6288000) | Minifigure Head Smiling | 亮黃 (Bright Yellow) | #24 | **2** |
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 亮橘 (Orange) | #25 | **2** |
 | `4558209p` | 1×4×3 探險指南針後側板 (4558209) | Panel 1 x 4 x 3 (Compass Emblem Graphic) | 曜石黑 (Black) | #26 | **2** |
@@ -289,15 +293,15 @@
 | `4282` | 2×16 長薄板 | Plate 2 x 16 | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
 | `48336` | 1×2 側邊握把轉軸板 (48336) | Plate Special 1 x 2 with Side Bar Handle | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
 | `48336` | 1×2 側邊握把轉軸板 (48336) | Plate Special 1 x 2 with Side Bar Handle | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
-| `6207255` | 登山車越野安全帽/髮型 (6207255) | Minifigure MTB Helmet / Hairpiece | 海軍深藍 (Dark Blue) | #140 | **1** |
-| `6207255` | 登山車越野安全帽/髮型 (6207255) | Minifigure MTB Helmet / Hairpiece | 深棕 (Dark Brown) | #308 | **1** |
+| `6207255` | 登山車全罩越野安全帽 (6207255) | Minifigure MTB Full-Face Helmet | 海軍深藍 (Dark Blue) | #140 | **1** |
+| `6310580` | 技師青綠紫條紋上衣與雙臂 (6310580) | Minifigure Torso Mechanic Teal Jacket | 湖水青綠 (Dark Turquoise) | #3 | **1** |
+| `6491486` | 技師棕色丸子頭造型髮件 (6491486) | Minifigure Hair Swept with Top Bun | 深棕 (Dark Brown) | #308 | **1** |
 | `65633` | 3×6×2 曲面透明前擋風玻璃 (6510175) | Windscreen 3 x 6 x 2 Curved | 透明晶白 (Trans-Clear) | #40 | **1** |
 | `6603898` | 越野登山車車架組含前叉與車把 (6603898) | Mountain Bike Frame with Fork & Handlebar | 嫩芽綠 (Lime) | #119 | **1** |
 | `6603898` | 越野登山車車架組含前叉與車把 (6603898) | Mountain Bike Frame with Fork & Handlebar | 湖水青綠 (Dark Turquoise) | #3 | **1** |
 | `6608948` | 越野車頭防撞護桿 (6608948) | Vehicle Off-Road Front Bull Bar Bumper | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
 | `6608950` | 4×6 弧面駕駛艙車頂蓋・指南針塗裝 (6608950) | Wedge Curved 4 x 6 x 2 Cab Roof (Compass) | 沙漠米 (Tan) | #5 | **1** |
+| `6610089` | 車手藍綠越野上衣與雙臂 (6610089) | Minifigure Torso MTB Rider Jacket | 寶藍 (Bright Blue) | #23 | **1** |
 | `87994` | 3L 塔頂吊臂圓桿 | Bar 3L (Crane Boom) | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
 | `970c00` | 人偶下身與雙腿 (4586410) | Minifigure Hips and Legs | 海軍深藍 (Dark Blue) | #140 | **1** |
 | `970c00` | 人偶下身與雙腿 (4586410) | Minifigure Hips and Legs | 深紫羅蘭 (Dark Purple) | #85 | **1** |
-| `973c00` | 人偶上衣與雙臂 (6310580) | Minifigure Torso with Arms & Hands | 寶藍 (Bright Blue) | #23 | **1** |
-| `973c00` | 人偶上衣與雙臂 (6310580) | Minifigure Torso with Arms & Hands | 湖水青綠 (Dark Turquoise) | #3 | **1** |

@@ -222,9 +222,11 @@ export const PARTS = {
   mtb_bike_wheel:      { partId: '6064174', name: 'Mountain Bike Knobby Tire & Spoke Wheel',  zh: '越野登山車粗紋車輪組 (6064174)',   w: 2,  d: 1,  h: 5,  shape: 'mtb_wheel',      studs: false, centerOrigin: true },
   tool_crate_3x4:      { partId: '30150',   name: 'Container Crate 3 x 4 x 1.67',             zh: '3×4 貨艙維修工具箱 (6108560)',     w: 3,  d: 4,  h: 5,  shape: 'tool_crate',     studs: true },
   minifig_legs:        { partId: '970c00',  name: 'Minifigure Hips and Legs',                 zh: '人偶下身與雙腿 (4586410)',         w: 1,  d: 2,  h: 5,  shape: 'minifig_legs',   studs: false },
-  minifig_torso:       { partId: '973c00',  name: 'Minifigure Torso with Arms & Hands',       zh: '人偶上衣與雙臂 (6310580)',         w: 1,  d: 2,  h: 4,  shape: 'minifig_torso',  studs: false },
-  minifig_head:        { partId: '3626c',   name: 'Minifigure Head Smiling',                  zh: '人偶微笑黃色頭部 (6288000)',       w: 1,  d: 1,  h: 3,  shape: 'minifig_head',   studs: false },
-  minifig_helmet:      { partId: '6207255', name: 'Minifigure MTB Helmet / Hairpiece',        zh: '登山車越野安全帽/髮型 (6207255)',  w: 1,  d: 1,  h: 3,  shape: 'minifig_helmet', studs: false },
+  minifig_torso:       { partId: '6610089', name: 'Minifigure Torso MTB Rider Jacket',        zh: '車手藍綠越野上衣與雙臂 (6610089)', w: 1,  d: 2,  h: 4,  shape: 'minifig_torso',  studs: false, print: 'MINIFIG_TORSO_RIDER' },
+  minifig_torso_mech:  { partId: '6310580', name: 'Minifigure Torso Mechanic Teal Jacket',    zh: '技師青綠紫條紋上衣與雙臂 (6310580)', w: 1, d: 2,  h: 4,  shape: 'minifig_torso',  studs: false, print: 'MINIFIG_TORSO_MECHANIC' },
+  minifig_head:        { partId: '3626c',   name: 'Minifigure Head Smiling',                  zh: '人偶微笑黃色頭部 (6288000)',       w: 1,  d: 1,  h: 3,  shape: 'minifig_head',   studs: false, print: 'MINIFIG_FACE_SMILE' },
+  minifig_helmet:      { partId: '6207255', name: 'Minifigure MTB Full-Face Helmet',          zh: '登山車全罩越野安全帽 (6207255)',   w: 1,  d: 1,  h: 3,  shape: 'minifig_helmet', studs: false },
+  minifig_hair_bun:    { partId: '6491486', name: 'Minifigure Hair Swept with Top Bun',       zh: '技師棕色丸子頭造型髮件 (6491486)', w: 1,  d: 1,  h: 3,  shape: 'minifig_hair_bun', studs: false },
   wrench_tool:         { partId: '4006',    name: 'Minifigure Utensil Open-End Wrench',       zh: '單車維修開口板手 (400626)',        w: 1,  d: 2,  h: 1,  shape: 'bar',            studs: false }
 };
 

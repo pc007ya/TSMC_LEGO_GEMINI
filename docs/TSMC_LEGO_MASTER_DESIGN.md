@@ -1,4 +1,4 @@
-# TSMC × LEGO Architecture — 全系列設計總覽與總表 BOM (49287 PCS)
+# TSMC × LEGO Architecture — 全系列設計總覽與總表 BOM (49289 PCS)
 
 🌐 **GitHub Pages 3D 互動工坊**：[https://pc007ya.github.io/TSMC_LEGO_GEMINI/](https://pc007ya.github.io/TSMC_LEGO_GEMINI/)
 
@@ -17,9 +17,9 @@
 | **#11380** | LEGO Icons 公路車 (Road Bike) | 76 × 24 | **1015** | 39 | 8 包 / 24 步 | [MD](./SET11_11380_ROAD_BIKE_MANUAL.md) · [CSV](./SET11_11380_ROAD_BIKE_BOM.csv) · [LDR](./SET11_11380_ROAD_BIKE.ldr) |
 | **#42238** | Ducati Desmo450 MX Factory 摩托車 | 39 × 14 | **457** | 46 | 3 包 / 18 步 | [MD](./SET12_42238_DUCATI_MX_MANUAL.md) · [CSV](./SET12_42238_DUCATI_MX_BOM.csv) · [LDR](./SET12_42238_DUCATI_MX.ldr) |
 | **#21592** | 掘作のフリーレン (Minecraft #21592 改組) | 18 × 10 | **272** | 79 | 3 包 / 18 步 | [MD](./SET13_21592_FRIEREN_MANUAL.md) · [CSV](./SET13_21592_FRIEREN_BOM.csv) · [LDR](./SET13_21592_FRIEREN.ldr) |
-| **#60512** | LEGO City #60512 — 登山車運輸車大冒險 | 22 × 14 | **155** | 85 | 3 包 / 13 步 | [MD](./SET14_60512_MTB_VAN_MANUAL.md) · [CSV](./SET14_60512_MTB_VAN_BOM.csv) · [LDR](./SET14_60512_MTB_VAN.ldr) |
+| **#60512** | LEGO City #60512 — 登山車運輸車大冒險 | 22 × 14 | **157** | 87 | 3 包 / 13 步 | [MD](./SET14_60512_MTB_VAN_MANUAL.md) · [CSV](./SET14_60512_MTB_VAN_BOM.csv) · [LDR](./SET14_60512_MTB_VAN.ldr) |
 
-- **全系列 14 組合計總零件數**：**49287 PCS**
+- **全系列 14 組合計總零件數**：**49289 PCS**
 - **全系列不重複 (料號 × 顏色) 總數**：**472 項**
 
 ## 全系列 14 組合併採購 BOM
@@ -40,7 +40,7 @@
 | `2412b` | 垂直格柵核心筒組件 (2412b) | Tile 1 x 2 Grille (Vertical Core SNOT) | 淺藍灰 (Light Bluish Gray) | #194 | **788** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 深松綠 (Dark Green) | #141 | **680** |
 | `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 曜石黑 (Black) | #26 | **667** |
-| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 沙漠米 (Tan) | #5 | **642** |
+| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 沙漠米 (Tan) | #5 | **644** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 透亮水藍 (Trans-Light Blue) | #42 | **618** |
 | `3023` | 1×2 薄板 | Plate 1 x 2 | 透深寶藍 (Trans-Dark Blue) | #33 | **555** |
 | `3623` | 1×3 薄板 | Plate 1 x 3 | 純白 (White) | #1 | **537** |
@@ -51,9 +51,9 @@
 | `24866` | 1×1 樹冠花葉片 | Plate, Round 1 x 1 Flower | 深松綠 (Dark Green) | #141 | **307** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 海軍深藍 (Dark Blue) | #140 | **306** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 深藍灰 (Dark Bluish Gray) | #199 | **268** |
-| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 沙漠米 (Tan) | #5 | **227** |
+| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 沙漠米 (Tan) | #5 | **225** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 透海藍 (Trans-Medium Blue) | #43 | **204** |
-| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 曜石黑 (Black) | #26 | **199** |
+| `3024` | 1×1 單點薄板 | Plate 1 x 1 | 曜石黑 (Black) | #26 | **201** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 透深寶藍 (Trans-Dark Blue) | #33 | **185** |
 | `3623` | 1×3 薄板 | Plate 1 x 3 | 透深寶藍 (Trans-Dark Blue) | #33 | **185** |
 | `3710` | 1×4 薄板 | Plate 1 x 4 | 透深寶藍 (Trans-Dark Blue) | #33 | **185** |
@@ -84,8 +84,8 @@
 | `3004` | 1×2 標準磚 | Brick 1 x 2 | 曜石黑 (Black) | #26 | **69** |
 | `3622` | 1×3 牆磚 | Brick 1 x 3 | 曜石黑 (Black) | #26 | **66** |
 | `3003` | 2×2 方磚 | Brick 2 x 2 | 沙藍色 (Sand Blue) | #135 | **64** |
+| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 曜石黑 (Black) | #26 | **63** |
 | `3023` | 1×2 薄板 | Plate 1 x 2 | 透亮水藍 (Trans-Light Blue) | #42 | **62** |
-| `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 曜石黑 (Black) | #26 | **61** |
 | `3069b` | 1×2 光磚 | Tile 1 x 2 | 純白 (White) | #1 | **59** |
 | `2412b` | 1×2 散熱格柵光磚 | Tile, Modified 1 x 2 Grille | 純白 (White) | #1 | **56** |
 | `3460` | 1×8 細長薄板 | Plate 1 x 8 | 透亮水藍 (Trans-Light Blue) | #42 | **55** |
@@ -126,7 +126,6 @@
 | `3022` | 2×2 薄板 | Plate 2 x 2 | 淺藍灰 (Light Bluish Gray) | #194 | **26** |
 | `3031` | 4×4 薄板 | Plate 4 x 4 | 純白 (White) | #1 | **25** |
 | `3460` | 1×8 細長薄板 | Plate 1 x 8 | 金屬銀 (Flat Silver) | #315 | **25** |
-| `3005` | 1×1 柱磚 | Brick 1 x 1 | 曜石黑 (Black) | #26 | **24** |
 | `3009` | 1×6 長牆磚 | Brick 1 x 6 | 沙漠米 (Tan) | #5 | **24** |
 | `3020` | 2×4 薄板 | Plate 2 x 4 | 深藍灰 (Dark Bluish Gray) | #199 | **24** |
 | `7967` | 1×11×2 雙彎張力輪輻連桿 (7967) | Technic Link 1 x 11 x 2 Angled Spoke | 深藍灰 (Dark Bluish Gray) | #199 | **24** |
@@ -137,6 +136,7 @@
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 純白 (White) | #1 | **23** |
 | `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 深藍灰 (Dark Bluish Gray) | #199 | **22** |
 | `2454` | 1×1×2 高柱磚 | Brick 1 x 1 x 2 | 透亮水藍 (Trans-Light Blue) | #42 | **22** |
+| `3005` | 1×1 柱磚 | Brick 1 x 1 | 曜石黑 (Black) | #26 | **22** |
 | `3710` | 1×4 薄板 | Plate 1 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **22** |
 | `6600684` | 金屬波紋排氣前段彎管節 (6600684) | Technic Ribbed Hose 7mm Exhaust Header | 金屬銀 (Flat Silver) | #315 | **22** |
 | `3035` | 4×8 薄板 | Plate 4 x 8 | 淺藍灰 (Light Bluish Gray) | #194 | **21** |
@@ -472,19 +472,21 @@
 | `48336` | 1×2 側邊握把轉軸板 (48336) | Plate Special 1 x 2 with Side Bar Handle | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
 | `60474` | 4×4 大圓盤 | Plate, Round 4 x 4 | 深棕 (Dark Brown) | #308 | **1** |
 | `60474` | 4×4 大圓盤 | Plate, Round 4 x 4 | 純白 (White) | #1 | **1** |
-| `6207255` | 登山車越野安全帽/髮型 (6207255) | Minifigure MTB Helmet / Hairpiece | 海軍深藍 (Dark Blue) | #140 | **1** |
-| `6207255` | 登山車越野安全帽/髮型 (6207255) | Minifigure MTB Helmet / Hairpiece | 深棕 (Dark Brown) | #308 | **1** |
+| `6207255` | 登山車全罩越野安全帽 (6207255) | Minifigure MTB Full-Face Helmet | 海軍深藍 (Dark Blue) | #140 | **1** |
 | `6285243` | 單缸散熱鰭片引擎氣缸 (4175) | Technic Engine Cylinder Block Ribbed | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
 | `6285654` | 公路車通風碟煞盤 | Technic Disc Brake Rotor | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
+| `6310580` | 技師青綠紫條紋上衣與雙臂 (6310580) | Minifigure Torso Mechanic Teal Jacket | 湖水青綠 (Dark Turquoise) | #3 | **1** |
 | `6318582` | 222 DUCATI 車頭直式號碼牌 (69729) | Tile 2 x 6 Front Racing Number Plate #222 | 曜石黑 (Black) | #26 | **1** |
 | `63864` | 1×3 光磚 | Tile 1 x 3 | 台積紅 (Bright Red) | #21 | **1** |
 | `6473422` | 可拆卸運動水壺瓶身 (6473422) | Cylinder 3 x 3 Cycling Water Bottle | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
+| `6491486` | 技師棕色丸子頭造型髮件 (6491486) | Minifigure Hair Swept with Top Bun | 深棕 (Dark Brown) | #308 | **1** |
 | `6524692` | 上繞式排氣尾段消音筒 (6524692) | Technic Panel Fairing High-Mount Muffler | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
 | `65633` | 3×6×2 曲面透明前擋風玻璃 (6510175) | Windscreen 3 x 6 x 2 Curved | 透明晶白 (Trans-Clear) | #40 | **1** |
 | `6603898` | 越野登山車車架組含前叉與車把 (6603898) | Mountain Bike Frame with Fork & Handlebar | 嫩芽綠 (Lime) | #119 | **1** |
 | `6603898` | 越野登山車車架組含前叉與車把 (6603898) | Mountain Bike Frame with Fork & Handlebar | 湖水青綠 (Dark Turquoise) | #3 | **1** |
 | `6608948` | 越野車頭防撞護桿 (6608948) | Vehicle Off-Road Front Bull Bar Bumper | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
 | `6608950` | 4×6 弧面駕駛艙車頂蓋・指南針塗裝 (6608950) | Wedge Curved 4 x 6 x 2 Cab Roof (Compass) | 沙漠米 (Tan) | #5 | **1** |
+| `6610089` | 車手藍綠越野上衣與雙臂 (6610089) | Minifigure Torso MTB Rider Jacket | 寶藍 (Bright Blue) | #23 | **1** |
 | `6624701` | 6.5L 亮黃彈簧中置後避震 (6624701) | Technic Shock Absorber 6.5L Hard Spring | 亮黃 (Bright Yellow) | #24 | **1** |
 | `6636` | 1×6 長條光磚 | Tile 1 x 6 | 透亮水藍 (Trans-Light Blue) | #42 | **1** |
 | `6636` | 1×6 長條光磚 | Tile 1 x 6 | 台積紅 (Bright Red) | #21 | **1** |
@@ -496,5 +498,3 @@
 | `87079pr01` | 222 DUCATI 廠隊展示架銘牌 (87079) | Tile 2 x 4 SNOT (222 DUCATI Racing Plate) | 曜石黑 (Black) | #26 | **1** |
 | `970c00` | 人偶下身與雙腿 (4586410) | Minifigure Hips and Legs | 海軍深藍 (Dark Blue) | #140 | **1** |
 | `970c00` | 人偶下身與雙腿 (4586410) | Minifigure Hips and Legs | 深紫羅蘭 (Dark Purple) | #85 | **1** |
-| `973c00` | 人偶上衣與雙臂 (6310580) | Minifigure Torso with Arms & Hands | 寶藍 (Bright Blue) | #23 | **1** |
-| `973c00` | 人偶上衣與雙臂 (6310580) | Minifigure Torso with Arms & Hands | 湖水青綠 (Dark Turquoise) | #3 | **1** |

@@ -4502,12 +4502,13 @@ function buildSetMtbVan60512() {
 
   // Step 1: Rider #1 Minifigure + Lime Mountain Bike + Blue Floor Pump (Official p.5-6)
   b.beginStep(1, '越野車手人偶、嫩芽綠登山車與單車打氣筒',
-    '先組裝第一位戴著深藍越野安全帽的車手人偶、嫩芽綠 (Lime) 避震登山車與藍色直立打氣筒，置於車身前方展示區。');
-  // Rider #1 Minifigure at (x=+1, z=+5), facing +Z toward viewer (rot=3)
-  b.place('minifig_legs',   'DARK_BLUE', 1, 0, 5, 3);
-  b.place('minifig_torso',  'BLUE',      1, 5, 5, 3);
-  b.place('minifig_head',   'YELLOW',    1, 9, 5, 3);
-  b.place('minifig_helmet', 'DARK_BLUE', 1, 12, 5, 3);
+    '先組裝第一位戴著深藍全罩越野安全帽的車手人偶、嫩芽綠 (Lime) 避震登山車與藍色直立打氣筒，置於車身前方展示區。');
+  // Rider #1 Minifigure at concentric center (x=+1.6, z=+5.8), angled slightly toward Front-Right 3/4 camera (ry=-72°)
+  // Exact LEGO stacking: legs y=0.00..1.84, torso y=1.84..3.36, head y=3.36..4.52, helmet y=3.36 (wraps snugly over head!)
+  b.place3D('minifig_legs',   'DARK_BLUE', 1.6, 0.00, 5.8, 0, -72, 0);
+  b.place3D('minifig_torso',  'BLUE',      1.6, 1.84, 5.8, 0, -72, 0);
+  b.place3D('minifig_head',   'YELLOW',    1.6, 3.36, 5.8, 0, -72, 0);
+  b.place3D('minifig_helmet', 'DARK_BLUE', 1.6, 3.36, 5.8, 0, -72, 0);
   // Blue Floor Pump at (x=-2, z=+6)
   b.place('plate_1x2',       'BLUE', -2, 0, 6, 0);
   b.place('round_brick_1x1', 'BLUE', -2, 1, 6, 0);
@@ -4591,13 +4592,14 @@ function buildSetMtbVan60512() {
 
   // Step 5: Mechanic Minifigure + Teal Mountain Bike on Repair Stand + Spare Tires (Official p.36-40)
   b.beginStep(2, '單車技師人偶、湖水青綠登山車、維修立架與備胎組',
-    '組裝第二位單車技師人偶（青綠外套＋深紫長褲＋板手）、4×4 圓盤單車維修立架與湖水青綠 (Teal) 登山車，並擺放兩顆備用越野車胎。');
-  // Mechanic Minifigure at (x = -8, z = +5), facing +Z toward viewer (rot=3)
-  b.place('minifig_legs',   'DARK_PURPLE', -8, 0, 5, 3);
-  b.place('minifig_torso',  'TEAL',        -8, 5, 5, 3);
-  b.place('minifig_head',   'YELLOW',      -8, 9, 5, 3);
-  b.place('minifig_helmet', 'DARK_BROWN',  -8, 12, 5, 3);
-  b.place3D('wrench_tool',  'DARK_BLUISH_GRAY', -6.8, 2.3, 6.2, 0, 15, 35);
+    '組裝第二位單車技師人偶（青綠紫外套＋深紫長褲＋丸子頭＋板手）、4×4 圓盤單車維修立架與湖水青綠 (Teal) 登山車，並擺放兩顆備用越野車胎。');
+  // Mechanic Minifigure at concentric center (x=-8.0, z=+5.6), angled slightly toward viewer (ry=-76°)
+  b.place3D('minifig_legs',       'DARK_PURPLE', -8.0, 0.00, 5.6, 0, -76, 0);
+  b.place3D('minifig_torso_mech', 'TEAL',        -8.0, 1.84, 5.6, 0, -76, 0);
+  b.place3D('minifig_head',       'YELLOW',      -8.0, 3.36, 5.6, 0, -76, 0);
+  b.place3D('minifig_hair_bun',   'DARK_BROWN',  -8.0, 3.36, 5.6, 0, -76, 0);
+  // Open-end wrench held directly inside the mechanic's right C-claw hand!
+  b.place3D('wrench_tool',        'DARK_BLUISH_GRAY', -8.85, 2.22, 6.55, 0, -16, 48);
   // Bike Repair Stand at (x = -5, z = +4..+8) on y = 0
   b.place('dish_4x4',        'LIGHT_BLUISH_GRAY', -6, 0, 4, 0);
   b.place('round_brick_1x1', 'DARK_BLUISH_GRAY',  -5, 2, 5, 0);
@@ -4671,17 +4673,19 @@ function buildSetMtbVan60512() {
   b.place('curved_slope_2x2', 'TAN',   6, 12, -5, 1);
   b.place('curved_slope_2x2', 'BLACK', 6, 12, -3, 1);
   b.place('curved_slope_2x2', 'TAN',   6, 12, -1, 1);
-  // Hood nose bevels & headlight caps (x = +8, y = 12)
-  b.place('plate_1x1', 'TAN',   8, 12, -5, 0);
+  // Smooth hood nose tiles & headlight caps (x = +8, y = 12)
+  b.place('tile_1x1',  'TAN',   8, 12, -5, 0);
   b.place('tile_1x2',  'BLACK', 8, 12, -3, 0);
-  b.place('plate_1x1', 'TAN',   8, 12,  0, 0);
+  b.place('tile_1x1',  'TAN',   8, 12,  0, 0);
   b.place('plate_1x1', 'TAN',   8, 11, -4, 0);
   b.place('plate_1x1', 'TAN',   8, 11, -1, 0);
   // Cowl base under windshield (x = +5, y = 12)
   b.place('plate_1x4', 'TAN', 5, 12, -4, 0);
-  // Side Wing Mirrors mounted on cab sides (x = +5, z = -6 & z = +1, y = 13)
-  b.place('brick_1x1', 'BLACK', 5, 13, -6, 0);
-  b.place('brick_1x1', 'BLACK', 5, 13,  1, 0);
+  // Sleek Side Wing Mirrors mounted on cab sides (x = +5, z = -6 & z = +1, y = 13)
+  b.place('plate_1x1', 'BLACK', 5, 13, -6, 0);
+  b.place('tile_1x1',  'BLACK', 5, 14, -6, 0);
+  b.place('plate_1x1', 'BLACK', 5, 13,  1, 0);
+  b.place('tile_1x1',  'BLACK', 5, 14,  1, 0);
 
   // Step 9: Opening Black Rear Double Doors & Compass Rear Side Panels (Official p.56-62)
   b.beginStep(2, '對開式曜石黑貨艙尾門與探險指南針後側牆板',

@@ -1,10 +1,8 @@
 ﻿Set,LEGO_Part_ID,Part_Name_EN,Part_Name_ZH,Color_ID,Color_EN,Color_ZH,Qty
-60512,3024,"Plate 1 x 1","1×1 單點薄板",26,"Black","曜石黑",6
+60512,3024,"Plate 1 x 1","1×1 單點薄板",26,"Black","曜石黑",8
 60512,3024,"Plate 1 x 1","1×1 單點薄板",25,"Orange","亮橘",6
 60512,6064174,"Mountain Bike Knobby Tire & Spoke Wheel","越野登山車粗紋車輪組 (6064174)",256,"Rubber Black","霧黑橡膠",6
 60512,3710,"Plate 1 x 4","1×4 薄板",5,"Tan","沙漠米",5
-60512,3005,"Brick 1 x 1","1×1 柱磚",26,"Black","曜石黑",4
-60512,3024,"Plate 1 x 1","1×1 單點薄板",5,"Tan","沙漠米",4
 60512,3460,"Plate 1 x 8","1×8 細長薄板",25,"Orange","亮橘",4
 60512,3710,"Plate 1 x 4","1×4 薄板",26,"Black","曜石黑",4
 60512,55981,"Wheel 18 x 14 Off-Road 6-Spoke Rim","18×14 六輻越野輪圈 (6109684)",194,"Light Bluish Gray","淺藍灰",4
@@ -17,6 +15,7 @@
 60512,2412b,"Tile, Modified 1 x 2 Grille","1×2 散熱格柵光磚",194,"Light Bluish Gray","淺藍灰",2
 60512,2454,"Brick 1 x 1 x 2","1×1×2 高柱磚",5,"Tan","沙漠米",2
 60512,3004,"Brick 1 x 2","1×2 標準磚",194,"Light Bluish Gray","淺藍灰",2
+60512,3005,"Brick 1 x 1","1×1 柱磚",26,"Black","曜石黑",2
 60512,3005,"Brick 1 x 1","1×1 柱磚",5,"Tan","沙漠米",2
 60512,3010,"Brick 1 x 4","1×4 牆磚",192,"Reddish Brown","紅棕",2
 60512,3010,"Brick 1 x 4","1×4 牆磚",194,"Light Bluish Gray","淺藍灰",2
@@ -26,10 +25,13 @@
 60512,3024,"Plate 1 x 1","1×1 單點薄板",57,"Trans-Orange","透亮方向橘",2
 60512,3024,"Plate 1 x 1","1×1 單點薄板",36,"Trans-Red","透亮尾燈紅",2
 60512,3024,"Plate 1 x 1","1×1 單點薄板",46,"Trans-Yellow","透亮頭燈黃",2
+60512,3024,"Plate 1 x 1","1×1 單點薄板",5,"Tan","沙漠米",2
 60512,3031,"Plate 4 x 4","4×4 薄板",26,"Black","曜石黑",2
 60512,3031,"Plate 4 x 4","4×4 薄板",199,"Dark Bluish Gray","深藍灰",2
 60512,3062b,"Brick, Round 1 x 1","1×1 圓柱磚",23,"Bright Blue","寶藍",2
 60512,3068b,"Tile 2 x 2","2×2 平面光磚",192,"Reddish Brown","紅棕",2
+60512,3070b,"Tile 1 x 1","1×1 單格光磚",5,"Tan","沙漠米",2
+60512,3070b,"Tile 1 x 1","1×1 單格光磚",26,"Black","曜石黑",2
 60512,3626c,"Minifigure Head Smiling","人偶微笑黃色頭部 (6288000)",24,"Bright Yellow","亮黃",2
 60512,3666,"Plate 1 x 6","1×6 細長薄板",25,"Orange","亮橘",2
 60512,4558209p,"Panel 1 x 4 x 3 (Compass Emblem Graphic)","1×4×3 探險指南針後側板 (4558209)",26,"Black","曜石黑",2
@@ -72,15 +74,15 @@
 60512,4282,"Plate 2 x 16","2×16 長薄板",199,"Dark Bluish Gray","深藍灰",1
 60512,48336,"Plate Special 1 x 2 with Side Bar Handle","1×2 側邊握把轉軸板 (48336)",194,"Light Bluish Gray","淺藍灰",1
 60512,48336,"Plate Special 1 x 2 with Side Bar Handle","1×2 側邊握把轉軸板 (48336)",199,"Dark Bluish Gray","深藍灰",1
-60512,6207255,"Minifigure MTB Helmet / Hairpiece","登山車越野安全帽/髮型 (6207255)",140,"Dark Blue","海軍深藍",1
-60512,6207255,"Minifigure MTB Helmet / Hairpiece","登山車越野安全帽/髮型 (6207255)",308,"Dark Brown","深棕",1
+60512,6207255,"Minifigure MTB Full-Face Helmet","登山車全罩越野安全帽 (6207255)",140,"Dark Blue","海軍深藍",1
+60512,6310580,"Minifigure Torso Mechanic Teal Jacket","技師青綠紫條紋上衣與雙臂 (6310580)",3,"Dark Turquoise","湖水青綠",1
+60512,6491486,"Minifigure Hair Swept with Top Bun","技師棕色丸子頭造型髮件 (6491486)",308,"Dark Brown","深棕",1
 60512,65633,"Windscreen 3 x 6 x 2 Curved","3×6×2 曲面透明前擋風玻璃 (6510175)",40,"Trans-Clear","透明晶白",1
 60512,6603898,"Mountain Bike Frame with Fork & Handlebar","越野登山車車架組含前叉與車把 (6603898)",119,"Lime","嫩芽綠",1
 60512,6603898,"Mountain Bike Frame with Fork & Handlebar","越野登山車車架組含前叉與車把 (6603898)",3,"Dark Turquoise","湖水青綠",1
 60512,6608948,"Vehicle Off-Road Front Bull Bar Bumper","越野車頭防撞護桿 (6608948)",194,"Light Bluish Gray","淺藍灰",1
 60512,6608950,"Wedge Curved 4 x 6 x 2 Cab Roof (Compass)","4×6 弧面駕駛艙車頂蓋・指南針塗裝 (6608950)",5,"Tan","沙漠米",1
+60512,6610089,"Minifigure Torso MTB Rider Jacket","車手藍綠越野上衣與雙臂 (6610089)",23,"Bright Blue","寶藍",1
 60512,87994,"Bar 3L (Crane Boom)","3L 塔頂吊臂圓桿",194,"Light Bluish Gray","淺藍灰",1
 60512,970c00,"Minifigure Hips and Legs","人偶下身與雙腿 (4586410)",140,"Dark Blue","海軍深藍",1
 60512,970c00,"Minifigure Hips and Legs","人偶下身與雙腿 (4586410)",85,"Dark Purple","深紫羅蘭",1
-60512,973c00,"Minifigure Torso with Arms & Hands","人偶上衣與雙臂 (6310580)",23,"Bright Blue","寶藍",1
-60512,973c00,"Minifigure Torso with Arms & Hands","人偶上衣與雙臂 (6310580)",3,"Dark Turquoise","湖水青綠",1
