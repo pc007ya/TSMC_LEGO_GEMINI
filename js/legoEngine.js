@@ -1144,13 +1144,14 @@ export class LegoEngine {
       bar.castShadow = true;
       group.add(bar);
     } else if (part.shape === 'snot_bracket' || part.shape === 'snot_bracket_1x1') {
-      // LEGO 44728 / 36841 SNOT Bracket: top plate + vertical SNOT wall flange
-      const topPlate = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, PLATE - GAP, d - GAP * 2), mat);
-      topPlate.position.y = h - PLATE / 2;
-      topPlate.castShadow = true;
-      group.add(topPlate);
-      const flange = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, h - GAP, PLATE), mat);
-      flange.position.set(0, h / 2, d / 2 - PLATE / 2);
+      // LEGO 44728 / 36841 SNOT Bracket: solid backing core + top plate + flush SNOT wall flange
+      const core = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, h - GAP, d - GAP * 2), mat);
+      core.position.y = h / 2;
+      core.castShadow = true;
+      core.receiveShadow = true;
+      group.add(core);
+      const flange = new THREE.Mesh(this._getBoxGeo(w - GAP * 1.6, h - GAP, PLATE * 0.9), mat);
+      flange.position.set(0, h / 2, d / 2 - PLATE * 0.35);
       flange.castShadow = true;
       group.add(flange);
     } else if (part.shape === 'tile_clips') {
