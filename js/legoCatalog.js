@@ -33,6 +33,10 @@ export const COLORS = {
   DARK_PINK:         { id: '47',  name: 'Dark Pink',         zh: '深粉紅',     hex: '#C870A0', roughness: 0.22, metalness: 0.04 },
   MAGENTA:           { id: '124', name: 'Magenta',           zh: '魔法粉紫',   hex: '#C4458B', roughness: 0.22, metalness: 0.04 },
   PEARL_GOLD:        { id: '297', name: 'Pearl Gold',        zh: '珍珠金',     hex: '#D4AF5A', roughness: 0.26, metalness: 0.26 },
+  TEAL:              { id: '3',   name: 'Dark Turquoise',    zh: '湖水青綠',   hex: '#008F9B', roughness: 0.24, metalness: 0.03 },
+  DARK_PURPLE:       { id: '85',  name: 'Dark Purple',       zh: '深紫羅蘭',   hex: '#3F3691', roughness: 0.26, metalness: 0.03 },
+  TRANS_YELLOW:      { id: '46',  name: 'Trans-Yellow',      zh: '透亮頭燈黃', hex: '#F5CD2F', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.80 },
+  TRANS_ORANGE:      { id: '57',  name: 'Trans-Orange',      zh: '透亮方向橘', hex: '#F08F1C', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.82 },
   TRANS_RED:         { id: '36',  name: 'Trans-Red',         zh: '透亮尾燈紅', hex: '#E01A1A', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.84 },
   TRANS_LIGHT_BLUE:  { id: '42',  name: 'Trans-Light Blue',  zh: '透亮水藍',   hex: '#3AC5ED', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.68 },
   TRANS_MEDIUM_BLUE: { id: '43',  name: 'Trans-Medium Blue', zh: '透海藍',     hex: '#0D8ECF', roughness: 0.06, metalness: 0.08, transparent: true, opacity: 0.78 },
@@ -198,7 +202,30 @@ export const PARTS = {
   bracket_1x1_up:      { partId: '73825',   name: 'Bracket 1 x 1 - 1 x 2 Up',                 zh: '1×1 轉 1×2 上折支架 (73825)',      w: 1,  d: 1,  h: 2, shape: 'snot_bracket_1x1', studs: true },
   bracket_1x3_step:    { partId: '7891',    name: 'Bracket 1 x 3 with Plate and Step',        zh: '1×3 階梯側向支架磚 (7891)',        w: 1,  d: 3,  h: 4, shape: 'brick',           studs: true },
   tile_2x3_clips:      { partId: '30350',   name: 'Tile Special 2 x 3 with Horizontal Clips', zh: '2×3 雙水平C型夾光磚 (30350)',      w: 2,  d: 3,  h: 1, shape: 'tile_clips',      studs: false },
-  slope_45_1x2:        { partId: '3040',    name: 'Slope 45° 2 x 1',                          zh: '1×2 45° 屋頂斜面磚 (3040)',        w: 1,  d: 2,  h: 3, shape: 'slope',           studs: false }
+  slope_45_1x2:        { partId: '3040',    name: 'Slope 45° 2 x 1',                          zh: '1×2 45° 屋頂斜面磚 (3040)',        w: 1,  d: 2,  h: 3, shape: 'slope',           studs: false },
+
+  // LEGO City #60512 Mountain Bike Adventure Van Dedicated Elements (Verified from Official Manual 6650705.pdf)
+  plate_6x10:          { partId: '3033',    name: 'Plate 6 x 10',                             zh: '6×10 車頂大薄板 (3033)',           w: 6,  d: 10, h: 1, shape: 'plate',           studs: true },
+  van_tyre_30:         { partId: '58090',   name: 'Tyre 30.4 x 14 VR Off-Road Knobby',        zh: '30.4×14 越野塊狀粗輪胎 (4619323)', w: 4,  d: 2,  h: 10, shape: 'van_tyre',       studs: false, centerOrigin: true },
+  van_rim_18:          { partId: '55981',   name: 'Wheel 18 x 14 Off-Road 6-Spoke Rim',       zh: '18×14 六輻越野輪圈 (6109684)',     w: 3,  d: 2,  h: 6,  shape: 'van_rim',        studs: false, centerOrigin: true },
+  axle_plate_2x4:      { partId: '4600',    name: 'Plate Special 2 x 4 with Wheel Holders',   zh: '2×4 車軸輪轂座板 (4211395)',       w: 2,  d: 4,  h: 2,  shape: 'axle_plate',     studs: true },
+  mudguard_2x4:        { partId: '50745',   name: 'Vehicle Mudguard 4 x 2.5 with Arch',       zh: '4×1 圓弧輪拱土除 (6170505)',       w: 4,  d: 1,  h: 5,  shape: 'van_mudguard',   studs: true },
+  van_windshield_6x3:  { partId: '65633',   name: 'Windscreen 3 x 6 x 2 Curved',              zh: '3×6×2 曲面透明前擋風玻璃 (6510175)', w: 3, d: 6, h: 6,  shape: 'van_windshield', studs: true },
+  van_cab_roof:        { partId: '6608950', name: 'Wedge Curved 4 x 6 x 2 Cab Roof (Compass)', zh: '4×6 弧面駕駛艙車頂蓋・指南針塗裝 (6608950)', w: 4, d: 6, h: 3, shape: 'van_cab_roof', studs: false, print: 'VAN_ROOF_COMPASS' },
+  van_bullbar:         { partId: '6608948', name: 'Vehicle Off-Road Front Bull Bar Bumper',   zh: '越野車頭防撞護桿 (6608948)',       w: 1,  d: 4,  h: 4,  shape: 'van_bullbar',    studs: false },
+  van_panel_1x4x3:     { partId: '60581',   name: 'Panel 1 x 4 x 3 Side Supports',            zh: '1×4×3 車身側牆板 (6146877)',       w: 4,  d: 1,  h: 9,  shape: 'van_panel',      studs: true },
+  van_panel_map:       { partId: '6146877p', name: 'Panel 1 x 4 x 3 (Trail Map Graphic)',     zh: '1×4×3 登山路線圖滑門側板 (6146877)', w: 4, d: 1,  h: 9,  shape: 'van_panel',      studs: true, print: 'VAN_MAP_TAN' },
+  van_panel_compass:   { partId: '4558209p', name: 'Panel 1 x 4 x 3 (Compass Emblem Graphic)', zh: '1×4×3 探險指南針後側板 (4558209)', w: 4,  d: 1,  h: 9,  shape: 'van_panel',      studs: true, print: 'VAN_COMPASS_BLACK' },
+  van_rear_door:       { partId: '6468536', name: 'Door 1 x 3 x 3 Van Rear Double Door',      zh: '1×3×3 對開式貨艙尾門 (6468536)',   w: 1,  d: 3,  h: 9,  shape: 'van_door',       studs: false },
+  steering_wheel:      { partId: '3829c01', name: 'Vehicle Steering Stand 1 x 2 with Wheel',  zh: '1×2 駕駛座方向盤總成 (4226995)',   w: 1,  d: 2,  h: 3,  shape: 'steering_wheel', studs: false },
+  mtb_bike_frame:      { partId: '6603898', name: 'Mountain Bike Frame with Fork & Handlebar', zh: '越野登山車車架組含前叉與車把 (6603898)', w: 5, d: 1, h: 6, shape: 'mtb_frame',     studs: false, centerOrigin: true },
+  mtb_bike_wheel:      { partId: '6064174', name: 'Mountain Bike Knobby Tire & Spoke Wheel',  zh: '越野登山車粗紋車輪組 (6064174)',   w: 2,  d: 1,  h: 5,  shape: 'mtb_wheel',      studs: false, centerOrigin: true },
+  tool_crate_3x4:      { partId: '30150',   name: 'Container Crate 3 x 4 x 1.67',             zh: '3×4 貨艙維修工具箱 (6108560)',     w: 3,  d: 4,  h: 5,  shape: 'tool_crate',     studs: true },
+  minifig_legs:        { partId: '970c00',  name: 'Minifigure Hips and Legs',                 zh: '人偶下身與雙腿 (4586410)',         w: 1,  d: 2,  h: 5,  shape: 'minifig_legs',   studs: false },
+  minifig_torso:       { partId: '973c00',  name: 'Minifigure Torso with Arms & Hands',       zh: '人偶上衣與雙臂 (6310580)',         w: 1,  d: 2,  h: 4,  shape: 'minifig_torso',  studs: false },
+  minifig_head:        { partId: '3626c',   name: 'Minifigure Head Smiling',                  zh: '人偶微笑黃色頭部 (6288000)',       w: 1,  d: 1,  h: 3,  shape: 'minifig_head',   studs: false },
+  minifig_helmet:      { partId: '6207255', name: 'Minifigure MTB Helmet / Hairpiece',        zh: '登山車越野安全帽/髮型 (6207255)',  w: 1,  d: 1,  h: 3,  shape: 'minifig_helmet', studs: false },
+  wrench_tool:         { partId: '4006',    name: 'Minifigure Utensil Open-End Wrench',       zh: '單車維修開口板手 (400626)',        w: 1,  d: 2,  h: 1,  shape: 'bar',            studs: false }
 };
 
 export function brick(part, color, x, y, z, rot = 0, bag = 1, step = 1) {

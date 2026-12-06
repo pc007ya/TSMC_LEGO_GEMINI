@@ -417,6 +417,122 @@ export class LegoEngine {
         ctx.lineTo(360 + i * 36, 0);
         ctx.stroke();
       }
+    } else if (printKey === 'VAN_COMPASS_BLACK') {
+      // Official #60512 Rear Side Panel Graphic: Black & Tan diagonal split with bold Orange 4-point mountain compass star
+      ctx.fillStyle = '#1D2024';
+      ctx.fillRect(0, 0, 512, 256);
+      ctx.fillStyle = '#DAC596';
+      ctx.beginPath();
+      ctx.moveTo(310, 0);
+      ctx.lineTo(512, 0);
+      ctx.lineTo(512, 256);
+      ctx.lineTo(445, 256);
+      ctx.closePath();
+      ctx.fill();
+      // Subtle outer dark tan shadow star
+      const cx = 278, cy = 128;
+      ctx.fillStyle = '#7C6D52';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 102); ctx.lineTo(cx + 34, cy - 22); ctx.lineTo(cx + 124, cy);
+      ctx.lineTo(cx + 34, cy + 22); ctx.lineTo(cx, cy + 102); ctx.lineTo(cx - 34, cy + 22);
+      ctx.lineTo(cx - 124, cy); ctx.lineTo(cx - 34, cy - 22); ctx.closePath();
+      ctx.fill();
+      // Bold orange compass star
+      ctx.fillStyle = '#F25C19';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 94); ctx.lineTo(cx + 28, cy - 20); ctx.lineTo(cx + 114, cy);
+      ctx.lineTo(cx + 28, cy + 20); ctx.lineTo(cx, cy + 94); ctx.lineTo(cx - 28, cy + 20);
+      ctx.lineTo(cx - 114, cy); ctx.lineTo(cx - 28, cy - 20); ctx.closePath();
+      ctx.fill();
+      // Dark inner needle & white compass ring
+      ctx.fillStyle = '#1D2024';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 82); ctx.lineTo(cx + 14, cy); ctx.lineTo(cx, cy + 82); ctx.lineTo(cx - 14, cy);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#F6F7F9';
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#F25C19';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (printKey === 'VAN_MAP_TAN') {
+      // Official #60512 Sliding Side Door Graphic: Tan background with dashed orange mountain bike trail & mountain peaks
+      ctx.fillStyle = '#DAC596';
+      ctx.fillRect(0, 0, 512, 256);
+      ctx.strokeStyle = '#9A8B6C';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(10, 10, 492, 236);
+      // Mountain peak icons
+      ctx.fillStyle = '#8F7E5D';
+      const peaks = [[92, 92, 34], [220, 66, 28], [398, 96, 36], [150, 198, 32], [326, 186, 30]];
+      for (const [px, py, s] of peaks) {
+        ctx.beginPath();
+        ctx.moveTo(px - s, py + s * 0.7);
+        ctx.lineTo(px, py - s * 0.7);
+        ctx.lineTo(px + s, py + s * 0.7);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#DAC596';
+        ctx.beginPath();
+        ctx.moveTo(px - s * 0.35, py - s * 0.2);
+        ctx.lineTo(px, py - s * 0.7);
+        ctx.lineTo(px + s * 0.35, py - s * 0.2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#8F7E5D';
+      }
+      // Winding dashed orange bike trail
+      ctx.strokeStyle = '#D9531E';
+      ctx.lineWidth = 10;
+      ctx.setLineDash([18, 14]);
+      ctx.beginPath();
+      ctx.moveTo(56, 212);
+      ctx.bezierCurveTo(140, 140, 195, 224, 266, 134);
+      ctx.bezierCurveTo(328, 56, 386, 162, 456, 52);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // Start & destination trail markers
+      ctx.fillStyle = '#D9531E';
+      ctx.beginPath(); ctx.arc(56, 212, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(456, 52, 14, 0, Math.PI * 2); ctx.fill();
+    } else if (printKey === 'VAN_ROOF_COMPASS') {
+      // Official #60512 Curved Cab Roof Graphic: Tan wedge with large forward-pointing orange/black adventure compass emblem
+      ctx.fillStyle = '#DAC596';
+      ctx.fillRect(0, 0, 512, 256);
+      const cx = 256, cy = 128;
+      // Outer dark tan secondary star points
+      ctx.fillStyle = '#9A8B6C';
+      ctx.beginPath();
+      ctx.moveTo(cx + 150, cy); ctx.lineTo(cx + 42, cy + 36); ctx.lineTo(cx, cy + 106);
+      ctx.lineTo(cx - 42, cy + 36); ctx.lineTo(cx - 150, cy); ctx.lineTo(cx - 42, cy - 36);
+      ctx.lineTo(cx, cy - 106); ctx.lineTo(cx + 42, cy - 36); ctx.closePath();
+      ctx.fill();
+      // Main orange compass star pointing forward (+X)
+      ctx.fillStyle = '#F25C19';
+      ctx.beginPath();
+      ctx.moveTo(cx + 186, cy); ctx.lineTo(cx + 28, cy + 44); ctx.lineTo(cx - 18, cy + 96);
+      ctx.lineTo(cx - 52, cy + 28); ctx.lineTo(cx - 134, cy); ctx.lineTo(cx - 52, cy - 28);
+      ctx.lineTo(cx - 18, cy - 96); ctx.lineTo(cx + 28, cy - 44); ctx.closePath();
+      ctx.fill();
+      // Bold black arrow needle
+      ctx.fillStyle = '#1D2024';
+      ctx.beginPath();
+      ctx.moveTo(cx + 170, cy); ctx.lineTo(cx - 12, cy + 24); ctx.lineTo(cx - 50, cy); ctx.lineTo(cx - 12, cy - 24);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#DAC596';
+      ctx.lineWidth = 9;
+      ctx.beginPath();
+      ctx.arc(cx - 4, cy, 26, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#F25C19';
+      ctx.beginPath();
+      ctx.arc(cx - 4, cy, 11, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     const tex = new THREE.CanvasTexture(canvas);
@@ -1165,6 +1281,360 @@ export class LegoEngine {
         lug.position.set(cx, h / 2, -d / 2 - 0.14);
         group.add(lug);
       }
+    } else if (part.shape === 'van_tyre') {
+      // LEGO 58090 / 4619323 Tyre 30.4 x 14 VR Off-Road Knobby (centerOrigin, axle along Z)
+      const rOut = 1.88;
+      const rIn = 1.06;
+      const tyreW = 1.56;
+      const sh = new THREE.Shape();
+      sh.absarc(0, 0, rOut - 0.12, 0, Math.PI * 2, false);
+      const hole = new THREE.Path();
+      hole.absarc(0, 0, rIn, 0, Math.PI * 2, true);
+      sh.holes.push(hole);
+      const ringGeo = new THREE.ExtrudeGeometry(sh, { depth: tyreW, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.06, bevelSegments: 2, curveSegments: 28 });
+      ringGeo.translate(0, 0, -tyreW / 2);
+      const ring = new THREE.Mesh(ringGeo, mat);
+      ring.castShadow = true;
+      ring.receiveShadow = true;
+      group.add(ring);
+      // 16 chunky off-road knobby tread lugs around circumference
+      const lugGeo = this._getBoxGeo(0.34, 0.24, tyreW * 0.92);
+      for (let i = 0; i < 16; i++) {
+        const ang = (i / 16) * Math.PI * 2;
+        const lug = new THREE.Mesh(lugGeo, mat);
+        lug.position.set(Math.cos(ang) * (rOut - 0.06), Math.sin(ang) * (rOut - 0.06), 0);
+        lug.rotation.z = ang + Math.PI / 2;
+        lug.castShadow = true;
+        group.add(lug);
+      }
+    } else if (part.shape === 'van_rim') {
+      // LEGO 55981 / 6109684 Wheel 18 x 14 Off-Road 6-Spoke Rim (centerOrigin, axle along Z)
+      const rRim = 1.08;
+      const rimW = 1.38;
+      const cylGeo = new THREE.CylinderGeometry(rRim, rRim, rimW, 24);
+      cylGeo.rotateX(Math.PI / 2);
+      const cyl = new THREE.Mesh(cylGeo, mat);
+      cyl.castShadow = true;
+      group.add(cyl);
+      const darkMat = this._getMaterial('DARK_BLUISH_GRAY');
+      const dishGeo = new THREE.CylinderGeometry(rRim * 0.78, rRim * 0.78, rimW + 0.06, 20);
+      dishGeo.rotateX(Math.PI / 2);
+      group.add(new THREE.Mesh(dishGeo, darkMat));
+      const spokeGeo = this._getBoxGeo(rRim * 1.56, 0.22, rimW + 0.14);
+      for (let i = 0; i < 3; i++) {
+        const sp = new THREE.Mesh(spokeGeo, mat);
+        sp.rotation.z = (i * Math.PI) / 3;
+        group.add(sp);
+      }
+      const hubGeo = new THREE.CylinderGeometry(0.32, 0.32, rimW + 0.20, 14);
+      hubGeo.rotateX(Math.PI / 2);
+      group.add(new THREE.Mesh(hubGeo, mat));
+    } else if (part.shape === 'axle_plate') {
+      // LEGO 4600 / 4211395 Plate 2x4 with Lateral Wheel Pin Holders
+      const top = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, PLATE - GAP, d - GAP * 2), mat);
+      top.position.y = h - PLATE / 2;
+      top.castShadow = true;
+      top.receiveShadow = true;
+      group.add(top);
+      const under = new THREE.Mesh(this._getBoxGeo(w * 0.65, h - PLATE, d - GAP * 2), mat);
+      under.position.y = (h - PLATE) / 2;
+      group.add(under);
+      const pinGeo = new THREE.CylinderGeometry(0.18, 0.18, d + 1.15, 12);
+      pinGeo.rotateX(Math.PI / 2);
+      const pin = new THREE.Mesh(pinGeo, mat);
+      pin.position.y = 0.24;
+      group.add(pin);
+    } else if (part.shape === 'van_mudguard') {
+      // LEGO 50745 / 6170505 Arched Vehicle Mudguard 4 x 1 x 1.67
+      const topPlate = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, PLATE, d - GAP * 2), mat);
+      topPlate.position.y = h - PLATE / 2;
+      topPlate.castShadow = true;
+      topPlate.receiveShadow = true;
+      group.add(topPlate);
+      // Curved wheel arch side cheeks
+      const archShape = new THREE.Shape();
+      archShape.moveTo(-w / 2 + GAP, 0);
+      archShape.lineTo(-w / 2 + GAP, h - PLATE);
+      archShape.lineTo(w / 2 - GAP, h - PLATE);
+      archShape.lineTo(w / 2 - GAP, 0);
+      archShape.lineTo(w / 2 - 0.52, 0);
+      archShape.absarc(0, -0.05, 1.48, 0, Math.PI, false);
+      archShape.lineTo(-w / 2 + GAP, 0);
+      const archGeo = new THREE.ExtrudeGeometry(archShape, { depth: d - GAP * 2, bevelEnabled: false, curveSegments: 20 });
+      archGeo.translate(0, 0, -(d - GAP * 2) / 2);
+      const archMesh = new THREE.Mesh(archGeo, mat);
+      archMesh.castShadow = true;
+      archMesh.receiveShadow = true;
+      group.add(archMesh);
+    } else if (part.shape === 'van_windshield') {
+      // LEGO 65633 / 6510175 Curved 3 x 6 x 2 Vehicle Windscreen (swept toward +X front)
+      const wsShape = new THREE.Shape();
+      wsShape.moveTo(-w / 2 + GAP, 0);
+      wsShape.lineTo(w / 2 - GAP, 0);
+      wsShape.lineTo(w / 2 - GAP, 0.25);
+      wsShape.lineTo(-0.35, h);
+      wsShape.lineTo(-w / 2 + GAP, h);
+      wsShape.lineTo(-w / 2 + GAP, h - PLATE);
+      wsShape.lineTo(-0.48, h - PLATE);
+      wsShape.lineTo(w / 2 - 0.34, 0.22);
+      wsShape.lineTo(-w / 2 + GAP, 0.22);
+      wsShape.closePath();
+      const wsGeo = new THREE.ExtrudeGeometry(wsShape, { depth: d - GAP * 2, bevelEnabled: false });
+      wsGeo.translate(0, 0, -(d - GAP * 2) / 2);
+      const wsMesh = new THREE.Mesh(wsGeo, mat);
+      wsMesh.castShadow = false;
+      group.add(wsMesh);
+      // Translucent side quarter windows closing the A-pillars
+      const sideShape = new THREE.Shape();
+      sideShape.moveTo(-w / 2 + GAP, 0);
+      sideShape.lineTo(w / 2 - GAP, 0);
+      sideShape.lineTo(-0.35, h);
+      sideShape.lineTo(-w / 2 + GAP, h);
+      sideShape.closePath();
+      const sideGeo = new THREE.ExtrudeGeometry(sideShape, { depth: 0.16, bevelEnabled: false });
+      for (const sz of [-(d / 2 - 0.10), d / 2 - 0.26]) {
+        const sm = new THREE.Mesh(sideGeo, mat);
+        sm.position.z = sz;
+        group.add(sm);
+      }
+    } else if (part.shape === 'van_cab_roof') {
+      // LEGO 6608950 Curved 4 x 6 x 2 Aerodynamic Cab Roof (sloping down toward +X front)
+      const rShape = new THREE.Shape();
+      rShape.moveTo(-w / 2 + GAP, 0);
+      rShape.lineTo(w / 2 - GAP, 0);
+      rShape.lineTo(w / 2 - GAP, 0.38);
+      rShape.quadraticCurveTo(0.45, h * 0.96, -w / 2 + GAP, h);
+      rShape.closePath();
+      const rGeo = new THREE.ExtrudeGeometry(rShape, { depth: d - GAP * 2, bevelEnabled: false, curveSegments: 18 });
+      rGeo.translate(0, 0, -(d - GAP * 2) / 2);
+      const rMesh = new THREE.Mesh(rGeo, mat);
+      rMesh.castShadow = true;
+      rMesh.receiveShadow = true;
+      this._addSubtleEdges(rMesh, rGeo, false);
+      group.add(rMesh);
+      if (printMat) {
+        // Curved decal strip hugging the forward-sloping roof arc so the orange compass emblem pops cleanly
+        const decal = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.86, d * 0.78), printMat);
+        decal.rotation.x = -Math.PI / 2;
+        const holder = new THREE.Group();
+        holder.position.set(0.14, h * 0.76, 0);
+        holder.rotation.z = -Math.atan2(h * 0.62, w * 0.92);
+        decal.position.set(0, 0.16, 0);
+        holder.add(decal);
+        group.add(holder);
+      }
+    } else if (part.shape === 'van_bullbar') {
+      // LEGO 6608948 Off-Road Front Bull Bar Bumper (mounted at +X nose, spanning Z)
+      const railTop = new THREE.Mesh(this._getBoxGeo(0.26, 0.24, d - 0.2), mat);
+      railTop.position.set(0.18, h * 0.78, 0);
+      railTop.castShadow = true;
+      group.add(railTop);
+      const railBot = new THREE.Mesh(this._getBoxGeo(0.26, 0.24, d - 0.2), mat);
+      railBot.position.set(0.18, h * 0.24, 0);
+      railBot.castShadow = true;
+      group.add(railBot);
+      for (const pz of [-1.55, -0.58, 0.58, 1.55]) {
+        const post = new THREE.Mesh(this._getBoxGeo(0.28, h * 0.78, 0.24), mat);
+        post.position.set(0.18, h * 0.50, pz);
+        post.castShadow = true;
+        group.add(post);
+      }
+      const mount = new THREE.Mesh(this._getBoxGeo(0.55, h * 0.42, d * 0.65), this._getMaterial('DARK_BLUISH_GRAY'));
+      mount.position.set(-0.18, h * 0.42, 0);
+      group.add(mount);
+    } else if (part.shape === 'van_panel') {
+      // LEGO 60581 / 6146877 / 4558209 Panel 1 x 4 x 3 with smooth exterior graphic faces
+      const body = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, h - GAP, d - GAP * 2), mat);
+      body.position.y = h / 2;
+      body.castShadow = true;
+      body.receiveShadow = true;
+      this._addSubtleEdges(body, body.geometry, false);
+      group.add(body);
+      if (printMat) {
+        const decalGeo = new THREE.PlaneGeometry(w * 0.92, h * 0.86);
+        const frontDecal = new THREE.Mesh(decalGeo, printMat);
+        frontDecal.position.set(0, h / 2, d / 2 - GAP + 0.015);
+        group.add(frontDecal);
+        const backDecal = new THREE.Mesh(decalGeo, printMat);
+        backDecal.position.set(0, h / 2, -(d / 2 - GAP + 0.015));
+        backDecal.rotation.y = Math.PI;
+        group.add(backDecal);
+      }
+    } else if (part.shape === 'van_door') {
+      // LEGO 6468536 / 6602322 Door 1 x 3 x 3 Van Rear Double Door with vertical handle
+      const leaf = new THREE.Mesh(this._getBoxGeo(0.32, h - GAP, d - GAP * 2), mat);
+      leaf.position.set(-0.22, h / 2, 0);
+      leaf.castShadow = true;
+      leaf.receiveShadow = true;
+      this._addSubtleEdges(leaf, leaf.geometry, false);
+      group.add(leaf);
+      // Molded vertical handle recessed on -X rear face
+      const handle = new THREE.Mesh(this._getBoxGeo(0.14, 0.72, 0.16), this._getMaterial('DARK_BLUISH_GRAY'));
+      handle.position.set(-0.42, h * 0.45, 0);
+      group.add(handle);
+    } else if (part.shape === 'steering_wheel') {
+      // LEGO 3829c01 / 4226995 Steering Stand 1x2 with Black Wheel
+      const base = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, PLATE, d - GAP * 2), mat);
+      base.position.y = PLATE / 2;
+      group.add(base);
+      const col = new THREE.Mesh(this._getBoxGeo(0.28, 0.72, 0.34), mat);
+      col.position.set(0.12, 0.56, 0);
+      col.rotation.z = 0.35;
+      group.add(col);
+      const wheelMat = this._getMaterial('BLACK');
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.08, 10, 20), wheelMat);
+      rim.position.set(-0.08, 0.96, 0);
+      rim.rotation.y = Math.PI / 2;
+      rim.rotation.x = 0.35;
+      group.add(rim);
+    } else if (part.shape === 'mtb_frame') {
+      // LEGO 6603898 / 6608945 Mountain Bike Frame with Suspension Fork & Black Handlebars (centerOrigin)
+      const darkMat = this._getMaterial('BLACK');
+      const addTube = (p1, p2, r, m = mat) => {
+        const v1 = new THREE.Vector3(...p1);
+        const v2 = new THREE.Vector3(...p2);
+        const dir = v2.clone().sub(v1);
+        const len = dir.length();
+        const g = new THREE.CylinderGeometry(r, r, len, 10);
+        const mesh = new THREE.Mesh(g, m);
+        mesh.position.copy(v1).add(v2).multiplyScalar(0.5);
+        mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+        mesh.castShadow = true;
+        group.add(mesh);
+      };
+      // Diamond main frame + rear suspension triangle (front fork at +X, rear axle at -X)
+      addTube([-1.55, -0.35, 0], [-0.15, -0.45, 0], 0.14); // chainstay
+      addTube([-1.55, -0.35, 0], [-0.55, 0.55, 0], 0.14);  // seatstay
+      addTube([-0.15, -0.45, 0], [-0.55, 0.72, 0], 0.16);  // seat tube
+      addTube([-0.15, -0.45, 0], [0.98, 0.72, 0], 0.17);   // downtube
+      addTube([-0.55, 0.55, 0], [0.98, 0.78, 0], 0.15);    // top tube
+      // Twin front suspension fork legs
+      for (const fz of [-0.26, 0.26]) {
+        addTube([0.92, 0.92, fz], [1.55, -0.35, fz], 0.13);
+      }
+      // Crown & stem
+      addTube([0.92, 0.88, -0.28], [0.92, 0.88, 0.28], 0.14);
+      addTube([0.92, 0.88, 0], [0.82, 1.28, 0], 0.14, darkMat);
+      // Black wide MTB handlebars
+      addTube([0.82, 1.28, -1.02], [0.82, 1.28, 1.02], 0.11, darkMat);
+      // Black MTB saddle
+      const saddle = new THREE.Mesh(this._getBoxGeo(0.76, 0.20, 0.38), darkMat);
+      saddle.position.set(-0.62, 0.82, 0);
+      group.add(saddle);
+      // Bottom bracket pedal bar
+      addTube([-0.15, -0.45, -0.46], [-0.15, -0.45, 0.46], 0.11);
+    } else if (part.shape === 'mtb_wheel') {
+      // LEGO 6064174 + 6413492 Knobby Mountain Bike Tire & Silver Rim (centerOrigin, axle along Z)
+      const rOut = 1.15;
+      const rRim = 0.72;
+      const tyreW = 0.58;
+      const rubberMat = this._getMaterial('RUBBER_BLACK');
+      const rimMat = this._getMaterial('LIGHT_BLUISH_GRAY');
+      const sh = new THREE.Shape();
+      sh.absarc(0, 0, rOut - 0.08, 0, Math.PI * 2, false);
+      const hole = new THREE.Path();
+      hole.absarc(0, 0, rRim, 0, Math.PI * 2, true);
+      sh.holes.push(hole);
+      const tGeo = new THREE.ExtrudeGeometry(sh, { depth: tyreW, bevelEnabled: false, curveSegments: 22 });
+      tGeo.translate(0, 0, -tyreW / 2);
+      const tMesh = new THREE.Mesh(tGeo, rubberMat);
+      tMesh.castShadow = true;
+      group.add(tMesh);
+      const knobGeo = this._getBoxGeo(0.22, 0.14, tyreW * 0.92);
+      for (let i = 0; i < 14; i++) {
+        const ang = (i / 14) * Math.PI * 2;
+        const kn = new THREE.Mesh(knobGeo, rubberMat);
+        kn.position.set(Math.cos(ang) * (rOut - 0.04), Math.sin(ang) * (rOut - 0.04), 0);
+        kn.rotation.z = ang + Math.PI / 2;
+        group.add(kn);
+      }
+      const hubGeo = new THREE.CylinderGeometry(rRim * 0.96, rRim * 0.96, tyreW * 0.72, 18);
+      hubGeo.rotateX(Math.PI / 2);
+      group.add(new THREE.Mesh(hubGeo, rimMat));
+    } else if (part.shape === 'tool_crate') {
+      // LEGO 30150 / 6108560 Container Crate 3 x 4 x 1.67
+      const wall = 0.24;
+      const base = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, PLATE, d - GAP * 2), mat);
+      base.position.y = PLATE / 2;
+      base.castShadow = true;
+      base.receiveShadow = true;
+      group.add(base);
+      for (const sx of [-(w / 2 - wall / 2 - GAP), w / 2 - wall / 2 - GAP]) {
+        const sw = new THREE.Mesh(this._getBoxGeo(wall, h - GAP, d - GAP * 2), mat);
+        sw.position.set(sx, h / 2, 0);
+        sw.castShadow = true;
+        group.add(sw);
+      }
+      for (const sz of [-(d / 2 - wall / 2 - GAP), d / 2 - wall / 2 - GAP]) {
+        const ew = new THREE.Mesh(this._getBoxGeo(w - GAP * 2, h - GAP, wall), mat);
+        ew.position.set(0, h / 2, sz);
+        ew.castShadow = true;
+        group.add(ew);
+      }
+    } else if (part.shape === 'minifig_legs') {
+      // Authentic LEGO Minifigure Hips + Dual Legs (w=1, d=2, h=5 -> 2.0 studs tall)
+      const hips = new THREE.Mesh(this._getBoxGeo(0.86, 0.36, 1.76), mat);
+      hips.position.y = h - 0.18;
+      hips.castShadow = true;
+      group.add(hips);
+      for (const lz of [-0.46, 0.46]) {
+        const leg = new THREE.Mesh(this._getBoxGeo(0.82, h - 0.36, 0.76), mat);
+        leg.position.set(0, (h - 0.36) / 2, lz);
+        leg.castShadow = true;
+        group.add(leg);
+        const foot = new THREE.Mesh(this._getBoxGeo(0.96, 0.32, 0.76), mat);
+        foot.position.set(0.08, 0.16, lz);
+        group.add(foot);
+      }
+    } else if (part.shape === 'minifig_torso') {
+      // Authentic LEGO Minifigure Tapered Torso + Arms + Hands (w=1, d=2, h=4 -> 1.6 studs tall)
+      const torso = new THREE.Mesh(this._getBoxGeo(0.86, h, 1.56), mat);
+      torso.position.y = h / 2;
+      torso.castShadow = true;
+      group.add(torso);
+      const handMat = this._getMaterial('YELLOW');
+      for (const az of [-0.96, 0.96]) {
+        const arm = new THREE.Mesh(this._getBoxGeo(0.46, h * 0.85, 0.38), mat);
+        arm.position.set(0.12, h * 0.48, az);
+        arm.rotation.z = -0.22;
+        arm.castShadow = true;
+        group.add(arm);
+        const hand = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.28, 12), handMat);
+        hand.position.set(0.32, h * 0.14, az);
+        hand.rotation.z = Math.PI / 2;
+        group.add(hand);
+      }
+    } else if (part.shape === 'minifig_head') {
+      // Authentic LEGO Minifigure Yellow Cylindrical Head with Stud & Smile
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.24, 14), mat);
+      neck.position.y = 0.12;
+      group.add(neck);
+      const head = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.88, 20), mat);
+      head.position.y = 0.64;
+      head.castShadow = true;
+      group.add(head);
+      const topStud = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.18, 14), mat);
+      topStud.position.y = 1.14;
+      group.add(topStud);
+      const eyeMat = this._getMaterial('BLACK');
+      for (const ez of [-0.18, 0.18]) {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), eyeMat);
+        eye.position.set(0.54, 0.72, ez);
+        group.add(eye);
+      }
+      const smile = new THREE.Mesh(this._getBoxGeo(0.06, 0.06, 0.26), eyeMat);
+      smile.position.set(0.54, 0.48, 0);
+      group.add(smile);
+    } else if (part.shape === 'minifig_helmet') {
+      // Authentic LEGO Minifigure MTB Full-Face Helmet / Hairpiece
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.68, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.68), mat);
+      dome.position.y = 0.42;
+      dome.castShadow = true;
+      group.add(dome);
+      const visor = new THREE.Mesh(this._getBoxGeo(0.46, 0.12, 0.92), mat);
+      visor.position.set(0.54, 0.72, 0);
+      visor.rotation.z = -0.18;
+      group.add(visor);
     } else if (part.shape === 'macaroni_arc') {
       // LEGO 79393 3x3 90° Curved Macaroni Tile: smooth top (+Z) + hollow recessed underside (-Z) with 3 anti-stud clutch tubes
       const rIn = 1.65;

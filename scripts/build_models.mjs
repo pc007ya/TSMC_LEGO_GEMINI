@@ -4463,7 +4463,313 @@ function buildSetFrieren() {
 }
 
 // ============================================================================
-// GENERATE ALL 13 SETS + VALIDATE + WRITE JSON, LDRAW (.ldr), CSV & MD MANUALS
+// SET 14: LEGO CITY #60512 — MOUNTAIN BIKE ADVENTURE VAN (登山車運輸車大冒險)
+// Official 2026 LEGO City Set #60512 (260 pcs, Manual 6650705.pdf, 92 pages)
+// Dimensions: >8 cm H × >16 cm L × >6 cm W (6-wide van body + chunky off-road tires)
+// ============================================================================
+function buildSetMtbVan60512() {
+  const b = new LegoBuilder({
+    id: 'set14_mtb_van_60512',
+    setNumber: '60512',
+    shortName: '60512 登山車運輸車',
+    name: 'LEGO City #60512 — 登山車運輸車大冒險',
+    englishName: 'LEGO City #60512 — Mountain Bike Adventure Van',
+    subtitle: '2026 官方盒組原版還原・對開尾門・側滑門・可收折雙車攜車架・雙越野登山車與維修站',
+    themeColor: '#FE8A18',
+    accentColor: '#008F9B',
+    footprint: '22 × 14',
+    scale: '1:40 (Minifigure Scale)',
+    age: '7+',
+    location: 'LEGO City 戶外越野系列 (2026)',
+    refImage: 'assets/ref/set14.jpg',
+    description: '依據樂高官方 92 頁說明書 (6650705.pdf) 原版建模之 LEGO City #60512 登山車運輸車大冒險：採用經典沙漠米、曜石黑與亮橘雙條紋塗裝，配備 30.4×14 越野粗紋輪胎、車頭防撞護桿、6 格寬曲面透明擋風玻璃與指南針弧形車頂、登山路線圖側滑門、對開式貨艙尾門、可收折車尾雙車攜車架、抽換式工具箱、兩台越野登山車（湖水青綠 / 嫩芽綠）、維修台、打氣筒與兩位車手人偶。',
+    bags: [
+      { id: 1, name: '第 1 包：越野車手、嫩芽綠登山車與越野底盤輪軸', color: '#3B82F6', icon: '🛞' },
+      { id: 2, name: '第 2 包：技師維修站、青綠登山車、亮橘腰線與貨艙尾門', color: '#FE8A18', icon: '🚐' },
+      { id: 3, name: '第 3 包：側滑門、6×10 車頂、擋風玻璃、車尾攜車架與工具箱', color: '#008F9B', icon: '🚵' }
+    ]
+  });
+
+  // Van coordinate frame:
+  //   X = longitudinal (+X front bull bar at x=+9, -X rear bumper at x=-8, rear bike rack to x=-11)
+  //   Z = lateral (van body spans z = -5 .. +1, center z = -2; width = 6 studs)
+  //   Y = vertical plates (y = 0 ground plane; 1 plate = 0.4 studs)
+  //   Foreground diorama (bikes, repair stand, pump, 2 minifigs) arranged along z = +4 .. +8 on y = 0
+
+  // --------------------------------------------------------------------------
+  // BAG 1 — RIDER MINIFIGURE, LIME MTB, FLOOR PUMP & VAN CHASSIS + WHEELS
+  // --------------------------------------------------------------------------
+
+  // Step 1: Rider #1 Minifigure + Lime Mountain Bike + Blue Floor Pump (Official p.5-6)
+  b.beginStep(1, '越野車手人偶、嫩芽綠登山車與單車打氣筒',
+    '先組裝第一位戴著深藍越野安全帽的車手人偶、嫩芽綠 (Lime) 避震登山車與藍色直立打氣筒，置於車身前方展示區。');
+  // Rider #1 Minifigure at (x=+1, z=+5), facing +Z toward viewer (rot=3)
+  b.place('minifig_legs',   'DARK_BLUE', 1, 0, 5, 3);
+  b.place('minifig_torso',  'BLUE',      1, 5, 5, 3);
+  b.place('minifig_head',   'YELLOW',    1, 9, 5, 3);
+  b.place('minifig_helmet', 'DARK_BLUE', 1, 12, 5, 3);
+  // Blue Floor Pump at (x=-2, z=+6)
+  b.place('plate_1x2',       'BLUE', -2, 0, 6, 0);
+  b.place('round_brick_1x1', 'BLUE', -2, 1, 6, 0);
+  b.place('round_brick_1x1', 'BLUE', -2, 4, 6, 0);
+  b.place('bar_1x3',         'LIGHT_BLUISH_GRAY', -2, 7, 5, 0);
+  // Lime Mountain Bike #1 at (x=+5.5, z=+5.6), wheels touching y = 0 (radius = 1.15 studs)
+  b.place3D('mtb_bike_wheel', 'RUBBER_BLACK', 4.0, 1.15, 5.6, 0, -14, 0);
+  b.place3D('mtb_bike_wheel', 'RUBBER_BLACK', 7.0, 1.15, 6.3, 0, -14, 0);
+  b.place3D('mtb_bike_frame', 'LIME',         5.5, 1.50, 5.95, 0, -14, 0);
+
+  // Step 2: 2x16 Dark Bluish Gray Spine, Axle Plates & 4 Chunky 30.4x14 Off-Road Tires (Official p.7-12, p.80)
+  b.beginStep(1, '2×16 車體大樑、前後輪軸座與 4 顆 30.4×14 越野粗輪胎',
+    '以 2×16 深藍灰大樑串聯前後輪軸座，並裝上四顆 30.4×14 越野塊狀橡膠輪胎與六輻銀灰輪框，確立全車接地高度。');
+  // 4 chunky off-road tires & rims resting cleanly on y = 0 (outer radius = 1.88 studs)
+  for (const wx of [-4.0, 5.0]) {
+    for (const wz of [-5.1, 1.1]) {
+      b.place3D('van_tyre_30', 'RUBBER_BLACK',      wx, 1.88, wz, 0, 0, 0);
+      b.place3D('van_rim_18',  'LIGHT_BLUISH_GRAY', wx, 1.88, wz, 0, 0, 0);
+    }
+  }
+  // Front & Rear Axle Plates (y = 4..6) aligned directly with wheel centers (x=-4 and x=+5)
+  b.place('axle_plate_2x4', 'LIGHT_BLUISH_GRAY', -5, 4, -4, 0);
+  b.place('axle_plate_2x4', 'LIGHT_BLUISH_GRAY',  4, 4, -4, 0);
+  // Main 2x16 Dark Bluish Gray Chassis Spine (x = -8..+8, z = -3..-1, y = 6..7)
+  b.place('plate_2x16', 'DARK_BLUISH_GRAY', -8, 6, -3, 1);
+  // Under-spine stabilizer plates bridging front/rear overhangs
+  b.place('plate_2x4', 'DARK_BLUISH_GRAY', -8, 5, -4, 0);
+  b.place('plate_2x4', 'DARK_BLUISH_GRAY',  6, 5, -4, 0);
+
+  // Step 3: Chassis Cross-Bracing, Colorful Interior Structural Plates & 4 Black Wheel Arches (Official p.12-20)
+  b.beginStep(1, '底盤橫樑補強、青綠/亮黃結構夾層與四組黑色輪拱土除',
+    '依官方說明書色碼（純白、亮黃、青綠、嫩芽綠）鋪設底盤橫向鎖固薄板，並於四輪上方安裝黑色弧形輪拱土除。');
+  // Cross-bracing plates spanning full 6-stud width (z = -5..+1) between wheel wells (x = -2..+3)
+  b.place('plate_4x6', 'WHITE',  -2, 7, -5, 0);
+  b.place('plate_2x4', 'YELLOW',  2, 7, -4, 0);
+  b.place('plate_2x4', 'TEAL',   -6, 7, -4, 0);
+  b.place('plate_2x4', 'TEAL',    4, 7, -4, 0);
+  b.place('plate_2x6', 'BLACK',  -8, 7, -5, 0);
+  b.place('plate_2x6', 'BLACK',   6, 7, -5, 0);
+  // 4 Black Arched Mudguards (y = 5..10) over front (x=+3..+7) and rear (x=-6..-2) wheels
+  b.place('mudguard_2x4', 'BLACK', -6, 5, -5, 0);
+  b.place('mudguard_2x4', 'BLACK', -6, 5,  0, 0);
+  b.place('mudguard_2x4', 'BLACK',  3, 5, -5, 0);
+  b.place('mudguard_2x4', 'BLACK',  3, 5,  0, 0);
+  // Lower black rocker sills connecting front & rear wheel arches (x = -2..+3, y = 6..10)
+  b.place('plate_1x4', 'BLACK', -2, 6, -5, 1);
+  b.place('plate_1x4', 'BLACK', -2, 6,  0, 1);
+  b.place('brick_1x4', 'BLACK', -2, 7, -5, 1);
+  b.place('brick_1x4', 'BLACK', -2, 7,  0, 1);
+  b.place('plate_1x1', 'BLACK',  2, 6, -5, 0);
+  b.place('plate_1x1', 'BLACK',  2, 6,  0, 0);
+  b.place('brick_1x1', 'BLACK',  2, 7, -5, 0);
+  b.place('brick_1x1', 'BLACK',  2, 7,  0, 0);
+
+  // Step 4: Lower Black Body Skirts, Rear Tow Hitch & Front Bumper Frame (Official p.20-35)
+  b.beginStep(1, '曜石黑下護板、車尾拖車鉤座與車頭保險桿骨架',
+    '填滿底盤內部夾層並封閉前後下裙邊，同時在車尾中央預留可收折單車攜車架之強化拖鉤座。');
+  // Rear lower bumper & tow hitch core (x = -8..-6, y = 8..10)
+  b.place('plate_2x6', 'BLACK', -8, 8, -5, 0);
+  b.place('plate_2x6', 'DARK_BLUISH_GRAY', -8, 9, -5, 0);
+  // Mid interior floor lock layer between wheel arches (z = -4..0, y = 8..10)
+  b.place('plate_4x4', 'LIME',   -6, 8, -4, 0);
+  b.place('plate_4x4', 'YELLOW', -2, 8, -4, 0);
+  b.place('plate_4x4', 'BLACK',   2, 8, -4, 0);
+  b.place('plate_2x4', 'BLACK',   6, 8, -4, 0);
+  b.place('plate_4x4', 'DARK_BLUISH_GRAY', -6, 9, -4, 0);
+  b.place('plate_4x4', 'DARK_BLUISH_GRAY', -2, 9, -4, 0);
+  b.place('plate_4x4', 'BLACK',            2, 9, -4, 0);
+  b.place('plate_2x4', 'BLACK',            6, 9, -4, 0);
+  // Front corner lower bumper cheeks (x = +7, z = -5 and z = 0, y = 8..10)
+  b.place('plate_1x1', 'BLACK', 7, 8, -5, 0);
+  b.place('plate_1x1', 'BLACK', 7, 8,  0, 0);
+  b.place('plate_1x1', 'BLACK', 7, 9, -5, 0);
+  b.place('plate_1x1', 'BLACK', 7, 9,  0, 0);
+  // Side runner bar detail on right (+Z) rocker sill
+  b.place('plate_1x2_handle', 'LIGHT_BLUISH_GRAY', -1, 8, 1, 1);
+
+  // --------------------------------------------------------------------------
+  // BAG 2 — MECHANIC MINIFIGURE, TEAL MTB, REPAIR STAND, ORANGE STRIPE & DOORS
+  // --------------------------------------------------------------------------
+
+  // Step 5: Mechanic Minifigure + Teal Mountain Bike on Repair Stand + Spare Tires (Official p.36-40)
+  b.beginStep(2, '單車技師人偶、湖水青綠登山車、維修立架與備胎組',
+    '組裝第二位單車技師人偶（青綠外套＋深紫長褲＋板手）、4×4 圓盤單車維修立架與湖水青綠 (Teal) 登山車，並擺放兩顆備用越野車胎。');
+  // Mechanic Minifigure at (x = -8, z = +5), facing +Z toward viewer (rot=3)
+  b.place('minifig_legs',   'DARK_PURPLE', -8, 0, 5, 3);
+  b.place('minifig_torso',  'TEAL',        -8, 5, 5, 3);
+  b.place('minifig_head',   'YELLOW',      -8, 9, 5, 3);
+  b.place('minifig_helmet', 'DARK_BROWN',  -8, 12, 5, 3);
+  b.place3D('wrench_tool',  'DARK_BLUISH_GRAY', -6.8, 2.3, 6.2, 0, 15, 35);
+  // Bike Repair Stand at (x = -5, z = +4..+8) on y = 0
+  b.place('dish_4x4',        'LIGHT_BLUISH_GRAY', -6, 0, 4, 0);
+  b.place('round_brick_1x1', 'DARK_BLUISH_GRAY',  -5, 2, 5, 0);
+  b.place('round_brick_1x1', 'LIGHT_BLUISH_GRAY', -5, 5, 5, 0);
+  b.place('plate_1x1_handle','BLACK',             -5, 8, 5, 0);
+  // Teal Mountain Bike #2 mounted elevated on the Repair Stand!
+  b.place3D('mtb_bike_frame', 'TEAL',         -4.5, 3.65, 5.6, 0, 16, 12);
+  b.place3D('mtb_bike_wheel', 'RUBBER_BLACK', -3.0, 3.65, 5.15, 0, 16, 0);
+  b.place3D('mtb_bike_wheel', 'RUBBER_BLACK', -6.0, 3.05, 6.05, 0, 16, 0);
+  // 2 Spare Knobby Tires resting on the ground next to repair stand
+  b.place3D('mtb_bike_wheel', 'RUBBER_BLACK', -6.8, 0.30, 8.2, 90, 0, 0);
+  b.place3D('mtb_bike_wheel', 'RUBBER_BLACK', -8.4, 0.95, 7.8, 35, 25, 0);
+
+  // Step 6: Continuous Orange Beltline Stripe, Rear Taillights, Headlights & Front Bull Bar (Official p.45-52)
+  b.beginStep(2, '經典亮橘車身腰線、紅橘尾燈組、黃色頭燈與車頭防撞護桿',
+    '繞行車身第 10 層薄板鋪設搶眼的亮橘 (Orange) 探險腰線，並安裝車尾雙紅/橘透明尾燈、車頭透黃頭燈與銀灰越野防撞護桿。');
+  // Continuous Orange Beltline along both sides & rear/front at y = 10
+  b.place('plate_1x8', 'ORANGE', -7, 10, -5, 1);
+  b.place('plate_1x8', 'ORANGE', -7, 10,  0, 1);
+  b.place('plate_1x6', 'ORANGE',  1, 10, -5, 1);
+  b.place('plate_1x6', 'ORANGE',  1, 10,  0, 1);
+  b.place('plate_1x1', 'ORANGE',  7, 10, -5, 0);
+  b.place('plate_1x1', 'ORANGE',  7, 10,  0, 0);
+  // Center floor lock at y = 10
+  b.place('plate_4x8', 'ORANGE', -7, 10, -4, 1);
+  b.place('plate_4x6', 'ORANGE',  1, 10, -4, 1);
+  b.place('plate_1x4', 'BLACK',   7, 10, -4, 0);
+  // Rear bumper & taillight cluster (x = -8, y = 10..11)
+  b.place('plate_1x1', 'TRANS_ORANGE', -8, 10, -5, 0);
+  b.place('plate_1x1', 'TRANS_RED',    -8, 10, -4, 0);
+  b.place('plate_1x2', 'TAN',          -8, 10, -3, 0);
+  b.place('plate_1x1', 'TRANS_RED',    -8, 10, -1, 0);
+  b.place('plate_1x1', 'TRANS_ORANGE', -8, 10,  0, 0);
+  // Front Bull Bar Bumper at nose (x = +8, z = -4..0, y = 7..11)
+  b.place('van_bullbar', 'LIGHT_BLUISH_GRAY', 8, 7, -4, 0);
+  // Front Trans-Yellow Headlights (x = +8, z = -5 and z = 0, y = 11..12)
+  b.place('plate_1x1', 'TRANS_YELLOW', 8, 11, -5, 0);
+  b.place('plate_1x1', 'TRANS_YELLOW', 8, 11,  0, 0);
+  b.place('tile_grille','DARK_BLUISH_GRAY', 8, 11, -3, 0);
+
+  // Step 7: Reddish Brown Cargo Floor, Cab Seats & Steering Wheel (Official p.53-58)
+  b.beginStep(2, '紅棕木紋貨艙地板與雙座駕駛艙方向盤內裝',
+    '在貨艙內部鋪設紅棕 (Reddish Brown) 光滑木紋地板與隔板，並於前方駕駛艙裝設紅棕座椅靠背與方向盤總成。');
+  // Reddish brown cargo bay smooth floor tiles (x = -7..+1, z = -4..0, y = 11)
+  b.place('tile_2x4', 'REDDISH_BROWN', -7, 11, -4, 0);
+  b.place('tile_2x4', 'REDDISH_BROWN', -5, 11, -4, 0);
+  b.place('tile_1x4', 'LIGHT_BLUISH_GRAY', -3, 11, -4, 0);
+  b.place('tile_2x4', 'REDDISH_BROWN', -2, 11, -4, 0);
+  b.place('tile_1x4', 'REDDISH_BROWN',  0, 11, -4, 0);
+  // Cab interior seats & steering wheel (x = +2..+5, z = -4..0, y = 11)
+  b.place('brick_1x4', 'REDDISH_BROWN', 2, 11, -4, 0);
+  b.place('tile_2x2',  'REDDISH_BROWN', 3, 11, -4, 0);
+  b.place('tile_2x2',  'REDDISH_BROWN', 3, 11, -2, 0);
+  b.place('steering_wheel', 'LIGHT_BLUISH_GRAY', 4, 11, -4, 0);
+  b.place('plate_1x2', 'TAN', 5, 11, -4, 0);
+  b.place('plate_1x2', 'TAN', 5, 11, -2, 0);
+  // Lower tan cab door sills (2 plates high: y = 11..13, leaving y = 13 clear for 6-wide windshield!)
+  b.place('plate_1x4', 'TAN', 2, 11, -5, 1);
+  b.place('plate_1x4', 'TAN', 2, 11,  0, 1);
+  b.place('plate_1x4', 'TAN', 2, 12, -5, 1);
+  b.place('plate_1x4', 'TAN', 2, 12,  0, 1);
+
+  // Step 8: Tan Sculpted Hood, Black Center Hood Stripe & Side Wing Mirrors (Official p.59-64, p.74)
+  b.beginStep(2, '沙漠米流線引擎蓋、曜石黑中央飾條與雙側後視鏡',
+    '以弧形斜面磚塑造沙漠米車頭引擎蓋與黑色中央賽車條紋，並於 A 柱兩側裝設黑色後視鏡。');
+  // Hood base plates (x = +6..+8, y = 11..12)
+  b.place('plate_2x2', 'TAN',   6, 11, -5, 0);
+  b.place('plate_2x2', 'BLACK', 6, 11, -3, 0);
+  b.place('plate_2x2', 'TAN',   6, 11, -1, 0);
+  // Sculpted curved hood top (y = 12..14)
+  b.place('curved_slope_2x2', 'TAN',   6, 12, -5, 1);
+  b.place('curved_slope_2x2', 'BLACK', 6, 12, -3, 1);
+  b.place('curved_slope_2x2', 'TAN',   6, 12, -1, 1);
+  // Hood nose bevels & headlight caps (x = +8, y = 12)
+  b.place('plate_1x1', 'TAN',   8, 12, -5, 0);
+  b.place('tile_1x2',  'BLACK', 8, 12, -3, 0);
+  b.place('plate_1x1', 'TAN',   8, 12,  0, 0);
+  b.place('plate_1x1', 'TAN',   8, 11, -4, 0);
+  b.place('plate_1x1', 'TAN',   8, 11, -1, 0);
+  // Cowl base under windshield (x = +5, y = 12)
+  b.place('plate_1x4', 'TAN', 5, 12, -4, 0);
+  // Side Wing Mirrors mounted on cab sides (x = +5, z = -6 & z = +1, y = 13)
+  b.place('brick_1x1', 'BLACK', 5, 13, -6, 0);
+  b.place('brick_1x1', 'BLACK', 5, 13,  1, 0);
+
+  // Step 9: Opening Black Rear Double Doors & Compass Rear Side Panels (Official p.56-62)
+  b.beginStep(2, '對開式曜石黑貨艙尾門與探險指南針後側牆板',
+    '安裝車尾左右對開式黑色貨艙尾門，並在貨艙後段兩側裝上印有亮橘探險指南針徽章的黑/米雙色側牆板。');
+  // Opening Rear Double Doors (x = -8, z = -5..-2 & z = -2..+1, y = 11..20)
+  b.place('van_rear_door', 'BLACK', -8, 11, -5, 0);
+  b.place('van_rear_door', 'BLACK', -8, 11, -2, 0);
+  // Rear Side Compass Panels (x = -7..-3, z = -5 & z = 0, y = 11..20)
+  b.place('van_panel_compass', 'BLACK', -7, 11, -5, 0);
+  b.place('van_panel_compass', 'BLACK', -7, 11,  0, 0);
+
+  // --------------------------------------------------------------------------
+  // BAG 3 — SLIDING DOOR, ROOF DECK, WINDSHIELD, CAB ROOF, BIKE RACK & CRATE
+  // --------------------------------------------------------------------------
+
+  // Step 10: Trail Map Sliding Side Panels & Cab Bulkhead Wall (Official p.62-68)
+  b.beginStep(3, '登山路線圖側開滑門牆板與駕駛艙隔板結構',
+    '安裝印有虛線登山路線圖的沙漠米側開滑門牆板，並立起駕駛艙後方 B 柱與深藍灰隔牆，完成車廂主體結構。');
+  // Trail Map Side Panels / Sliding Door (x = -3..+1, z = -5 & z = 0, y = 11..20)
+  b.place('van_panel_map', 'TAN', -3, 11, -5, 0);
+  b.place('van_panel_map', 'TAN', -3, 11,  0, 0);
+  // B-Pillar Tan Columns (x = +1, z = -5 & z = 0, y = 11..20)
+  b.place('brick_1x1x2', 'TAN', 1, 11, -5, 0);
+  b.place('brick_1x1x2', 'TAN', 1, 11,  0, 0);
+  b.place('brick_1x1',   'TAN', 1, 17, -5, 0);
+  b.place('brick_1x1',   'TAN', 1, 17,  0, 0);
+  // Cab-to-Cargo Divider Bulkhead Wall (x = +1, z = -4..0, y = 11..20)
+  b.place('brick_1x4', 'LIGHT_BLUISH_GRAY', 1, 11, -4, 0);
+  b.place('brick_1x4', 'LIGHT_BLUISH_GRAY', 1, 14, -4, 0);
+  b.place('brick_1x4', 'REDDISH_BROWN',     1, 17, -4, 0);
+
+  // Step 11: Upper Orange Roofline Trim, 6x10 Black Roof Deck & Roof Vents (Official p.68-73)
+  b.beginStep(3, '車頂亮橘飾條、6×10 曜石黑顆粒車頂與雙銀灰散熱口',
+    '沿貨艙頂緣鋪設第二道亮橘色環繞飾條與高位煞車燈，覆蓋 6×10 曜石黑大薄板車頂並裝上兩組銀灰散熱格柵光磚。');
+  // Upper Orange Roofline Ring at y = 20 (x = -8..+2) + rear third brake light
+  b.place('plate_1x8', 'ORANGE',    -7, 20, -5, 1);
+  b.place('plate_1x8', 'ORANGE',    -7, 20,  0, 1);
+  b.place('plate_1x1', 'ORANGE',     1, 20, -5, 0);
+  b.place('plate_1x1', 'ORANGE',     1, 20,  0, 0);
+  b.place('plate_1x1', 'ORANGE',    -8, 20, -5, 0);
+  b.place('plate_1x4', 'TRANS_RED', -8, 20, -4, 0);
+  b.place('plate_1x1', 'ORANGE',    -8, 20,  0, 0);
+  b.place('plate_1x4', 'ORANGE',     1, 20, -4, 0);
+  // 6x10 Black Roof Deck (x = -8..+2, z = -5..+1, y = 21)
+  b.place('plate_6x10', 'BLACK', -8, 21, -5, 1);
+  // Twin Light Bluish Gray Roof Grille Vents (y = 22)
+  b.place('tile_grille', 'LIGHT_BLUISH_GRAY', -6, 22, -3, 0);
+  b.place('tile_grille', 'LIGHT_BLUISH_GRAY', -1, 22, -3, 0);
+
+  // Step 12: 6-Wide Curved Clear Windshield & Compass Curved Cab Roof (Official p.75-79)
+  b.beginStep(3, '6 格寬曲面透明擋風玻璃與指南針弧形駕駛艙車頂',
+    '裝上 3×6×2 曲面透明前擋風玻璃，並扣上印有巨幅亮橘指南針徽章的沙漠米弧形駕駛艙車頂蓋，完成車體外觀。');
+  // 6-Wide Curved Clear Windshield (x = +3..+6, z = -5..+1, y = 13..19)
+  b.place('van_windshield_6x3', 'TRANS_CLEAR', 3, 13, -5, 0);
+  // Curved Tan Cab Roof with Compass Emblem (x = +2..+6, z = -5..+1, y = 19..24)
+  b.place('van_cab_roof', 'TAN', 2, 19, -5, 0);
+  // Cab roof rear filler strip connecting to cargo deck (x = +2, z = -5..+1, y = 18..19)
+  b.place('plate_1x6', 'TAN', 2, 18, -5, 0);
+
+  // Step 13: Fold-Down Rear Dual-Bike Rack & Removable Cargo Tool Crate (Official p.80-86)
+  b.beginStep(3, '車尾可收折式雙車單車攜車架與可抽換貨艙維修工具箱',
+    '於車尾拖車鉤座加裝可上下收折的銀灰雙車單車攜車架（含中央紅色反光片），並完成可滑入貨艙的灰/橘/黑維修工具箱！');
+  // Fold-down Rear Bike Rack mounted to rear hitch at x = -8..-11, z = -4..0, y = 8..16
+  b.place('plate_1x2_handle', 'DARK_BLUISH_GRAY',  -9,  9, -3, 0);
+  b.place('plate_1x2',        'LIGHT_BLUISH_GRAY', -10, 9, -3, 0);
+  b.place('brick_1x2',        'LIGHT_BLUISH_GRAY', -10, 10, -3, 0);
+  b.place('brick_1x2',        'LIGHT_BLUISH_GRAY', -10, 13, -3, 0);
+  // Horizontal bike carrier crossbar with dual bike frame cradle clips & red reflector
+  b.place('plate_1x4',        'LIGHT_BLUISH_GRAY', -10, 16, -4, 0);
+  b.place('plate_1x2_clip',   'DARK_BLUISH_GRAY',  -11, 16, -5, 0);
+  b.place('plate_1x2_clip',   'DARK_BLUISH_GRAY',  -11, 16, -1, 0);
+  b.place('round_plate_1x1',  'TRANS_RED',         -11, 16, -3, 0);
+  // Removable Cargo Tool Crate (Light Bluish Gray + Orange base + Black lid, Official p.84)
+  // Placed neatly behind rear doors on ground y = 0 at (x = -12..-9, z = +1..+5) so cargo loading story is clear!
+  b.place('plate_3x3',       'ORANGE',            -12, 0, 1, 0);
+  b.place('plate_1x3',       'ORANGE',            -12, 0, 4, 1);
+  b.place('tool_crate_3x4',  'LIGHT_BLUISH_GRAY', -12, 1, 1, 0);
+  b.place('plate_2x4',       'BLACK',             -12, 6, 1, 0);
+  b.place('plate_1x4',       'BLACK',             -10, 6, 1, 0);
+  // Water bottle (Trans-Light Blue) standing beside crate
+  b.place('round_plate_1x1', 'TRANS_LIGHT_BLUE', -10, 7, 2, 0);
+  b.place('round_brick_1x1', 'TRANS_LIGHT_BLUE', -10, 8, 2, 0);
+
+  return b.finalize();
+}
+
+// ============================================================================
+// GENERATE ALL 14 SETS + VALIDATE + WRITE JSON, LDRAW (.ldr), CSV & MD MANUALS
 // ============================================================================
 const ALL_SETS = [
   buildSetNanjing(),
@@ -4478,7 +4784,8 @@ const ALL_SETS = [
   buildSetDJISkyCity(),
   buildSetRoadBike(),
   buildSetDucatiMX(),
-  buildSetFrieren()
+  buildSetFrieren(),
+  buildSetMtbVan60512()
 ];
 
 // Verify zero overlaps on orthogonal bricks across all sets
@@ -4529,7 +4836,8 @@ const filePrefix = {
   set10_dji_sky_city:      'SET10_21044_DJI_SKY_CITY',
   set11_road_bike:         'SET11_11380_ROAD_BIKE',
   set12_ducati_mx:         'SET12_42238_DUCATI_MX',
-  set13_frieren_21592:     'SET13_21592_FRIEREN'
+  set13_frieren_21592:     'SET13_21592_FRIEREN',
+  set14_mtb_van_60512:     'SET14_60512_MTB_VAN'
 };
 
 for (const set of ALL_SETS) {
