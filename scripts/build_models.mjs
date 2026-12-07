@@ -3433,16 +3433,15 @@ function buildSetRoadBike() {
   const SP_TOP = [-13.4, 44.3, 0];
   b.tileSpan3D('aero_tube_4',   'BLACK', [SC[0] - 0.1, SC[1] + 0.4, 0], SP_TOP, 0, 4);
   b.tileSpan3D('aero_tile_1x4', 'BLACK', [SC[0] - 0.75, SC[1] + 0.3, 0], [SP_TOP[0] - 0.62, SP_TOP[1] - 0.1, 0], 0, 3);
-  // Removable Trans-Red Rear Tail Light at Y ~ 40.4
-  b.place3D('aero_plate_1x3', 'DARK_BLUISH_GRAY', -13.1, 40.5, 0, 0, 0, 107, 1.8);
-  b.place3D('aero_tile_1x2',  'TRANS_RED',        -13.95, 40.35, 0, 0, 0, 107, 2.2);
-  b.place3D('aero_tile_1x2',  'TRANS_RED',        -14.15, 40.30, 0, 90, 0, 107, 2.0);
+  // Removable Trans-Red Rear Tail Light solidly mounted directly onto the rear face of the seatpost at Y ~ 40.3 (0 gap!)
+  b.placeBeam3D('aero_plate_1x3', 'DARK_BLUISH_GRAY', [-12.20, 40.45, 0], [-13.42, 40.10, 0], 0, true);
+  b.place3D('aero_tile_1x2',  'TRANS_RED',        -13.45, 40.10, 0, 0, 0, 107, 2.2);
+  b.place3D('aero_tile_1x2',  'TRANS_RED',        -13.62, 40.05, 0, 90, 0, 107, 2.0);
   addInternalPins(SC, SP_TOP, 20, 'BLACK');
 
   b.beginStep(4, '依說明書 p.99–103 組裝樂高曲棍球桿座弓與分件積木競速坐墊', '完全對照官方說明書第 99–103 頁（步驟 163–173）：以 3×3 深灰底板、左右弧形翼片、雙片 2×2 四分之一圓光磚、中央 1×6 鼻端脊磚與兩支黑色樂高曲棍球桿（93554）組成中空座弓，透過紅色 2L 十字軸插入破風座管！');
-  b.place3D('aero_plate_1x3', 'DARK_BLUISH_GRAY', SP_TOP[0] + 0.1, SP_TOP[1] + 0.25, 0, 0, 0, 4, 2.4);
-  // Brick-built LEGO #11380 Saddle (Steps 163-173, p.99-103) plugged cleanly onto SP_TOP via Red 2L axle!
-  b.place3D('saddle_shell', 'BLACK', -11.4, 45.95, 0, 0, 0, 1.5);
+  // Brick-built LEGO #11380 Saddle (Steps 163-173, p.99-103) — clamp block coaxial with SP_TOP (-13.4, 44.3)!
+  b.place3D('saddle_shell', 'BLACK', -11.85, 45.55, 0, 0, 0, 1.5);
 
   // ==========================================================================
   // BAG 5: Bottom Bracket, 64T Chainring, Thick Aero Cranks & Clipless SPD-SL Pedals (p226/p227)

@@ -1318,33 +1318,41 @@ export class LegoEngine {
       group.add(noseSlope);
 
       // --- Step 172 (p.102): Black Technic Clamp + Red 2L Axle + TWO BLACK LEGO HOCKEY STICKS as Saddle Rails! ---
-      // Central Technic seatpost clamp connectors underneath rear-center (-1.85)
-      const clampBlock = new THREE.Mesh(this._getBoxGeo(1.75, 0.96, 1.35), mat);
-      clampBlock.position.set(-1.85, -0.92, 0);
+      // Central Technic seatpost clamp connectors underneath rear-center (local x=-1.55, y=-0.82) — coaxial with SP_TOP!
+      const clampBlock = new THREE.Mesh(this._getBoxGeo(1.45, 0.86, 1.48), mat);
+      clampBlock.position.set(-1.55, -0.82, 0);
       clampBlock.castShadow = true;
       this._addSubtleEdges(clampBlock, clampBlock.geometry, false);
       group.add(clampBlock);
 
-      // Exposed Red 2L Technic axle plug descending into seatpost (Step 172-3 & 173!)
+      // Twin side Technic pin barrels on clampBlock receiving the hockey stick shafts (Step 172-2)
+      for (const rz of [-0.56, 0.56]) {
+        const barrelGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.92, 14);
+        barrelGeo.rotateZ(Math.PI / 2);
+        const barrel = new THREE.Mesh(barrelGeo, mat);
+        barrel.position.set(-1.45, -0.82, rz);
+        group.add(barrel);
+      }
+
+      // Red 2L Technic axle descending along 73° seatpost axis directly into SP_TOP (Step 172-3 & 173!)
       const redAxle = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.95, 8), redMat);
-      redAxle.position.set(-1.85, -1.65, 0);
-      redAxle.rotation.z = -0.28;
+      redAxle.position.set(-1.48, -1.42, 0);
+      redAxle.rotation.z = 0.28;
       group.add(redAxle);
 
-      // 2x Black LEGO Minifigure Hockey Sticks (93554) forming the iconic rails (straight shaft + angled hockey blade into nose!)
+      // 2x Black LEGO Minifigure Hockey Sticks (93554): rear shaft plugged directly INTO clampBlock (-1.45, -0.82),
+      // front angled blade bending UP directly INTO the underside of the LBG 1x5 nose spine (+2.85, -0.18)!
       for (const rz of [-0.56, 0.56]) {
-        // Straight hockey stick shaft extending forward from clamp (-1.85) to front bend (+2.35)
-        const shaftGeo = new THREE.CylinderGeometry(0.11, 0.11, 4.35, 10);
+        const shaftGeo = new THREE.CylinderGeometry(0.11, 0.11, 3.65, 10);
         shaftGeo.rotateZ(Math.PI / 2);
         const shaft = new THREE.Mesh(shaftGeo, mat);
-        shaft.position.set(0.30, -1.06, rz);
+        shaft.position.set(0.35, -0.82, rz);
         shaft.castShadow = true;
         group.add(shaft);
 
-        // Angled hockey stick blade curving UP into the underside of the saddle nose (+2.45 -> +3.35)!
-        const blade = new THREE.Mesh(this._getBoxGeo(1.18, 0.16, 0.22), mat);
-        blade.position.set(2.82, -0.58, rz);
-        blade.rotation.z = 0.82;
+        const blade = new THREE.Mesh(this._getBoxGeo(0.98, 0.16, 0.22), mat);
+        blade.position.set(2.50, -0.50, rz);
+        blade.rotation.z = 0.72;
         blade.castShadow = true;
         group.add(blade);
       }
