@@ -165,6 +165,9 @@ export const PARTS = {
   aero_lug_3stud:      { partId: '77850r',  name: 'Plate Special 1 x 3 Rounded (3 Open Studs)', zh: '1×3 圓端三孔強化耳片 (77850)',   w: 3,  d: 1,  h: 1,  shape: 'aero_lug_3stud', studs: false, centerOrigin: true },
   sti_brake_lever:     { partId: '6535447', name: 'Slope Wedge Dual-Control Brake/Shift Blade', zh: '公路車雙控變速煞車撥片',         w: 2,  d: 1,  h: 10, shape: 'sti_lever',     studs: false, centerOrigin: true },
   saddle_shell:        { partId: '79756s',  name: 'Sculpted Racing Saddle Top Shell',         zh: '流線競速公路車坐墊殼體',           w: 11, d: 4,  h: 2,  shape: 'saddle_shell',  studs: false, centerOrigin: true },
+  jockey_pulley:       { partId: '3647',    name: 'Technic Gear 8T Rear Derailleur Pulley',   zh: '後變速器張力導輪齒輪 (3647)',      w: 2,  d: 1,  h: 4,  shape: 'jockey_pulley', studs: false, centerOrigin: true },
+  spd_pedal:           { partId: '6535449', name: 'Clipless SPD-SL Aero Road Pedal',          zh: '公路車低風阻 SPD-SL 競速卡踏',     w: 3,  d: 2,  h: 1,  shape: 'spd_pedal',     studs: false, centerOrigin: true },
+  brake_cable:         { partId: '75c12',   name: 'Hose Rigid 3mm Hydraulic Brake Line',      zh: '油壓碟煞與變速內走線導管',         w: 5,  d: 4,  h: 4,  shape: 'brake_cable',   studs: false, centerOrigin: true },
 
   // LEGO Technic #42238 Ducati Desmo450 MX Factory Motorcycle Elements (Verified from Manual 6661837.pdf & Studio 2.0 CAD)
   mx_tyre_knobby:      { partId: '6584943', name: 'Tyre 107 x 18 Off-Road Knobby MX',         zh: '越野巧克力塊狀重機外胎 (6584943)', w: 14, d: 2,  h: 34, shape: 'mx_tyre',       studs: false, centerOrigin: true },

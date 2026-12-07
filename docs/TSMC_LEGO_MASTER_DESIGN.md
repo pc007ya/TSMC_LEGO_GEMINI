@@ -14,13 +14,13 @@
 | **#21042** | 臺中綠美圖 UCS 典藏版 | 76 × 52 | **13855** | 28 | 6 包 / 17 步 | [MD](./SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY_MANUAL.md) · [CSV](./SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY_BOM.csv) · [LDR](./SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY.ldr) |
 | **#21043** | 臺中市政府・臺灣大道市政大樓 UCS 典藏版 | 76 × 48 | **8338** | 67 | 6 包 / 16 步 | [MD](./SET09_21043_TAICHUNG_CITY_HALL_MANUAL.md) · [CSV](./SET09_21043_TAICHUNG_CITY_HALL_BOM.csv) · [LDR](./SET09_21043_TAICHUNG_CITY_HALL.ldr) |
 | **#21044** | 大疆天空之城 DJI Sky City (MOC-244414 1:800 精準還原版) | 30 × 22 | **3481** | 83 | 6 包 / 13 步 | [MD](./SET10_21044_DJI_SKY_CITY_MANUAL.md) · [CSV](./SET10_21044_DJI_SKY_CITY_BOM.csv) · [LDR](./SET10_21044_DJI_SKY_CITY.ldr) |
-| **#11380** | LEGO Icons 公路車 (Road Bike) | 76 × 24 | **1015** | 39 | 8 包 / 24 步 | [MD](./SET11_11380_ROAD_BIKE_MANUAL.md) · [CSV](./SET11_11380_ROAD_BIKE_BOM.csv) · [LDR](./SET11_11380_ROAD_BIKE.ldr) |
+| **#11380** | LEGO Icons 公路車 (Road Bike) | 76 × 24 | **1015** | 42 | 8 包 / 24 步 | [MD](./SET11_11380_ROAD_BIKE_MANUAL.md) · [CSV](./SET11_11380_ROAD_BIKE_BOM.csv) · [LDR](./SET11_11380_ROAD_BIKE.ldr) |
 | **#42238** | Ducati Desmo450 MX Factory 摩托車 | 39 × 14 | **457** | 46 | 3 包 / 18 步 | [MD](./SET12_42238_DUCATI_MX_MANUAL.md) · [CSV](./SET12_42238_DUCATI_MX_BOM.csv) · [LDR](./SET12_42238_DUCATI_MX.ldr) |
 | **#21592** | 掘作のフリーレン (Minecraft #21592 改組) | 18 × 10 | **272** | 79 | 3 包 / 18 步 | [MD](./SET13_21592_FRIEREN_MANUAL.md) · [CSV](./SET13_21592_FRIEREN_BOM.csv) · [LDR](./SET13_21592_FRIEREN.ldr) |
 | **#60512** | LEGO City #60512 — 登山車運輸車大冒險 | 22 × 14 | **157** | 87 | 3 包 / 13 步 | [MD](./SET14_60512_MTB_VAN_MANUAL.md) · [CSV](./SET14_60512_MTB_VAN_BOM.csv) · [LDR](./SET14_60512_MTB_VAN.ldr) |
 
 - **全系列 14 組合計總零件數**：**49289 PCS**
-- **全系列不重複 (料號 × 顏色) 總數**：**472 項**
+- **全系列不重複 (料號 × 顏色) 總數**：**475 項**
 
 ## 全系列 14 組合併採購 BOM
 
@@ -39,7 +39,7 @@
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 純白 (White) | #1 | **834** |
 | `2412b` | 垂直格柵核心筒組件 (2412b) | Tile 1 x 2 Grille (Vertical Core SNOT) | 淺藍灰 (Light Bluish Gray) | #194 | **788** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 深松綠 (Dark Green) | #141 | **680** |
-| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 曜石黑 (Black) | #26 | **667** |
+| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 曜石黑 (Black) | #26 | **671** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 沙漠米 (Tan) | #5 | **644** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 透亮水藍 (Trans-Light Blue) | #42 | **618** |
 | `3023` | 1×2 薄板 | Plate 1 x 2 | 透深寶藍 (Trans-Dark Blue) | #33 | **555** |
@@ -106,8 +106,8 @@
 | `3005` | 1×1 柱磚 | Brick 1 x 1 | 淺藍灰 (Light Bluish Gray) | #194 | **41** |
 | `30374` | 4L 管線圓桿 | Bar 4L (MEP Pipe) | 金屬銀 (Flat Silver) | #315 | **41** |
 | `77850` | 1×3 圓端流線連接板 (77850) | Plate Special 1 x 3 Rounded Open Studs | 台積紅 (Bright Red) | #21 | **39** |
-| `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 曜石黑 (Black) | #26 | **38** |
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 淺藍灰 (Light Bluish Gray) | #194 | **38** |
+| `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 曜石黑 (Black) | #26 | **37** |
 | `4073` | 1×1 圓薄片 | Plate, Round 1 x 1 | 沙漠米 (Tan) | #5 | **36** |
 | `3062b` | 1×1 圓柱磚 | Brick, Round 1 x 1 | 金屬銀 (Flat Silver) | #315 | **35** |
 | `6636` | 1×6 長條光磚 | Tile 1 x 6 | 深藍灰 (Dark Bluish Gray) | #199 | **35** |
@@ -115,10 +115,10 @@
 | `3069b` | 1×2 光磚 | Tile 1 x 2 | 深藍灰 (Dark Bluish Gray) | #199 | **33** |
 | `3705` | 4L 科技十字軸 (3705) | Technic Axle 4L | 曜石黑 (Black) | #26 | **33** |
 | `87079` | 2×4 平面光磚 | Tile 2 x 4 | 純白 (White) | #1 | **33** |
+| `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 曜石黑 (Black) | #26 | **32** |
 | `3035` | 4×8 薄板 | Plate 4 x 8 | 曜石黑 (Black) | #26 | **32** |
 | `3035` | 4×8 薄板 | Plate 4 x 8 | 沙漠米 (Tan) | #5 | **31** |
 | `3710` | 1×4 薄板 | Plate 1 x 4 | 純白 (White) | #1 | **31** |
-| `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 曜石黑 (Black) | #26 | **30** |
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 深藍灰 (Dark Bluish Gray) | #199 | **29** |
 | `3010` | 1×4 牆磚 | Brick 1 x 4 | 透亮水藍 (Trans-Light Blue) | #42 | **28** |
 | `2431` | 1×4 光磚 | Tile 1 x 4 | 純白 (White) | #1 | **27** |
@@ -181,7 +181,6 @@
 | `3623` | 1×3 薄板 | Plate 1 x 3 | 沙漠米 (Tan) | #5 | **11** |
 | `87079` | 2×4 平面光磚 | Tile 2 x 4 | 深棕 (Dark Brown) | #308 | **11** |
 | `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 台積紅 (Bright Red) | #21 | **10** |
-| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 淺藍灰 (Light Bluish Gray) | #194 | **10** |
 | `3010` | 1×4 牆磚 | Brick 1 x 4 | 沙藍色 (Sand Blue) | #135 | **10** |
 | `3020` | 2×4 薄板 | Plate 2 x 4 | 純白 (White) | #1 | **10** |
 | `30374` | 4L 管線圓桿 | Bar 4L (MEP Pipe) | 珍珠金 (Pearl Gold) | #297 | **10** |
@@ -189,12 +188,12 @@
 | `3245c` | 1×2×2 高牆柱磚 | Brick 1 x 2 x 2 | 曜石黑 (Black) | #26 | **10** |
 | `32523` | 1×3 科技厚連桿 | Technic Liftarm Thick 1 x 3 | 曜石黑 (Black) | #26 | **10** |
 | `63864` | 1×3 光磚 | Tile 1 x 3 | 純白 (White) | #1 | **10** |
-| `77850` | 1×3 圓端流線連接板 (77850) | Plate Special 1 x 3 Rounded Open Studs | 深藍灰 (Dark Bluish Gray) | #199 | **10** |
 | `85984` | 1×2 斜面修飾磚 | Slope 30° 1 x 2 x 2/3 | 純白 (White) | #1 | **10** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 亮橘 (Orange) | #25 | **9** |
 | `3035` | 4×8 薄板 | Plate 4 x 8 | 鮮綠 (Bright Green) | #37 | **9** |
 | `3036` | 6×8 薄板 | Plate 6 x 8 | 深藍灰 (Dark Bluish Gray) | #199 | **9** |
 | `87079` | 2×4 平面光磚 | Tile 2 x 4 | 金屬銀 (Flat Silver) | #315 | **9** |
+| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 淺藍灰 (Light Bluish Gray) | #194 | **8** |
 | `3004v` | 1×2 V型斜撐柱 | Support V-Pillar 1 x 2 | 純白 (White) | #1 | **8** |
 | `3005` | 1×1 柱磚 | Brick 1 x 1 | 寶藍 (Bright Blue) | #23 | **8** |
 | `3005` | 1×1 柱磚 | Brick 1 x 1 | 深米棕 (Dark Tan) | #138 | **8** |
@@ -247,6 +246,7 @@
 | `3069ba` | 1×2 車架平滑飾板 (3069b) | Tile 1 x 2 Smooth Frame Cladding | 深藍灰 (Dark Bluish Gray) | #199 | **5** |
 | `3710` | 1×4 薄板 | Plate 1 x 4 | 沙漠米 (Tan) | #5 | **5** |
 | `4589b` | 1×1 錐形排氣管 | Cone 1 x 1 | 深藍灰 (Dark Bluish Gray) | #199 | **5** |
+| `77850` | 1×3 圓端流線連接板 (77850) | Plate Special 1 x 3 Rounded Open Studs | 深藍灰 (Dark Bluish Gray) | #199 | **5** |
 | `92438` | 8×16 基礎薄板 | Plate 8 x 16 | 純白 (White) | #1 | **5** |
 | `26603` | 2×3 平面光磚 | Tile 2 x 3 | 純白 (White) | #1 | **4** |
 | `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 金屬銀 (Flat Silver) | #315 | **4** |
@@ -277,7 +277,6 @@
 | `58090` | 30.4×14 越野塊狀粗輪胎 (4619323) | Tyre 30.4 x 14 VR Off-Road Knobby | 霧黑橡膠 (Rubber Black) | #256 | **4** |
 | `63864` | 1×3 光磚 | Tile 1 x 3 | 深米棕 (Dark Tan) | #138 | **4** |
 | `63868` | 1×2 端面水平C型夾板 (63868) | Plate Special 1 x 2 with Horizontal Clip | 深藍灰 (Dark Bluish Gray) | #199 | **4** |
-| `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 深藍灰 (Dark Bluish Gray) | #199 | **4** |
 | `91405` | 16×16 基礎薄板 | Plate 16 x 16 | 深棕 (Dark Brown) | #308 | **4** |
 | `15573` | 1×2 單點置中跳板 (15573) | Plate Special 1 x 2 with 1 Stud | 純白 (White) | #1 | **3** |
 | `2431` | 1×4 光磚 | Tile 1 x 4 | 深藍灰 (Dark Bluish Gray) | #199 | **3** |
@@ -297,7 +296,6 @@
 | `3068b` | 2×2 平面光磚 | Tile 2 x 2 | 深藍灰 (Dark Bluish Gray) | #199 | **3** |
 | `3069b` | 1×2 光磚 | Tile 1 x 2 | 寶藍 (Bright Blue) | #23 | **3** |
 | `3069b` | 1×2 光磚 | Tile 1 x 2 | 珍珠金 (Pearl Gold) | #297 | **3** |
-| `3069ba` | 1×2 車架平滑飾板 (3069b) | Tile 1 x 2 Smooth Frame Cladding | 曜石黑 (Black) | #26 | **3** |
 | `32123` | 1/2 科技半軸套 (32123) | Technic Bush 1/2 Smooth | 深粉紅 (Dark Pink) | #47 | **3** |
 | `32316` | 1×5 科技厚連桿 | Technic Liftarm Thick 1 x 5 | 台積紅 (Bright Red) | #21 | **3** |
 | `3623` | 1×3 薄板 | Plate 1 x 3 | 深藍灰 (Dark Bluish Gray) | #199 | **3** |
@@ -355,6 +353,7 @@
 | `3623` | 1×3 薄板 | Plate 1 x 3 | 紅棕 (Reddish Brown) | #192 | **2** |
 | `3623` | 1×3 薄板 | Plate 1 x 3 | 亮橘 (Orange) | #25 | **2** |
 | `3626c` | 人偶微笑黃色頭部 (6288000) | Minifigure Head Smiling | 亮黃 (Bright Yellow) | #24 | **2** |
+| `3647` | 後變速器張力導輪齒輪 (3647) | Technic Gear 8T Rear Derailleur Pulley | 深藍灰 (Dark Bluish Gray) | #199 | **2** |
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 亮橘 (Orange) | #25 | **2** |
 | `3705` | 4L 科技十字軸 (3705) | Technic Axle 4L | 淺藍灰 (Light Bluish Gray) | #194 | **2** |
 | `3705` | 4L 科技十字軸 (3705) | Technic Axle 4L | 霧黑橡膠 (Rubber Black) | #256 | **2** |
@@ -380,6 +379,7 @@
 | `6468536` | 1×3×3 對開式貨艙尾門 (6468536) | Door 1 x 3 x 3 Van Rear Double Door | 曜石黑 (Black) | #26 | **2** |
 | `6535446` | 公路車彎把下把位彎管 | Bar Curved Drop Handlebar Bend | 曜石黑 (Black) | #26 | **2** |
 | `6535447` | 公路車雙控變速煞車撥片 | Slope Wedge Dual-Control Brake/Shift Blade | 淺藍灰 (Light Bluish Gray) | #194 | **2** |
+| `6535449` | 公路車低風阻 SPD-SL 競速卡踏 | Clipless SPD-SL Aero Road Pedal | 曜石黑 (Black) | #26 | **2** |
 | `6549413` | 高位越野流線土除護板 (6549413) | Technic Curved Tapered MX Fender Blade | 台積紅 (Bright Red) | #21 | **2** |
 | `6584943` | 越野巧克力塊狀重機外胎 (6584943) | Tyre 107 x 18 Off-Road Knobby MX | 霧黑橡膠 (Rubber Black) | #256 | **2** |
 | `6608410` | 珍珠金倒立式前叉避震管 (6608410) | Technic Shock Absorber Inverted Fork 14L | 珍珠金 (Pearl Gold) | #297 | **2** |
@@ -387,7 +387,9 @@
 | `6636d` | 1×6 光磚包覆展示架斜桿 | Tile-Clad Aero Stand Beam 1 x 6 | 曜石黑 (Black) | #26 | **2** |
 | `73230` | 1×1 十字軸孔方磚 (73230) | Brick Special 1 x 1 with Axle Hole | 純白 (White) | #1 | **2** |
 | `73825` | 1×1 轉 1×2 上折支架 (73825) | Bracket 1 x 1 - 1 x 2 Up | 淺肉色 (Light Nougat) | #78 | **2** |
+| `75c12` | 油壓碟煞與變速內走線導管 | Hose Rigid 3mm Hydraulic Brake Line | 曜石黑 (Black) | #26 | **2** |
 | `7970` | 241×12 公路車巨型橡膠外胎 (7970) | Tyre 241 x 12 Road Bike | 霧黑橡膠 (Rubber Black) | #256 | **2** |
+| `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 深藍灰 (Dark Bluish Gray) | #199 | **2** |
 | `11212` | 3×3 方型薄板 (11212) | Plate 3 x 3 | 亮橘 (Orange) | #25 | **1** |
 | `14417` | 1×2 球形關節公球 (14417) | Plate Special 1 x 2 with Middle Towball | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
 | `14418` | 1×2 球形關節母座 (14418) | Plate Special 1 x 2 with Towball Socket | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
@@ -443,6 +445,7 @@
 | `3068bpr01` | 2×2 立面印刷磚 (TSMC 晶圓標) | Tile 2 x 2 SNOT (TSMC Wafer Logo) | 純白 (White) | #1 | **1** |
 | `3069b` | 1×2 光磚 | Tile 1 x 2 | 深棕 (Dark Brown) | #308 | **1** |
 | `3069b` | 1×2 光磚 | Tile 1 x 2 | 紅棕 (Reddish Brown) | #192 | **1** |
+| `3069ba` | 1×2 車架平滑飾板 (3069b) | Tile 1 x 2 Smooth Frame Cladding | 曜石黑 (Black) | #26 | **1** |
 | `3069bpr02` | 1×2 立面印刷磚 (Jasm 標誌) | Tile 1 x 2 SNOT (Printed JASM) | 純白 (White) | #1 | **1** |
 | `32523` | 1×3 科技厚連桿 | Technic Liftarm Thick 1 x 3 | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
 | `32523` | 1×3 科技厚連桿 | Technic Liftarm Thick 1 x 3 | 台積紅 (Bright Red) | #21 | **1** |
@@ -478,7 +481,7 @@
 | `6310580` | 技師青綠紫條紋上衣與雙臂 (6310580) | Minifigure Torso Mechanic Teal Jacket | 湖水青綠 (Dark Turquoise) | #3 | **1** |
 | `6318582` | 222 DUCATI 車頭直式號碼牌 (69729) | Tile 2 x 6 Front Racing Number Plate #222 | 曜石黑 (Black) | #26 | **1** |
 | `63864` | 1×3 光磚 | Tile 1 x 3 | 台積紅 (Bright Red) | #21 | **1** |
-| `6473422` | 可拆卸運動水壺瓶身 (6473422) | Cylinder 3 x 3 Cycling Water Bottle | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
+| `6473422` | 可拆卸運動水壺瓶身 (6473422) | Cylinder 3 x 3 Cycling Water Bottle | 燻黑透玻 (Trans-Black) | #111 | **1** |
 | `6491486` | 技師棕色丸子頭造型髮件 (6491486) | Minifigure Hair Swept with Top Bun | 深棕 (Dark Brown) | #308 | **1** |
 | `6524692` | 上繞式排氣尾段消音筒 (6524692) | Technic Panel Fairing High-Mount Muffler | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
 | `65633` | 3×6×2 曲面透明前擋風玻璃 (6510175) | Windscreen 3 x 6 x 2 Curved | 透明晶白 (Trans-Clear) | #40 | **1** |
@@ -492,7 +495,7 @@
 | `6636` | 1×6 長條光磚 | Tile 1 x 6 | 台積紅 (Bright Red) | #21 | **1** |
 | `7161` | 20齒單向棘輪飛輪 (7161) | Technic Gear 20 Tooth Freewheel Ratchet | 深藍灰 (Dark Bluish Gray) | #199 | **1** |
 | `7861` | 64齒大型大盤齒輪 (7861) | Technic Gear 64 Tooth Spur Chainring | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
-| `79393` | 3×3 彎月弧形前變速導板 (79393) | Tile 3 x 3 Curved Macaroni (Derailleur) | 淺藍灰 (Light Bluish Gray) | #194 | **1** |
+| `79393` | 3×3 彎月弧形前變速導板 (79393) | Tile 3 x 3 Curved Macaroni (Derailleur) | 金屬銀 (Flat Silver) | #315 | **1** |
 | `79756s` | 流線競速公路車坐墊殼體 | Sculpted Racing Saddle Top Shell | 曜石黑 (Black) | #26 | **1** |
 | `87079` | 2×4 平面光磚 | Tile 2 x 4 | 台積紅 (Bright Red) | #21 | **1** |
 | `87079pr01` | 222 DUCATI 廠隊展示架銘牌 (87079) | Tile 2 x 4 SNOT (222 DUCATI Racing Plate) | 曜石黑 (Black) | #26 | **1** |

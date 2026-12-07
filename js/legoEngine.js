@@ -1193,33 +1193,39 @@ export class LegoEngine {
         group.add(hMesh);
       }
     } else if (part.shape === 'sti_lever') {
-      // Sculpted Light Bluish Gray Dual-Control STI Brake/Shift Wedge Paddle (exact match to p226!)
+      // Sculpted Light Bluish Gray Dual-Control STI Brake/Shift Ergonomic Curved Blade + inner shift paddle
       const bladeShape = new THREE.Shape();
-      bladeShape.moveTo(-0.55,  2.10);
-      bladeShape.lineTo( 0.65,  1.95);
-      bladeShape.lineTo( 1.05, -2.05);
-      bladeShape.lineTo( 0.15, -2.25);
-      bladeShape.lineTo(-0.45, -0.30);
+      bladeShape.moveTo(-0.48,  2.05);
+      bladeShape.lineTo( 0.56,  1.92);
+      bladeShape.quadraticCurveTo( 0.88, 0.20, 0.52, -2.10);
+      bladeShape.lineTo(-0.18, -2.22);
+      bladeShape.quadraticCurveTo( 0.08, -0.25, -0.48, 2.05);
       bladeShape.closePath();
-      const bladeGeo = new THREE.ExtrudeGeometry(bladeShape, { depth: 0.56, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 1 });
-      bladeGeo.translate(0, 0, -0.28);
+      const bladeGeo = new THREE.ExtrudeGeometry(bladeShape, { depth: 0.48, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 2 });
+      bladeGeo.translate(0, 0, -0.24);
       const blade = new THREE.Mesh(bladeGeo, mat);
       blade.castShadow = true;
       this._addSubtleEdges(blade, bladeGeo, false);
       group.add(blade);
+      // Secondary dark shift paddle tucked behind brake blade
+      const shiftGeo = this._getBoxGeo(0.28, 1.55, 0.22);
+      const shiftPaddle = new THREE.Mesh(shiftGeo, this._getMaterial('DARK_BLUISH_GRAY'));
+      shiftPaddle.position.set(-0.22, -0.25, 0);
+      shiftPaddle.rotation.z = -0.14;
+      group.add(shiftPaddle);
     } else if (part.shape === 'saddle_shell') {
-      // Razor-thin sculpted Black Racing Saddle Top Shell (wide rear wings tapering to narrow nose, matching p008 & p132!)
+      // Razor-thin sculpted Black Racing Saddle Top Shell + iconic twin curved metallic rails (hockey-stick style) & clamp!
       const topShape = new THREE.Shape();
-      topShape.moveTo(-5.4, -1.95);
-      topShape.quadraticCurveTo(-5.6, 0, -5.4, 1.95);
-      topShape.quadraticCurveTo(-2.4, 1.85, -0.4, 0.72);
-      topShape.lineTo(4.9, 0.44);
-      topShape.quadraticCurveTo(5.5, 0, 4.9, -0.44);
-      topShape.lineTo(-0.4, -0.72);
-      topShape.quadraticCurveTo(-2.4, -1.85, -5.4, -1.95);
+      topShape.moveTo(-5.2, -1.95);
+      topShape.quadraticCurveTo(-5.5, 0, -5.2, 1.95);
+      topShape.quadraticCurveTo(-2.3, 1.80, -0.3, 0.70);
+      topShape.lineTo(4.35, 0.42);
+      topShape.quadraticCurveTo(4.95, 0, 4.35, -0.42);
+      topShape.lineTo(-0.3, -0.70);
+      topShape.quadraticCurveTo(-2.3, -1.80, -5.2, -1.95);
       topShape.closePath();
 
-      const shellGeo = new THREE.ExtrudeGeometry(topShape, { depth: 0.46, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 2 });
+      const shellGeo = new THREE.ExtrudeGeometry(topShape, { depth: 0.42, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 2 });
       shellGeo.rotateX(-Math.PI / 2);
       const shell = new THREE.Mesh(shellGeo, mat);
       shell.castShadow = true;
@@ -1227,12 +1233,34 @@ export class LegoEngine {
       this._addSubtleEdges(shell, shellGeo, false);
       group.add(shell);
 
-      // Subtle upturned tail kick
-      const tailGeo = this._getBoxGeo(1.6, 0.22, 3.2);
+      // Subtle upturned aero tail kick
+      const tailGeo = this._getBoxGeo(1.5, 0.20, 3.1);
       const tail = new THREE.Mesh(tailGeo, mat);
-      tail.position.set(-4.5, 0.48, 0);
+      tail.position.set(-4.35, 0.44, 0);
       tail.rotation.z = -0.14;
       group.add(tail);
+
+      // Iconic twin metallic-silver curved tubular saddle rails (hockey-stick rail profile with visible air gap!)
+      const railMat = this._getMaterial('FLAT_SILVER');
+      const clampMat = this._getMaterial('DARK_BLUISH_GRAY');
+      for (const rz of [-0.62, 0.62]) {
+        const railCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-4.2, -0.02, rz * 1.35),
+          new THREE.Vector3(-3.3, -0.78, rz),
+          new THREE.Vector3(-1.4, -0.82, rz),
+          new THREE.Vector3( 1.4, -0.68, rz * 0.82),
+          new THREE.Vector3( 3.2, -0.02, rz * 0.42)
+        ]);
+        const railGeo = new THREE.TubeGeometry(railCurve, 20, 0.11, 10, false);
+        const railMesh = new THREE.Mesh(railGeo, railMat);
+        railMesh.castShadow = true;
+        group.add(railMesh);
+      }
+      // Micro-adjust seatpost rail clamp cradle
+      const clamp = new THREE.Mesh(this._getBoxGeo(1.55, 0.48, 1.56), clampMat);
+      clamp.position.set(-1.85, -0.86, 0);
+      clamp.castShadow = true;
+      group.add(clamp);
     } else if (part.shape === 'technic_pin') {
       const span = (b.len || part.w) * STUD - 0.06;
       const pinGeo = new THREE.CylinderGeometry(0.23, 0.23, Math.max(0.3, span), 12);
@@ -1901,7 +1929,7 @@ export class LegoEngine {
         group.add(cap);
       }
     } else if (part.shape === 'water_bottle') {
-      // LEGO 6473422 3x3 Cycling Bidon Water Bottle oriented along local +X
+      // LEGO 6473422 3x3 Cycling Bidon Water Bottle oriented along local +X — smoked translucent shell with visible Trans-Light Blue water core inside!
       const bodyGeo = new THREE.CylinderGeometry(1.32, 1.32, 3.15, 24);
       bodyGeo.rotateZ(Math.PI / 2);
       const bodyMesh = new THREE.Mesh(bodyGeo, mat);
@@ -1909,6 +1937,14 @@ export class LegoEngine {
       bodyMesh.castShadow = true;
       bodyMesh.receiveShadow = true;
       group.add(bodyMesh);
+
+      // Visible inner Trans-Light Blue water fill (72% full cycling bidon Easter egg from official #11380!)
+      const waterMat = this._getMaterial('TRANS_LIGHT_BLUE');
+      const waterGeo = new THREE.CylinderGeometry(1.06, 1.06, 2.25, 22);
+      waterGeo.rotateZ(Math.PI / 2);
+      const waterMesh = new THREE.Mesh(waterGeo, waterMat);
+      waterMesh.position.x = -0.75;
+      group.add(waterMesh);
 
       const neckGeo = new THREE.CylinderGeometry(1.08, 1.24, 0.65, 24);
       neckGeo.rotateZ(-Math.PI / 2);
@@ -1921,6 +1957,56 @@ export class LegoEngine {
       const shoulder = new THREE.Mesh(shoulderGeo, mat);
       shoulder.position.x = 1.95;
       group.add(shoulder);
+    } else if (part.shape === 'jockey_pulley') {
+      // Rear Derailleur Toothed Jockey Pulley Wheel (axis along Z, r=0.82)
+      const discGeo = new THREE.CylinderGeometry(0.72, 0.72, 0.34, 18);
+      discGeo.rotateX(Math.PI / 2);
+      const disc = new THREE.Mesh(discGeo, mat);
+      disc.castShadow = true;
+      group.add(disc);
+      const toothGeo = this._getBoxGeo(0.20, 0.24, 0.28);
+      for (let i = 0; i < 10; i++) {
+        const ang = (i / 10) * Math.PI * 2;
+        const tooth = new THREE.Mesh(toothGeo, mat);
+        tooth.position.set(Math.cos(ang) * 0.78, Math.sin(ang) * 0.78, 0);
+        tooth.rotation.z = ang + Math.PI / 2;
+        group.add(tooth);
+      }
+      const boltGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.54, 12);
+      boltGeo.rotateX(Math.PI / 2);
+      group.add(new THREE.Mesh(boltGeo, this._getMaterial('FLAT_SILVER')));
+    } else if (part.shape === 'spd_pedal') {
+      // Sleek Tapered Wedge Clipless SPD-SL Road Pedal with metallic silver cleat retention plate
+      const pShape = new THREE.Shape();
+      pShape.moveTo(-1.15, -0.82);
+      pShape.lineTo( 1.25, -0.44);
+      pShape.lineTo( 1.25,  0.44);
+      pShape.lineTo(-1.15,  0.82);
+      pShape.closePath();
+      const pGeo = new THREE.ExtrudeGeometry(pShape, { depth: 0.36, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 1 });
+      pGeo.rotateX(-Math.PI / 2);
+      pGeo.translate(0, -0.18, 0);
+      const pMesh = new THREE.Mesh(pGeo, mat);
+      pMesh.castShadow = true;
+      group.add(pMesh);
+      // Metallic silver SPD-SL cleat latch & wear plate on top
+      const cleat = new THREE.Mesh(this._getBoxGeo(1.10, 0.14, 0.88), this._getMaterial('FLAT_SILVER'));
+      cleat.position.set(-0.22, 0.22, 0);
+      group.add(cleat);
+    } else if (part.shape === 'brake_cable') {
+      // Smooth curved Black Hydraulic Brake/Shift Cable routing from STI hood underside inward into aero stem/head tube
+      const zDir = (b.z < 0) ? 1 : -1;
+      const cableCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3( 3.0,  1.1,  0.0),
+        new THREE.Vector3( 1.6, -0.5,  zDir * 1.6),
+        new THREE.Vector3(-0.6, -1.2,  zDir * 4.2),
+        new THREE.Vector3(-3.8, -1.0,  zDir * 6.2),
+        new THREE.Vector3(-6.2, -1.7,  zDir * 7.1)
+      ]);
+      const cableGeo = new THREE.TubeGeometry(cableCurve, 22, 0.12, 8, false);
+      const cableMesh = new THREE.Mesh(cableGeo, mat);
+      cableMesh.castShadow = true;
+      group.add(cableMesh);
     } else if (part.shape === 'bottle_cap') {
       // LEGO 3584 Domed Bottle Cap & Pull Nozzle along local +X
       const domeGeo = new THREE.SphereGeometry(1.28, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.52);
