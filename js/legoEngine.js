@@ -1214,53 +1214,140 @@ export class LegoEngine {
       shiftPaddle.rotation.z = -0.14;
       group.add(shiftPaddle);
     } else if (part.shape === 'saddle_shell') {
-      // Razor-thin sculpted Black Racing Saddle Top Shell + iconic twin curved metallic rails (hockey-stick style) & clamp!
-      const topShape = new THREE.Shape();
-      topShape.moveTo(-5.2, -1.95);
-      topShape.quadraticCurveTo(-5.5, 0, -5.2, 1.95);
-      topShape.quadraticCurveTo(-2.3, 1.80, -0.3, 0.70);
-      topShape.lineTo(4.35, 0.42);
-      topShape.quadraticCurveTo(4.95, 0, 4.35, -0.42);
-      topShape.lineTo(-0.3, -0.70);
-      topShape.quadraticCurveTo(-2.3, -1.80, -5.2, -1.95);
-      topShape.closePath();
+      // 100% Faithful Brick-Built LEGO Icons #11380 Saddle (Official Manual 6650287.pdf Pages 99-103, Steps 163-173!)
+      // Local +X = saddle nose (forward), -X = saddle tail (rear), Y = 0 is bottom of under-plate, saddle sits at SP_TOP
+      const dbgMat = this._getMaterial('DARK_BLUISH_GRAY');
+      const lbgMat = this._getMaterial('LIGHT_BLUISH_GRAY');
+      const redMat = this._getMaterial('RED');
+      const blueMat = this._getMaterial('BLUE');
 
-      const shellGeo = new THREE.ExtrudeGeometry(topShape, { depth: 0.42, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 2 });
-      shellGeo.rotateX(-Math.PI / 2);
-      const shell = new THREE.Mesh(shellGeo, mat);
-      shell.castShadow = true;
-      shell.receiveShadow = true;
-      this._addSubtleEdges(shell, shellGeo, false);
-      group.add(shell);
+      // --- Step 163-168 (p.99-100): Under-structure (1x5 LBG rounded spine + 3x3 DBG rear plate + 2x2 round wings) ---
+      const spineUnder = new THREE.Mesh(this._getBoxGeo(4.8, PLATE * 0.95, 0.96), lbgMat);
+      spineUnder.position.set(1.2, -0.18, 0);
+      spineUnder.castShadow = true;
+      this._addSubtleEdges(spineUnder, spineUnder.geometry, false);
+      group.add(spineUnder);
 
-      // Subtle upturned aero tail kick
-      const tailGeo = this._getBoxGeo(1.5, 0.20, 3.1);
-      const tail = new THREE.Mesh(tailGeo, mat);
-      tail.position.set(-4.35, 0.44, 0);
-      tail.rotation.z = -0.14;
-      group.add(tail);
+      const rearBase3x3 = new THREE.Mesh(this._getBoxGeo(2.96, PLATE * 0.95, 2.96), dbgMat);
+      rearBase3x3.position.set(-2.5, -0.18, 0);
+      rearBase3x3.castShadow = true;
+      this._addSubtleEdges(rearBase3x3, rearBase3x3.geometry, false);
+      group.add(rearBase3x3);
 
-      // Iconic twin metallic-silver curved tubular saddle rails (hockey-stick rail profile with visible air gap!)
-      const railMat = this._getMaterial('FLAT_SILVER');
-      const clampMat = this._getMaterial('DARK_BLUISH_GRAY');
-      for (const rz of [-0.62, 0.62]) {
-        const railCurve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(-4.2, -0.02, rz * 1.35),
-          new THREE.Vector3(-3.3, -0.78, rz),
-          new THREE.Vector3(-1.4, -0.82, rz),
-          new THREE.Vector3( 1.4, -0.68, rz * 0.82),
-          new THREE.Vector3( 3.2, -0.02, rz * 0.42)
-        ]);
-        const railGeo = new THREE.TubeGeometry(railCurve, 20, 0.11, 10, false);
-        const railMesh = new THREE.Mesh(railGeo, railMat);
-        railMesh.castShadow = true;
-        group.add(railMesh);
+      // Left & right DBG 2x2 round plates + blue 1x2 lock plates under rear wings (Steps 166-167)
+      for (const sgn of [-1, 1]) {
+        const wingDisk = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, PLATE * 0.95, 18), dbgMat);
+        wingDisk.position.set(-2.6, -0.52, sgn * 1.15);
+        wingDisk.castShadow = true;
+        group.add(wingDisk);
+        const blueLock = new THREE.Mesh(this._getBoxGeo(0.92, PLATE * 0.85, 1.4), blueMat);
+        blueLock.position.set(-1.3, -0.52, sgn * 0.95);
+        group.add(blueLock);
       }
-      // Micro-adjust seatpost rail clamp cradle
-      const clamp = new THREE.Mesh(this._getBoxGeo(1.55, 0.48, 1.56), clampMat);
-      clamp.position.set(-1.85, -0.86, 0);
-      clamp.castShadow = true;
-      group.add(clamp);
+
+      // --- Step 169 (p.100): Left & Right Black Curved Wedge Wing Slopes (80177 / 80178) ---
+      for (const sgn of [-1, 1]) {
+        const wShape = new THREE.Shape();
+        wShape.moveTo(-2.1, 0.52 * sgn);
+        wShape.lineTo( 1.8, 0.52 * sgn);
+        wShape.lineTo(-1.0, 1.98 * sgn);
+        wShape.lineTo(-2.1, 2.02 * sgn);
+        wShape.closePath();
+        const wGeo = new THREE.ExtrudeGeometry(wShape, { depth: PLATE * 1.35, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.03, bevelSegments: 1 });
+        wGeo.rotateX(-Math.PI / 2);
+        const wing = new THREE.Mesh(wGeo, mat);
+        wing.position.set(0, 0.02, 0);
+        wing.castShadow = true;
+        wing.receiveShadow = true;
+        this._addSubtleEdges(wing, wGeo, false);
+        group.add(wing);
+      }
+
+      // --- Step 170 (p.100): Twin Black 2x2 Quarter-Circle Macaroni Rear Tiles (27925) + 1x1 Quarter Tiles ---
+      for (const sgn of [-1, 1]) {
+        const qShape = new THREE.Shape();
+        qShape.moveTo(0, 0);
+        for (let i = 0; i <= 12; i++) {
+          const a = (sgn > 0 ? Math.PI * 0.5 : Math.PI) + (i / 12) * (Math.PI * 0.5);
+          qShape.lineTo(Math.cos(a) * 1.96, Math.sin(a) * 1.96);
+        }
+        qShape.closePath();
+        const qGeo = new THREE.ExtrudeGeometry(qShape, { depth: PLATE * 1.35, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.03, bevelSegments: 1 });
+        qGeo.rotateX(-Math.PI / 2);
+        const qMesh = new THREE.Mesh(qGeo, mat);
+        qMesh.position.set(-2.18, 0.02, sgn * 0.52);
+        qMesh.castShadow = true;
+        qMesh.receiveShadow = true;
+        this._addSubtleEdges(qMesh, qGeo, false);
+        group.add(qMesh);
+      }
+
+      // --- Step 171 (p.101): Center Black 1x6 Plate + 1x6 Smooth Tile + 1x1 Tile + 1x2 Curved Nose Slope ---
+      const nosePlate = new THREE.Mesh(this._getBoxGeo(5.96, PLATE * 0.95, 0.96), mat);
+      nosePlate.position.set(1.15, 0.22, 0);
+      nosePlate.castShadow = true;
+      this._addSubtleEdges(nosePlate, nosePlate.geometry, false);
+      group.add(nosePlate);
+
+      const centerTile1x6 = new THREE.Mesh(this._getBoxGeo(5.96, PLATE * 0.95, 0.96), mat);
+      centerTile1x6.position.set(-1.15, 0.60, 0);
+      centerTile1x6.castShadow = true;
+      centerTile1x6.receiveShadow = true;
+      this._addSubtleEdges(centerTile1x6, centerTile1x6.geometry, false);
+      group.add(centerTile1x6);
+
+      const midTile1x1 = new THREE.Mesh(this._getBoxGeo(0.96, PLATE * 0.95, 0.96), mat);
+      midTile1x1.position.set(2.35, 0.60, 0);
+      midTile1x1.castShadow = true;
+      this._addSubtleEdges(midTile1x1, midTile1x1.geometry, false);
+      group.add(midTile1x1);
+
+      // Front 1x2 Black Curved Nose Slope (11477) tapering down cleanly at the nose tip
+      const nShape = new THREE.Shape();
+      nShape.moveTo(0, 0);
+      nShape.lineTo(1.96, 0);
+      nShape.lineTo(1.96, 0.14);
+      nShape.quadraticCurveTo(0.95, 0.44, 0, 0.44);
+      nShape.closePath();
+      const nGeo = new THREE.ExtrudeGeometry(nShape, { depth: 0.96, bevelEnabled: false, curveSegments: 10 });
+      nGeo.translate(0, 0, -0.48);
+      const noseSlope = new THREE.Mesh(nGeo, mat);
+      noseSlope.position.set(2.85, 0.36, 0);
+      noseSlope.castShadow = true;
+      this._addSubtleEdges(noseSlope, nGeo, false);
+      group.add(noseSlope);
+
+      // --- Step 172 (p.102): Black Technic Clamp + Red 2L Axle + TWO BLACK LEGO HOCKEY STICKS as Saddle Rails! ---
+      // Central Technic seatpost clamp connectors underneath rear-center (-1.85)
+      const clampBlock = new THREE.Mesh(this._getBoxGeo(1.75, 0.96, 1.35), mat);
+      clampBlock.position.set(-1.85, -0.92, 0);
+      clampBlock.castShadow = true;
+      this._addSubtleEdges(clampBlock, clampBlock.geometry, false);
+      group.add(clampBlock);
+
+      // Exposed Red 2L Technic axle plug descending into seatpost (Step 172-3 & 173!)
+      const redAxle = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.95, 8), redMat);
+      redAxle.position.set(-1.85, -1.65, 0);
+      redAxle.rotation.z = -0.28;
+      group.add(redAxle);
+
+      // 2x Black LEGO Minifigure Hockey Sticks (93554) forming the iconic rails (straight shaft + angled hockey blade into nose!)
+      for (const rz of [-0.56, 0.56]) {
+        // Straight hockey stick shaft extending forward from clamp (-1.85) to front bend (+2.35)
+        const shaftGeo = new THREE.CylinderGeometry(0.11, 0.11, 4.35, 10);
+        shaftGeo.rotateZ(Math.PI / 2);
+        const shaft = new THREE.Mesh(shaftGeo, mat);
+        shaft.position.set(0.30, -1.06, rz);
+        shaft.castShadow = true;
+        group.add(shaft);
+
+        // Angled hockey stick blade curving UP into the underside of the saddle nose (+2.45 -> +3.35)!
+        const blade = new THREE.Mesh(this._getBoxGeo(1.18, 0.16, 0.22), mat);
+        blade.position.set(2.82, -0.58, rz);
+        blade.rotation.z = 0.82;
+        blade.castShadow = true;
+        group.add(blade);
+      }
     } else if (part.shape === 'technic_pin') {
       const span = (b.len || part.w) * STUD - 0.06;
       const pinGeo = new THREE.CylinderGeometry(0.23, 0.23, Math.max(0.3, span), 12);

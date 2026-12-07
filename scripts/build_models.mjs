@@ -3439,11 +3439,10 @@ function buildSetRoadBike() {
   b.place3D('aero_tile_1x2',  'TRANS_RED',        -14.15, 40.30, 0, 90, 0, 107, 2.0);
   addInternalPins(SC, SP_TOP, 20, 'BLACK');
 
-  b.beginStep(4, '組裝中空鏤空金屬座弓與超薄流線曜石黑競速坐墊', '對照說明書 p.8 與 p.132：在座管夾頭上方架設雙條弧形金屬座弓並保留中空鏤空三角間隙，頂端安裝後寬前尖的超薄競速坐墊殼體。');
+  b.beginStep(4, '依說明書 p.99–103 組裝樂高曲棍球桿座弓與分件積木競速坐墊', '完全對照官方說明書第 99–103 頁（步驟 163–173）：以 3×3 深灰底板、左右弧形翼片、雙片 2×2 四分之一圓光磚、中央 1×6 鼻端脊磚與兩支黑色樂高曲棍球桿（93554）組成中空座弓，透過紅色 2L 十字軸插入破風座管！');
   b.place3D('aero_plate_1x3', 'DARK_BLUISH_GRAY', SP_TOP[0] + 0.1, SP_TOP[1] + 0.25, 0, 0, 0, 4, 2.4);
-  // Sculpted razor-thin Black racing saddle shell with twin exposed metallic rails & clamp sitting directly on SP_TOP!
-  b.place3D('saddle_shell', 'BLACK', -11.4, 45.65, 0, 0, 0, 1.5);
-  addInternalPins([-15.8, 44.8, 0], [-8.2, 44.9, 0], 18, 'BLACK');
+  // Brick-built LEGO #11380 Saddle (Steps 163-173, p.99-103) plugged cleanly onto SP_TOP via Red 2L axle!
+  b.place3D('saddle_shell', 'BLACK', -11.4, 45.95, 0, 0, 0, 1.5);
 
   // ==========================================================================
   // BAG 5: Bottom Bracket, 64T Chainring, Thick Aero Cranks & Clipless SPD-SL Pedals (p226/p227)
