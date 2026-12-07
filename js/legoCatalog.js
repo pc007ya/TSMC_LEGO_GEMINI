@@ -3,6 +3,8 @@
  * Scale: 1 stud = 1.0 unit (8.0mm), 1 plate = 0.4 units (3.2mm), 1 brick = 1.2 units (9.6mm)
  */
 
+import { OFFICIAL_11380_PARTS } from './official11380Parts.js';
+
 export const STUD = 1.0;
 export const PLATE = 0.4;
 export const BRICK = 1.2;
@@ -20,6 +22,7 @@ export const COLORS = {
   DARK_BLUE:         { id: '140', name: 'Dark Blue',         zh: '海軍深藍',   hex: '#1B3A63', roughness: 0.24, metalness: 0.04 },
   BLUE:              { id: '23',  name: 'Bright Blue',       zh: '寶藍',       hex: '#0055BF', roughness: 0.22, metalness: 0.04 },
   RED:               { id: '21',  name: 'Bright Red',        zh: '台積紅',     hex: '#C91A09', roughness: 0.22, metalness: 0.03 },
+  DARK_RED:          { id: '320', name: 'Dark Red',          zh: '暗酒紅',     hex: '#720E0F', roughness: 0.24, metalness: 0.04 },
   BRIGHT_GREEN:      { id: '37',  name: 'Bright Green',      zh: '鮮綠',       hex: '#1D8F44', roughness: 0.26, metalness: 0.02 },
   DARK_GREEN:        { id: '141', name: 'Dark Green',        zh: '深松綠',     hex: '#184A32', roughness: 0.28, metalness: 0.02 },
   LIME:              { id: '119', name: 'Lime',              zh: '嫩芽綠',     hex: '#9FC33A', roughness: 0.24, metalness: 0.02 },
@@ -230,7 +233,8 @@ export const PARTS = {
   minifig_head:        { partId: '3626c',   name: 'Minifigure Head Smiling',                  zh: '人偶微笑黃色頭部 (6288000)',       w: 1,  d: 1,  h: 3,  shape: 'minifig_head',   studs: false, print: 'MINIFIG_FACE_SMILE' },
   minifig_helmet:      { partId: '6207255', name: 'Minifigure MTB Full-Face Helmet',          zh: '登山車全罩越野安全帽 (6207255)',   w: 1,  d: 1,  h: 3,  shape: 'minifig_helmet', studs: false },
   minifig_hair_bun:    { partId: '6491486', name: 'Minifigure Hair Swept with Top Bun',       zh: '技師棕色丸子頭造型髮件 (6491486)', w: 1,  d: 1,  h: 3,  shape: 'minifig_hair_bun', studs: false },
-  wrench_tool:         { partId: '4006',    name: 'Minifigure Utensil Open-End Wrench',       zh: '單車維修開口板手 (400626)',        w: 1,  d: 2,  h: 1,  shape: 'bar',            studs: false }
+  wrench_tool:         { partId: '4006',    name: 'Minifigure Utensil Open-End Wrench',       zh: '單車維修開口板手 (400626)',        w: 1,  d: 2,  h: 1,  shape: 'bar',            studs: false },
+  ...OFFICIAL_11380_PARTS
 };
 
 export function brick(part, color, x, y, z, rot = 0, bag = 1, step = 1) {

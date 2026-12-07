@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { PARTS, COLORS } from '../js/legoCatalog.js';
+import { buildSetRoadBikeOfficial11380 } from './build_road_bike_11380.mjs';
 
 const ROOT = path.resolve(process.cwd());
 const DATA_DIR = path.join(ROOT, 'data');
@@ -3208,6 +3209,9 @@ function buildSetDJISkyCity() {
 // Verified against Official LEGO Building Instructions PDF (6650287.pdf, 232p)
 // ============================================================================
 function buildSetRoadBike() {
+  return buildSetRoadBikeOfficial11380(LegoBuilder, ROOT);
+}
+function _legacyBuildSetRoadBikeUnused() {
   const b = new LegoBuilder({
     id: 'set11_road_bike',
     setNumber: '11380',
@@ -3242,7 +3246,7 @@ function buildSetRoadBike() {
   const SC = [-10.8, 35.4, 0];   // Seat cluster (Seat Tube / Top Tube junction)
   const SS_LUG = [-9.4, 30.8, 0];// Dropped aero seatstay junction on Seat Tube
   const HT_BOT = [16.5, 33.2, 0];// Head tube lower lug
-  const HT_TOP = [15.3, 37.5, 0];// Head tube upper cap / steerer exit
+  const HT_TOP = [15.65, 35.9, 0];// Head tube upper lug flush with top tube (exact p.156/p.204)
   const FK_CRN = [17.1, 31.3, 0];// Front fork crown
 
   // Helper: place internal SNOT Technic core pins along any 3D segment (hidden cleanly inside hollow tubes)
@@ -3498,13 +3502,13 @@ function buildSetRoadBike() {
   b.tileSpan3D('aero_plate_1x3', 'RED',   [SC[0], SC[1] - 0.05,  0.58], [TT_FRONT[0], TT_FRONT[1] - 0.05,  0.58], 90, 8);
   b.tileSpan3D('aero_tile_1x4',  'BLACK', [SC[0] + 0.3, SC[1] + 0.42, 0], [TT_FRONT[0] - 0.3, TT_FRONT[1] + 0.42, 0], 0, 7);
   b.tileSpan3D('aero_tile_1x4',  'RED',   [SC[0] + 0.4, SC[1] - 0.52, 0], [TT_FRONT[0] - 0.4, TT_FRONT[1] - 0.52, 0], 0, 6);
-  // Upright chunky Red Head Tube + stacked black aero headset spacers + vertical Red nose tile!
+  // Upright Red Head Tube flush with Top Tube + small Black upper front badge tile (p.156/p.204!)
   b.placeBeam3D('aero_tube_4',    'RED',   [HT_TOP[0], HT_TOP[1], 0], [FK_CRN[0], FK_CRN[1], 0], 0, true);
   b.placeBeam3D('aero_tube_4',    'RED',   [HT_TOP[0] - 0.95, HT_TOP[1] - 0.25, 0], [HT_BOT[0] - 0.95, HT_BOT[1] - 0.25, 0], 0, true);
-  b.place3D('aero_tile_1x2',      'BLACK', HT_TOP[0] + 0.72, HT_TOP[1] - 0.15, 0, 0, 0, -73, 1.8);
-  b.place3D('aero_tile_1x4',      'RED',   HT_BOT[0] + 0.92, HT_BOT[1] + 0.25, 0, 0, 0, -73, 4.0);
-  // Low-profile Black Aero Headset Cap flush with Top Tube (matches p.226 & p.227!)
-  b.place3D('aero_plate_1x3',     'BLACK', HT_TOP[0] - 0.15, HT_TOP[1] + 0.35, 0, 0, 0, 17, 2.8);
+  b.place3D('aero_tile_1x2',      'BLACK', HT_TOP[0] + 0.62, HT_TOP[1] - 0.52, 0, 0, 0, -73, 1.5);
+  b.place3D('aero_tile_1x4',      'RED',   HT_BOT[0] + 0.88, HT_BOT[1] - 0.15, 0, 0, 0, -73, 3.6);
+  // Coaxial Black Steerer Collar rising directly out of Red Head Tube flush with Top Tube black spine
+  b.placeBeam3D('aero_tube_4',    'BLACK', [HT_TOP[0], HT_TOP[1] - 0.15, 0], [HT_TOP[0] - 0.30, HT_TOP[1] + 0.85, 0], 0, true);
   for (const sgn of [-1, 1]) {
     b.place3D('aero_lug_3stud',   'RED',   TT_FRONT[0] - 0.5, TT_FRONT[1] - 0.45, sgn * 1.04, 0, 0, -4, 2.2);
   }
@@ -3526,7 +3530,7 @@ function buildSetRoadBike() {
   b.place3D('aero_tile_1x2', 'LIGHT_BLUISH_GRAY', FW[0] - 1.62, FW[1] + 2.15, -1.46, 90, 0, -73, 1.5);
 
   // ==========================================================================
-  // BAG 7: Front Wheel, Slammed Horizontal Aero Stem, Drop Bars & STI Levers (p226/p227!)
+  // BAG 7: Front Wheel, Slammed Horizontal Aero Stem, Drop Bars & STI Levers (p204/p226/p227!)
   // ==========================================================================
   b.beginStep(7, '組裝前花鼓、左側通風碟煞盤、12 段 7978 破風輪圈與 12 支張力鋼絲', '打造第二組 224mm 鈦金屬深框破風輪組，於前花鼓左側安裝金屬銀打孔通風碟煞盤，並完成 12 支半切線交叉張力輪輻編輪。');
   b.placeBeam3D('technic_axle_4', 'BLACK', [FW[0], FW[1], -1.85], [FW[0], FW[1], 1.85], 0, true);
@@ -3542,27 +3546,30 @@ function buildSetRoadBike() {
     b.beginStep(7, '套入前輪 7970 橡膠外胎並結合前叉貫通軸勾爪', '套上第二條 #7970 241×12mm 公路車巨型橡膠外胎，推入亮紅雙葉前叉勾爪並鎖上紅色貫通軸端蓋，前輪底部精準貼地承重。');
   });
 
-  b.beginStep(7, '安裝低趴一體式水平破風龍頭、防滑纏帶下彎把與淺藍灰雙控煞變把', '完全對照說明書 p.226 與 p.227 駕駛艙高度：黑色一體式水平龍頭緊貼上管水平前伸，兩側接上低趴 C 型彎把下把位、人體工學握套與淺藍灰雙控變速煞車撥片。');
-  // Official p.226 & p.227: Slammed horizontal aero stem flush with top tube (Y ~ 36.8, NOT raised to 40.1!)
-  const STEM_BASE = [14.8, 36.6, 0];
-  const BAR_CLAMP = [19.8, 37.3, 0];
+  b.beginStep(7, '安裝低趴一體式水平破風龍頭、防滑纏帶下彎把與淺藍灰雙控煞變把', '完全對照說明書 p.194、p.204 與 p.226：寬幅曜石黑一體式水平龍頭直接坐落於紅頭管頂端豎管上，與上管黑脊無縫貼齊並水平前伸接上 C 型下彎把與淺藍灰雙控煞變把。');
+  // Official p.194/p.204/p.226: Wide flat horizontal Black Aero Stem seated directly on top of steerer collar (Y = 36.65..36.85)
+  const STEM_BASE = [14.85, 36.65, 0];
+  const BAR_CLAMP = [19.6, 36.85, 0];
   b.placeBeam3D('aero_tube_4',   'BLACK', STEM_BASE, BAR_CLAMP, 0, true);
-  b.placeBeam3D('aero_tile_1x4', 'BLACK', [STEM_BASE[0] - 0.3, STEM_BASE[1] + 0.56, 0], [BAR_CLAMP[0] + 0.4, BAR_CLAMP[1] + 0.56, 0], 0, true);
-  b.place3D('aero_tile_1x2',     'DARK_BLUISH_GRAY', 21.6, 37.7, 0, 0, 0, 6, 2.2);
-  // Ribbed Black Bar-Tape Handlebar Tops across Z = -7.6..+7.6 (matching p226!)
+  for (const sgn of [-1, 1]) {
+    // Wide 3-stud-across integrated aero stem side cheeks wrapping steerer to bar clamp (p.204!)
+    b.placeBeam3D('aero_plate_1x3', 'BLACK', [STEM_BASE[0] + 0.15, STEM_BASE[1] - 0.05, sgn * 0.72], [BAR_CLAMP[0] - 0.15, BAR_CLAMP[1] - 0.05, sgn * 0.72], 90, true);
+    b.placeBeam3D('aero_tile_1x4',  'BLACK', [STEM_BASE[0] + 0.05, STEM_BASE[1] + 0.54, sgn * 0.62], [BAR_CLAMP[0] + 0.2, BAR_CLAMP[1] + 0.54, sgn * 0.62], 0, true);
+  }
+  b.placeBeam3D('aero_tile_1x4', 'BLACK', [STEM_BASE[0] - 0.15, STEM_BASE[1] + 0.56, 0], [BAR_CLAMP[0] + 0.35, BAR_CLAMP[1] + 0.56, 0], 0, true);
+  // Ribbed Black Bar-Tape Handlebar Tops across Z = -7.6..+7.6 (matching p204/p226!)
   b.tileSpan3D('aero_tube_4',    'BLACK', [BAR_CLAMP[0], BAR_CLAMP[1], -7.6], [BAR_CLAMP[0], BAR_CLAMP[1], 7.6], 0, 8);
   b.tileSpan3D('aero_tile_1x4',  'BLACK', [BAR_CLAMP[0], BAR_CLAMP[1] + 0.54, -7.2], [BAR_CLAMP[0], BAR_CLAMP[1] + 0.54, 7.2], 0, 4);
   for (const sgn of [-1, 1]) {
     const zBar = sgn * 7.6;
-    b.placeBeam3D('aero_tube_4', 'BLACK', [BAR_CLAMP[0], BAR_CLAMP[1], zBar], [21.8, 37.35, zBar], 0, true);
-    b.place3D('drop_bar_hook',   'BLACK', 21.6, 34.6, zBar, 0, 0, 0);
-    b.placeBeam3D('aero_tube_4', 'BLACK', [21.6, 31.85, zBar], [18.8, 32.35, zBar], 0, true);
+    b.placeBeam3D('aero_tube_4', 'BLACK', [BAR_CLAMP[0], BAR_CLAMP[1], zBar], [21.6, 36.90, zBar], 0, true);
+    b.place3D('drop_bar_hook',   'BLACK', 21.4, 34.15, zBar, 0, 0, 0);
+    b.placeBeam3D('aero_tube_4', 'BLACK', [21.4, 31.40, zBar], [18.6, 31.90, zBar], 0, true);
 
     // Chunky Black STI Rubber Hoods + Light Bluish Gray STI Dual-Control Brake/Shift Lever (exact p.226/p.227!)
-    b.placeBeam3D('aero_tube_4',     'BLACK',             [22.6, 36.9, zBar], [24.4, 37.8, zBar], 0, true);
-    b.placeBeam3D('aero_tube_4',     'BLACK',             [23.5, 36.2, zBar], [24.3, 38.2, zBar], 0, true);
-    b.place3D('aero_tile_1x2',       'DARK_BLUISH_GRAY',  24.3, 38.35, zBar, 0, 0, 36, 1.5);
-    b.place3D('sti_brake_lever',     'LIGHT_BLUISH_GRAY', 23.85, 35.75, zBar, 0, 0, -10);
+    b.placeBeam3D('aero_tube_4',     'BLACK',             [22.4, 36.45, zBar], [24.2, 37.35, zBar], 0, true);
+    b.placeBeam3D('aero_tube_4',     'BLACK',             [23.3, 35.75, zBar], [24.1, 37.75, zBar], 0, true);
+    b.place3D('sti_brake_lever',     'LIGHT_BLUISH_GRAY', 23.65, 35.30, zBar, 0, 0, -10);
   }
   addInternalPins([BAR_CLAMP[0], BAR_CLAMP[1], -7.0], [BAR_CLAMP[0], BAR_CLAMP[1], 7.0], 24, 'BLACK');
 
