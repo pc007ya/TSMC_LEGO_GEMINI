@@ -14,13 +14,13 @@
 | **#21042** | 臺中綠美圖 UCS 典藏版 | 76 × 52 | **13855** | 28 | 6 包 / 17 步 | [MD](./SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY_MANUAL.md) · [CSV](./SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY_BOM.csv) · [LDR](./SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY.ldr) |
 | **#21043** | 臺中市政府・臺灣大道市政大樓 UCS 典藏版 | 76 × 48 | **8338** | 67 | 6 包 / 16 步 | [MD](./SET09_21043_TAICHUNG_CITY_HALL_MANUAL.md) · [CSV](./SET09_21043_TAICHUNG_CITY_HALL_BOM.csv) · [LDR](./SET09_21043_TAICHUNG_CITY_HALL.ldr) |
 | **#21044** | 大疆天空之城 DJI Sky City (MOC-244414 1:800 精準還原版) | 30 × 22 | **3481** | 83 | 6 包 / 13 步 | [MD](./SET10_21044_DJI_SKY_CITY_MANUAL.md) · [CSV](./SET10_21044_DJI_SKY_CITY_BOM.csv) · [LDR](./SET10_21044_DJI_SKY_CITY.ldr) |
-| **#11380** | LEGO Icons 公路車 (Road Bike) | 76 × 24 | **1015** | 42 | 8 包 / 24 步 | [MD](./SET11_11380_ROAD_BIKE_MANUAL.md) · [CSV](./SET11_11380_ROAD_BIKE_BOM.csv) · [LDR](./SET11_11380_ROAD_BIKE.ldr) |
+| **#11380** | LEGO Icons 公路車 (Road Bike) | 76 × 24 | **1015** | 41 | 8 包 / 24 步 | [MD](./SET11_11380_ROAD_BIKE_MANUAL.md) · [CSV](./SET11_11380_ROAD_BIKE_BOM.csv) · [LDR](./SET11_11380_ROAD_BIKE.ldr) |
 | **#42238** | Ducati Desmo450 MX Factory 摩托車 | 39 × 14 | **457** | 46 | 3 包 / 18 步 | [MD](./SET12_42238_DUCATI_MX_MANUAL.md) · [CSV](./SET12_42238_DUCATI_MX_BOM.csv) · [LDR](./SET12_42238_DUCATI_MX.ldr) |
 | **#21592** | 掘作のフリーレン (Minecraft #21592 改組) | 18 × 10 | **272** | 79 | 3 包 / 18 步 | [MD](./SET13_21592_FRIEREN_MANUAL.md) · [CSV](./SET13_21592_FRIEREN_BOM.csv) · [LDR](./SET13_21592_FRIEREN.ldr) |
 | **#60512** | LEGO City #60512 — 登山車運輸車大冒險 | 22 × 14 | **157** | 87 | 3 包 / 13 步 | [MD](./SET14_60512_MTB_VAN_MANUAL.md) · [CSV](./SET14_60512_MTB_VAN_BOM.csv) · [LDR](./SET14_60512_MTB_VAN.ldr) |
 
 - **全系列 14 組合計總零件數**：**49289 PCS**
-- **全系列不重複 (料號 × 顏色) 總數**：**475 項**
+- **全系列不重複 (料號 × 顏色) 總數**：**474 項**
 
 ## 全系列 14 組合併採購 BOM
 
@@ -39,7 +39,7 @@
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 純白 (White) | #1 | **834** |
 | `2412b` | 垂直格柵核心筒組件 (2412b) | Tile 1 x 2 Grille (Vertical Core SNOT) | 淺藍灰 (Light Bluish Gray) | #194 | **788** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 深松綠 (Dark Green) | #141 | **680** |
-| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 曜石黑 (Black) | #26 | **672** |
+| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 曜石黑 (Black) | #26 | **675** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 沙漠米 (Tan) | #5 | **644** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 透亮水藍 (Trans-Light Blue) | #42 | **618** |
 | `3023` | 1×2 薄板 | Plate 1 x 2 | 透深寶藍 (Trans-Dark Blue) | #33 | **555** |
@@ -276,7 +276,6 @@
 | `58090` | 30.4×14 越野塊狀粗輪胎 (4619323) | Tyre 30.4 x 14 VR Off-Road Knobby | 霧黑橡膠 (Rubber Black) | #256 | **4** |
 | `63864` | 1×3 光磚 | Tile 1 x 3 | 深米棕 (Dark Tan) | #138 | **4** |
 | `63868` | 1×2 端面水平C型夾板 (63868) | Plate Special 1 x 2 with Horizontal Clip | 深藍灰 (Dark Bluish Gray) | #199 | **4** |
-| `77850` | 1×3 圓端流線連接板 (77850) | Plate Special 1 x 3 Rounded Open Studs | 深藍灰 (Dark Bluish Gray) | #199 | **4** |
 | `91405` | 16×16 基礎薄板 | Plate 16 x 16 | 深棕 (Dark Brown) | #308 | **4** |
 | `15573` | 1×2 單點置中跳板 (15573) | Plate Special 1 x 2 with 1 Stud | 純白 (White) | #1 | **3** |
 | `2431` | 1×4 光磚 | Tile 1 x 4 | 深藍灰 (Dark Bluish Gray) | #199 | **3** |
@@ -308,6 +307,7 @@
 | `60474` | 4×4 大圓盤 | Plate, Round 4 x 4 | 金屬銀 (Flat Silver) | #315 | **3** |
 | `63864` | 1×3 光磚 | Tile 1 x 3 | 淺藍灰 (Light Bluish Gray) | #194 | **3** |
 | `6636` | 1×6 長條光磚 | Tile 1 x 6 | 深棕 (Dark Brown) | #308 | **3** |
+| `77850` | 1×3 圓端流線連接板 (77850) | Plate Special 1 x 3 Rounded Open Studs | 深藍灰 (Dark Bluish Gray) | #199 | **3** |
 | `87079` | 2×4 平面光磚 | Tile 2 x 4 | 紅棕 (Reddish Brown) | #192 | **3** |
 | `87994` | 3L 塔頂吊臂圓桿 | Bar 3L (Crane Boom) | 淺藍灰 (Light Bluish Gray) | #194 | **3** |
 | `92438` | 8×16 基礎薄板 | Plate 8 x 16 | 金屬銀 (Flat Silver) | #315 | **3** |
@@ -387,7 +387,6 @@
 | `6636d` | 1×6 光磚包覆展示架斜桿 | Tile-Clad Aero Stand Beam 1 x 6 | 曜石黑 (Black) | #26 | **2** |
 | `73230` | 1×1 十字軸孔方磚 (73230) | Brick Special 1 x 1 with Axle Hole | 純白 (White) | #1 | **2** |
 | `73825` | 1×1 轉 1×2 上折支架 (73825) | Bracket 1 x 1 - 1 x 2 Up | 淺肉色 (Light Nougat) | #78 | **2** |
-| `75c12` | 油壓碟煞與變速內走線導管 | Hose Rigid 3mm Hydraulic Brake Line | 曜石黑 (Black) | #26 | **2** |
 | `7970` | 241×12 公路車巨型橡膠外胎 (7970) | Tyre 241 x 12 Road Bike | 霧黑橡膠 (Rubber Black) | #256 | **2** |
 | `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 深藍灰 (Dark Bluish Gray) | #199 | **2** |
 | `11212` | 3×3 方型薄板 (11212) | Plate 3 x 3 | 亮橘 (Orange) | #25 | **1** |

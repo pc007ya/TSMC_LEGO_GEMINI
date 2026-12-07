@@ -3414,13 +3414,13 @@ function buildSetRoadBike() {
   b.placeBeam3D('aero_plate_1x3', 'RED', [SS_LUG[0], SS_LUG[1], -1.15], [SS_LUG[0], SS_LUG[1], 1.15], 0, true);
 
   // ==========================================================================
-  // BAG 4: Faceted Seat Tube, 3-Stud Seat Cluster, Seatpost, Saddle & Tail Light (p132/p226)
+  // BAG 4: Faceted Seat Tube, 3-Stud Seat Cluster, Seatpost, Saddle & Tail Light (p132/p226/p227)
   // ==========================================================================
-  b.beginStep(4, '砌築紅黑雙色截尾破風立管與 77850 三孔立管三通束頭', '對照說明書 p.132 步驟 229：以切面亮紅磚塊疊砌 73° 破風立管，後緣鑲嵌整條清晰外露的曜石黑破風截尾飾條，頂端兩側鎖上紅色 1×3 圓端三孔耳片（#77850）。');
+  b.beginStep(4, '砌築紅黑雙色截尾破風立管與 77850 三孔立管三通束頭', '對照說明書 p.132、p.226 與 p.227：亮紅立管後緣為純紅切面，前緣（面向水壺側）鑲嵌整條平滑曜石黑破風飾條，頂端兩側鎖上紅色 1×3 圓端三孔耳片（#77850）。');
   b.tileSpan3D('aero_tube_4',   'RED',   BB, SC, 0, 6);
-  b.tileSpan3D('aero_tube_4',   'RED',   [BB[0] + 0.65, BB[1] + 0.20, 0], [SC[0] + 0.65, SC[1] + 0.20, 0], 0, 6);
-  // Crisp prominent Black Kamm-tail rear fairing along Seat Tube (official #11380 two-tone aero detail!)
-  b.tileSpan3D('aero_tube_4',   'BLACK', [BB[0] - 1.12, BB[1] - 0.30, 0], [SC[0] - 1.12, SC[1] - 0.30, 0], 0, 6);
+  b.tileSpan3D('aero_tube_4',   'RED',   [BB[0] - 0.65, BB[1] - 0.20, 0], [SC[0] - 0.65, SC[1] - 0.20, 0], 0, 6);
+  // Official p.226 & p.227: Crisp Black vertical aero fairing runs along the FRONT (+X, water-bottle side) of the Seat Tube!
+  b.tileSpan3D('aero_tube_4',   'BLACK', [BB[0] + 0.92, BB[1] + 0.25, 0], [SC[0] + 0.92, SC[1] + 0.25, 0], 0, 6);
   // Chunky Red Seat Cluster block + signature 77850 3-open-stud rounded plates on BOTH sides (p132 step 229!)
   b.place3D('aero_tube_4',    'RED',   SC[0] - 0.25, SC[1] - 0.55, 0, 0, 0, 107, 3.4);
   for (const sgn of [-1, 1]) {
@@ -3429,14 +3429,14 @@ function buildSetRoadBike() {
   b.place3D('aero_plate_1x3', 'BLACK', SC[0] - 0.1, SC[1] + 0.65, 0, 0, 0, 17, 2.4);
   addInternalPins(BB, SC, 42, 'BLACK');
 
-  b.beginStep(4, '插入層疊式曜石黑破風座管與可拆式透亮紅尾燈', '依說明書 p.96 與 p.132 疊砌分節式黑色破風座管向上延伸至 Y = 44.3，後緣扣上深藍灰燈架與透亮尾燈紅警示燈。');
+  b.beginStep(4, '插入層疊式曜石黑破風座管與可拆式透亮紅尾燈', '依說明書 p.96、p.132 與 p.227 疊砌分節式黑色破風座管向上延伸至 Y = 44.3，並於座墊正下方後緣扣上深藍灰燈架與透亮尾燈紅警示燈。');
   const SP_TOP = [-13.4, 44.3, 0];
   b.tileSpan3D('aero_tube_4',   'BLACK', [SC[0] - 0.1, SC[1] + 0.4, 0], SP_TOP, 0, 4);
   b.tileSpan3D('aero_tile_1x4', 'BLACK', [SC[0] - 0.75, SC[1] + 0.3, 0], [SP_TOP[0] - 0.62, SP_TOP[1] - 0.1, 0], 0, 3);
-  // Removable Trans-Red Rear Tail Light solidly mounted directly onto the rear face of the seatpost at Y ~ 40.3 (0 gap!)
-  b.placeBeam3D('aero_plate_1x3', 'DARK_BLUISH_GRAY', [-12.20, 40.45, 0], [-13.42, 40.10, 0], 0, true);
-  b.place3D('aero_tile_1x2',  'TRANS_RED',        -13.45, 40.10, 0, 0, 0, 107, 2.2);
-  b.place3D('aero_tile_1x2',  'TRANS_RED',        -13.62, 40.05, 0, 90, 0, 107, 2.0);
+  // Official p.227: Removable Trans-Red Rear Tail Light mounted high just below the saddle clamp (Y ~ 42.3, 0 gap!)
+  b.placeBeam3D('aero_plate_1x3', 'DARK_BLUISH_GRAY', [-12.75, 42.45, 0], [-14.00, 42.10, 0], 0, true);
+  b.place3D('aero_tile_1x2',  'TRANS_RED',        -14.02, 42.10, 0, 0, 0, 107, 2.2);
+  b.place3D('aero_tile_1x2',  'TRANS_RED',        -14.20, 42.05, 0, 90, 0, 107, 2.0);
   addInternalPins(SC, SP_TOP, 20, 'BLACK');
 
   b.beginStep(4, '依說明書 p.99–103 組裝樂高曲棍球桿座弓與分件積木競速坐墊', '完全對照官方說明書第 99–103 頁（步驟 163–173）：以 3×3 深灰底板、左右弧形翼片、雙片 2×2 四分之一圓光磚、中央 1×6 鼻端脊磚與兩支黑色樂高曲棍球桿（93554）組成中空座弓，透過紅色 2L 十字軸插入破風座管！');
@@ -3503,9 +3503,8 @@ function buildSetRoadBike() {
   b.placeBeam3D('aero_tube_4',    'RED',   [HT_TOP[0] - 0.95, HT_TOP[1] - 0.25, 0], [HT_BOT[0] - 0.95, HT_BOT[1] - 0.25, 0], 0, true);
   b.place3D('aero_tile_1x2',      'BLACK', HT_TOP[0] + 0.72, HT_TOP[1] - 0.15, 0, 0, 0, -73, 1.8);
   b.place3D('aero_tile_1x4',      'RED',   HT_BOT[0] + 0.92, HT_BOT[1] + 0.25, 0, 0, 0, -73, 4.0);
-  // Stacked Black Aero Headset Spacers bridging Head Tube to Integrated Stem
-  b.place3D('aero_plate_1x3',     'BLACK', HT_TOP[0] - 0.15, HT_TOP[1] + 0.45, 0, 0, 0, 17, 2.8);
-  b.place3D('aero_plate_1x3',     'DARK_BLUISH_GRAY', HT_TOP[0] - 0.30, HT_TOP[1] + 0.92, 0, 0, 0, 17, 2.6);
+  // Low-profile Black Aero Headset Cap flush with Top Tube (matches p.226 & p.227!)
+  b.place3D('aero_plate_1x3',     'BLACK', HT_TOP[0] - 0.15, HT_TOP[1] + 0.35, 0, 0, 0, 17, 2.8);
   for (const sgn of [-1, 1]) {
     b.place3D('aero_lug_3stud',   'RED',   TT_FRONT[0] - 0.5, TT_FRONT[1] - 0.45, sgn * 1.04, 0, 0, -4, 2.2);
   }
@@ -3527,7 +3526,7 @@ function buildSetRoadBike() {
   b.place3D('aero_tile_1x2', 'LIGHT_BLUISH_GRAY', FW[0] - 1.62, FW[1] + 2.15, -1.46, 90, 0, -73, 1.5);
 
   // ==========================================================================
-  // BAG 7: Front Wheel, Integrated Aero Stem, Ribbed Drop Bars, STI Levers & Brake Cables (p226)
+  // BAG 7: Front Wheel, Slammed Horizontal Aero Stem, Drop Bars & STI Levers (p226/p227!)
   // ==========================================================================
   b.beginStep(7, '組裝前花鼓、左側通風碟煞盤、12 段 7978 破風輪圈與 12 支張力鋼絲', '打造第二組 224mm 鈦金屬深框破風輪組，於前花鼓左側安裝金屬銀打孔通風碟煞盤，並完成 12 支半切線交叉張力輪輻編輪。');
   b.placeBeam3D('technic_axle_4', 'BLACK', [FW[0], FW[1], -1.85], [FW[0], FW[1], 1.85], 0, true);
@@ -3543,28 +3542,27 @@ function buildSetRoadBike() {
     b.beginStep(7, '套入前輪 7970 橡膠外胎並結合前叉貫通軸勾爪', '套上第二條 #7970 241×12mm 公路車巨型橡膠外胎，推入亮紅雙葉前叉勾爪並鎖上紅色貫通軸端蓋，前輪底部精準貼地承重。');
   });
 
-  b.beginStep(7, '安裝一體式破風龍頭、彎把、曲面雙控煞變把與油壓煞車內走線', '對照說明書 p.226 駕駛艙特寫與實車細節：鎖入黑色一體式龍頭、防滑纏帶下彎把、人體工學弧形淺藍灰雙控煞變把，並補上兩條由把套收進頭管的油壓碟煞內走線導管！');
-  const STEM_BASE = [15.1, 38.0, 0];
-  const BAR_CLAMP = [20.4, 40.1, 0];
-  // Chunky Integrated Black Aero Stem + Out-front Cycling Computer Mount (p226!)
+  b.beginStep(7, '安裝低趴一體式水平破風龍頭、防滑纏帶下彎把與淺藍灰雙控煞變把', '完全對照說明書 p.226 與 p.227 駕駛艙高度：黑色一體式水平龍頭緊貼上管水平前伸，兩側接上低趴 C 型彎把下把位、人體工學握套與淺藍灰雙控變速煞車撥片。');
+  // Official p.226 & p.227: Slammed horizontal aero stem flush with top tube (Y ~ 36.8, NOT raised to 40.1!)
+  const STEM_BASE = [14.8, 36.6, 0];
+  const BAR_CLAMP = [19.8, 37.3, 0];
   b.placeBeam3D('aero_tube_4',   'BLACK', STEM_BASE, BAR_CLAMP, 0, true);
-  b.placeBeam3D('aero_tile_1x4', 'BLACK', [STEM_BASE[0] - 0.3, STEM_BASE[1] + 0.65, 0], [BAR_CLAMP[0] + 0.4, BAR_CLAMP[1] + 0.62, 0], 0, true);
-  b.place3D('aero_tile_1x2',     'DARK_BLUISH_GRAY', 22.3, 40.6, 0, 0, 0, 8, 2.2);
-  // Ribbed Black Bar-Tape Handlebar Tops across Z = -7.6..+7.6 (segmented rings matching p226!)
+  b.placeBeam3D('aero_tile_1x4', 'BLACK', [STEM_BASE[0] - 0.3, STEM_BASE[1] + 0.56, 0], [BAR_CLAMP[0] + 0.4, BAR_CLAMP[1] + 0.56, 0], 0, true);
+  b.place3D('aero_tile_1x2',     'DARK_BLUISH_GRAY', 21.6, 37.7, 0, 0, 0, 6, 2.2);
+  // Ribbed Black Bar-Tape Handlebar Tops across Z = -7.6..+7.6 (matching p226!)
   b.tileSpan3D('aero_tube_4',    'BLACK', [BAR_CLAMP[0], BAR_CLAMP[1], -7.6], [BAR_CLAMP[0], BAR_CLAMP[1], 7.6], 0, 8);
-  b.tileSpan3D('aero_tile_1x4',  'BLACK', [BAR_CLAMP[0], BAR_CLAMP[1] + 0.56, -7.2], [BAR_CLAMP[0], BAR_CLAMP[1] + 0.56, 7.2], 0, 4);
+  b.tileSpan3D('aero_tile_1x4',  'BLACK', [BAR_CLAMP[0], BAR_CLAMP[1] + 0.54, -7.2], [BAR_CLAMP[0], BAR_CLAMP[1] + 0.54, 7.2], 0, 4);
   for (const sgn of [-1, 1]) {
     const zBar = sgn * 7.6;
-    b.placeBeam3D('aero_tube_4', 'BLACK', [BAR_CLAMP[0], BAR_CLAMP[1], zBar], [22.4, 40.15, zBar], 0, true);
-    b.place3D('drop_bar_hook',   'BLACK', 22.2, 37.4, zBar, 0, 0, 0);
-    b.placeBeam3D('aero_tube_4', 'BLACK', [22.2, 34.65, zBar], [19.4, 35.15, zBar], 0, true);
+    b.placeBeam3D('aero_tube_4', 'BLACK', [BAR_CLAMP[0], BAR_CLAMP[1], zBar], [21.8, 37.35, zBar], 0, true);
+    b.place3D('drop_bar_hook',   'BLACK', 21.6, 34.6, zBar, 0, 0, 0);
+    b.placeBeam3D('aero_tube_4', 'BLACK', [21.6, 31.85, zBar], [18.8, 32.35, zBar], 0, true);
 
-    // Chunky Black STI Rubber Hoods clamped onto drop bar + Ergonomic Curved STI Brake/Shift Lever + Hydraulic Brake Cable
-    b.placeBeam3D('aero_tube_4',     'BLACK',             [23.2, 39.7, zBar], [25.0, 40.6, zBar], 0, true);
-    b.placeBeam3D('aero_tube_4',     'BLACK',             [24.1, 39.0, zBar], [24.9, 41.0, zBar], 0, true);
-    b.place3D('aero_tile_1x2',       'DARK_BLUISH_GRAY',  24.9, 41.15, zBar, 0, 0, 36, 1.5);
-    b.place3D('sti_brake_lever',     'LIGHT_BLUISH_GRAY', 24.45, 38.55, zBar, 0, 0, -12);
-    b.place3D('brake_cable',         'BLACK',             21.8, 38.5, zBar, 0, 0, 0);
+    // Chunky Black STI Rubber Hoods + Light Bluish Gray STI Dual-Control Brake/Shift Lever (exact p.226/p.227!)
+    b.placeBeam3D('aero_tube_4',     'BLACK',             [22.6, 36.9, zBar], [24.4, 37.8, zBar], 0, true);
+    b.placeBeam3D('aero_tube_4',     'BLACK',             [23.5, 36.2, zBar], [24.3, 38.2, zBar], 0, true);
+    b.place3D('aero_tile_1x2',       'DARK_BLUISH_GRAY',  24.3, 38.35, zBar, 0, 0, 36, 1.5);
+    b.place3D('sti_brake_lever',     'LIGHT_BLUISH_GRAY', 23.85, 35.75, zBar, 0, 0, -10);
   }
   addInternalPins([BAR_CLAMP[0], BAR_CLAMP[1], -7.0], [BAR_CLAMP[0], BAR_CLAMP[1], 7.0], 24, 'BLACK');
 
@@ -3629,13 +3627,14 @@ function buildSetRoadBike() {
     b.placeBeam3D('chain_link_1x1', 'FLAT_SILVER', [p0[0], p0[1], zChain], [p1[0], p1[1], zChain], 0, false);
   }
 
-  b.beginStep(8, '加裝下管曜石黑水壺架與燻黑透明裝水運動水壺完工', '於下管鎖上黑色包覆式水壺架，放入燻黑半透明瓶身（#6473422，內含透亮水藍液體層彩蛋）與排檔頭圓頂吸嘴蓋（#3584）組成的可拆卸競速水壺，1,015 片 LEGO Icons #11380 公路車華麗落成！');
+  b.beginStep(8, '加裝下管曜石黑水壺架與燻黑透明裝水運動水壺完工', '對照說明書 p.226 步驟 363：於下管中段鎖上黑色包覆式水壺架，放入燻黑半透明瓶身（#6473422，內含透亮水藍液體層）與圓頂吸嘴蓋（#3584）組成的可拆卸競速水壺，1,015 片 LEGO Icons #11380 公路車華麗落成！');
   const dtAng = Math.atan2(HT_BOT[1] - BB[1], HT_BOT[0] - BB[0]);
   const dtDeg = (dtAng * 180) / Math.PI;
   const ux = Math.cos(dtAng), uy = Math.sin(dtAng);
   const nx = -uy, ny = ux;
-  const bx = BB[0] + (HT_BOT[0] - BB[0]) * 0.34;
-  const by = BB[1] + (HT_BOT[1] - BB[1]) * 0.34;
+  // Official p.226 & p.227: Bottle centered ~44% up the Down Tube right inside the main triangle
+  const bx = BB[0] + (HT_BOT[0] - BB[0]) * 0.44;
+  const by = BB[1] + (HT_BOT[1] - BB[1]) * 0.44;
 
   b.place3D('aero_tile_1x4',  'BLACK', bx + nx * 1.25, by + ny * 1.25, 0, 0, 0, dtDeg, 4.2);
   b.place3D('aero_plate_1x3', 'BLACK', bx - ux * 2.35 + nx * 2.15, by - uy * 2.35 + ny * 2.15, 0, 0, 0, dtDeg + 90, 2.2);
