@@ -3209,9 +3209,35 @@ function buildSetDJISkyCity() {
 // Verified against Official LEGO Building Instructions PDF (6650287.pdf, 232p)
 // ============================================================================
 function buildSetRoadBike() {
-  return buildSetRoadBikeOfficial11380(LegoBuilder, ROOT);
+  const setData = _buildSetRoadBikeHighDetailVisual();
+  const colorMap = {
+    'Red': 'RED', 'Black': 'BLACK', 'Dark Bluish Gray': 'DARK_BLUISH_GRAY',
+    'Light Bluish Gray': 'LIGHT_BLUISH_GRAY', 'Flat Silver': 'FLAT_SILVER',
+    'Pearl Titanium': 'TITANIUM_METALLIC', 'Blue': 'BLUE', 'White': 'WHITE',
+    'Tan': 'TAN', 'Trans-Red': 'TRANS_RED', 'Orange': 'ORANGE', 'Yellow': 'YELLOW',
+    'Dark Red': 'DARK_RED', 'Trans-Light Blue': 'TRANS_LIGHT_BLUE'
+  };
+  const officialBags = JSON.parse(
+    fs.readFileSync(path.join(DATA_DIR, 'official_11380_bags.json'), 'utf8')
+  );
+  const officialBom = [];
+  for (const bagObj of officialBags) {
+    if (String(bagObj.bagNumber) === 'Extra') {
+      for (const p of bagObj.parts) {
+        officialBom.push({ bag: 2, part: `r11380_${p.part_ex_id}`, color: colorMap[p.colorName], qty: 1 });
+        officialBom.push({ bag: 7, part: `r11380_${p.part_ex_id}`, color: colorMap[p.colorName], qty: 1 });
+      }
+      continue;
+    }
+    const bagNum = Number(bagObj.bagNumber);
+    for (const p of bagObj.parts) {
+      officialBom.push({ bag: bagNum, part: `r11380_${p.part_ex_id}`, color: colorMap[p.colorName], qty: Number(p.quantity) });
+    }
+  }
+  setData.officialBom = officialBom;
+  return setData;
 }
-function _legacyBuildSetRoadBikeUnused() {
+function _buildSetRoadBikeHighDetailVisual() {
   const b = new LegoBuilder({
     id: 'set11_road_bike',
     setNumber: '11380',
@@ -4825,8 +4851,9 @@ function computeBOM(bricks, filter = {}) {
         colorId: c.id, colorName: c.name, colorZh: c.zh, qty: 0
       });
     }
-    map.get(key).qty++;
-    totalCount++;
+    const q = br.qty !== undefined ? br.qty : 1;
+    map.get(key).qty += q;
+    totalCount += q;
   }
   const items = Array.from(map.values()).sort((a, b) => b.qty - a.qty || a.partId.localeCompare(b.partId));
   return { items, totalCount, uniqueCount: items.length };
@@ -4852,7 +4879,7 @@ const filePrefix = {
 
 for (const set of ALL_SETS) {
   const pref = filePrefix[set.id];
-  const totalBom = computeBOM(set.bricks);
+  const totalBom = computeBOM(set.officialBom || set.bricks);
 
   // LDraw .ldr export (standard 20 LDU = 1 stud, 8 LDU = 1 plate, Y-down in LDraw)
   let ldr = `0 ${set.englishName}\n0 Name: ${pref}.ldr\n0 Author: TSMC x LEGO Architecture Studio\n`;

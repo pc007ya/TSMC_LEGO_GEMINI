@@ -531,7 +531,7 @@ export class UIController {
     this.el.explodeSlider.value = '0';
 
     // Update Showcase Info Card
-    const bom = computeBOM(this.currentSet.bricks);
+    const bom = computeBOM(this.currentSet.officialBom || this.currentSet.bricks);
     this.el.infoSetNumber.textContent = `#${this.currentSet.setNumber}`;
     this.el.infoPieceCount.textContent = `${bom.totalCount} PCS`;
     this.el.infoTitle.textContent = this.currentSet.name;
@@ -969,15 +969,20 @@ export class UIController {
   openBOMModal(bagFilter = 'all') {
     this.bomBagFilter = String(bagFilter);
     this.el.bomModalTitle.textContent = `#${this.currentSet.setNumber} ${this.currentSet.name} — 零件 BOM 表`;
-    const totalBom = computeBOM(this.currentSet.bricks);
-    this.el.bomModalSub.textContent = `共 ${totalBom.totalCount} 件積木・分 ${this.currentSet.bags.length} 包封裝（自訂與未核實料號不可直接下單）`;
+    const bomSrc = this.currentSet.officialBom || this.currentSet.bricks;
+    const totalBom = computeBOM(bomSrc);
+    const bomNote = this.currentSet.officialBom
+      ? '官方 1:1 實物零件表・177 種官方 Design ID'
+      : '自訂與未核實料號不可直接下單';
+    this.el.bomModalSub.textContent = `共 ${totalBom.totalCount} 件積木・分 ${this.currentSet.bags.length} 包封裝（${bomNote}）`;
 
-    // Dynamically render filter pills for 4-bag or 6-bag sets
+    // Dynamically render filter pills for 4-bag, 6-bag, or 8-bag sets
     this.el.bomFilters.innerHTML = [
-      `<button class="filter-pill ${this.bomBagFilter === 'all' ? 'active' : ''}" data-bag="all">全部零件</button>`,
-      ...this.currentSet.bags.map(bag =>
-        `<button class="filter-pill ${this.bomBagFilter === String(bag.id) ? 'active' : ''}" data-bag="${bag.id}">第 ${bag.id} 包</button>`
-      )
+      `<button class="filter-pill ${this.bomBagFilter === 'all' ? 'active' : ''}" data-bag="all">全部零件 (${totalBom.totalCount})</button>`,
+      ...this.currentSet.bags.map(bag => {
+        const bagQty = computeBOM(bomSrc, { bag: bag.id }).totalCount;
+        return `<button class="filter-pill ${this.bomBagFilter === String(bag.id) ? 'active' : ''}" data-bag="${bag.id}">第 ${bag.id} 包 (${bagQty})</button>`;
+      })
     ].join('');
 
     this._renderBOMTable();
@@ -986,7 +991,7 @@ export class UIController {
 
   _renderBOMTable() {
     const filter = this.bomBagFilter === 'all' ? {} : { bag: Number(this.bomBagFilter) };
-    const bom = computeBOM(this.currentSet.bricks, filter);
+    const bom = computeBOM(this.currentSet.officialBom || this.currentSet.bricks, filter);
 
     this.el.bomTableBody.innerHTML = bom.items.map(item => `
       <tr data-part="${item.partKey}" data-color="${item.colorKey}" title="點擊檢閱獨立 3D 零件">

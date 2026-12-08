@@ -40,8 +40,9 @@ export function computeBOM(bricks, filter = {}) {
         qty: 0
       });
     }
-    map.get(key).qty += 1;
-    totalCount += 1;
+    const q = b.qty !== undefined ? b.qty : 1;
+    map.get(key).qty += q;
+    totalCount += q;
   }
 
   const items = Array.from(map.values()).sort((a, b) => {
@@ -58,15 +59,19 @@ export function computeBOM(bricks, filter = {}) {
 
 /**
  * Computes bag-level summaries (piece counts, step ranges) for a set.
+ * When setData.officialBom is provided, bag piece counts and BOM items reflect
+ * the 100% official LEGO polybag inventory while steps remain synced to 3D build steps.
  */
 export function computeBagSummaries(setData) {
+  const bomSource = setData.officialBom || setData.bricks;
   return setData.bags.map(bagMeta => {
     const bagBricks = setData.bricks.filter(b => b.bag === bagMeta.id);
     const stepNums = [...new Set(bagBricks.map(b => b.step))].sort((a, b) => a - b);
-    const bom = computeBOM(bagBricks);
+    const bagBomEntries = bomSource.filter(b => b.bag === bagMeta.id);
+    const bom = computeBOM(bagBomEntries);
     return {
       ...bagMeta,
-      pieceCount: bagBricks.length,
+      pieceCount: bom.totalCount,
       uniqueParts: bom.uniqueCount,
       steps: stepNums,
       bom
