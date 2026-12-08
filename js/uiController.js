@@ -152,6 +152,7 @@ export class UIController {
 
       studioToolbar: $('studioToolbar'),
       btnAutoRotate: $('btnAutoRotate'),
+      btnPedalSpin: $('btnPedalSpin'),
       explodeSlider: $('explodeSlider'),
       btnStickerFocus: $('btnStickerFocus'),
       btnResetCam: $('btnResetCam'),
@@ -387,6 +388,15 @@ export class UIController {
       this.engine.setAutoRotate(next);
     });
 
+    if (this.el.btnPedalSpin) {
+      this.el.btnPedalSpin.addEventListener('click', () => {
+        const next = this.el.btnPedalSpin.getAttribute('aria-pressed') !== 'true';
+        this.el.btnPedalSpin.setAttribute('aria-pressed', String(next));
+        this.engine.setDrivetrainSpin(next);
+        if (next) this.showToast('⚙️ 踩踏驅動已啟動：曲柄帶動 64T 大盤 → 72 目鏈條 → 20T 飛輪與後輪 (3.2×)');
+      });
+    }
+
     this.el.explodeSlider.addEventListener('input', e => {
       const factor = Number(e.target.value) / 100;
       this.engine.setExplodeFactor(factor);
@@ -558,6 +568,11 @@ export class UIController {
 
     // Reset explode slider
     this.el.explodeSlider.value = '0';
+    if (this.el.btnPedalSpin) {
+      const hasDrive = !!this.currentSet.drivetrain;
+      this.el.btnPedalSpin.classList.toggle('hidden', !hasDrive);
+      this.el.btnPedalSpin.setAttribute('aria-pressed', 'false');
+    }
 
     // Update Showcase Info Card
     const bom = computeBOM(this.currentSet.officialBom || this.currentSet.bricks);

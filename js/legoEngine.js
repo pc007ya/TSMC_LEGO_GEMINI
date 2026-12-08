@@ -2529,7 +2529,14 @@ export class LegoEngine {
   _writeEntryTransform(entry, yPos, visible) {
     if (entry.kind === 'mesh') {
       entry.mesh.visible = visible;
-      if (visible) entry.mesh.position.set(entry.basePos.x, yPos, entry.basePos.z);
+      if (visible) {
+        const po = entry.pivotOffset;
+        entry.mesh.position.set(
+          entry.basePos.x - (po ? po.x : 0),
+          yPos - (po ? po.y : 0),
+          entry.basePos.z - (po ? po.z : 0)
+        );
+      }
       return;
     }
     const d = this._dummy;
@@ -2708,6 +2715,7 @@ export class LegoEngine {
       }
     }
 
+    this._setupDrivetrain(setData);
     this.resetCamera(setData);
     if (mode === 'assembly') this.setAssemblyStep(0, false);
   }
@@ -3046,8 +3054,107 @@ export class LegoEngine {
       }
     }
 
+    const dt = Math.min(now - (this._lastFrameTime || now), 0.05);
+    this._lastFrameTime = now;
+    if (this.drivetrainSpin && this._drivetrain && this.explodeFactor === 0) {
+      const dr = this._drivetrain;
+      const dAng = -dt * 2.2; // Clockwise pedaling (right-hand drive side view)
+      dr.crankAngle += dAng;
+      if (dr.crankPivot) dr.crankPivot.rotation.z = dr.crankAngle;
+      if (dr.rearWheelPivot) dr.rearWheelPivot.rotation.z = dr.crankAngle * dr.gearRatio;
+      const ca = Math.cos(dr.crankAngle), sa = Math.sin(dr.crankAngle);
+      for (const p of dr.pedals) {
+        p.mesh.position.set(
+          dr.bb[0] + p.dx * ca - p.dy * sa,
+          dr.bb[1] + p.dx * sa + p.dy * ca,
+          p.z
+        );
+      }
+      for (const pul of dr.pulleys) {
+        pul.rotation.z -= dAng * 4.5;
+      }
+      if (dr.chainLinks.length > 1) {
+        const n = dr.chainLinks.length;
+        // 64T chainring advances ~64 links per crank revolution (clockwise = -crankAngle)
+        dr.chainPhase = ((dr.chainPhase + (-dAng / (Math.PI * 2)) * 64) % n + n) % n;
+        for (let i = 0; i < n; i++) {
+          const idxF = (i + dr.chainPhase) % n;
+          const i0 = Math.floor(idxF);
+          const i1 = (i0 + 1) % n;
+          const frac = idxF - i0;
+          const p0 = dr.chainPoses[i0], p1 = dr.chainPoses[i1];
+          dr.chainLinks[i].position.lerpVectors(p0.pos, p1.pos, frac);
+          dr.chainLinks[i].quaternion.slerpQuaternions(p0.quat, p1.quat, frac);
+        }
+      }
+    }
+
     this.controls.update();
     this.renderer.render(this.scene, this.camera);
+  }
+
+  _setupDrivetrain(setData) {
+    this._drivetrain = null;
+    this.drivetrainSpin = false;
+    if (!setData || !setData.drivetrain) return;
+    const { bb, rw, gearRatio = 3.2 } = setData.drivetrain;
+
+    const crankPivot = new THREE.Group();
+    crankPivot.position.set(bb[0] * STUD, bb[1] * STUD, bb[2] * STUD);
+    this.modelGroup.add(crankPivot);
+
+    const rearWheelPivot = new THREE.Group();
+    rearWheelPivot.position.set(rw[0] * STUD, rw[1] * STUD, rw[2] * STUD);
+    this.modelGroup.add(rearWheelPivot);
+
+    const pedals = [];
+    const pulleys = [];
+    const chainLinks = [];
+    const chainPoses = [];
+
+    for (const entry of this.brickEntries) {
+      if (entry.kind !== 'mesh' || !entry.data.anim) continue;
+      const tag = entry.data.anim;
+      const m = entry.mesh;
+      if (tag === 'crank') {
+        m.position.sub(crankPivot.position);
+        crankPivot.add(m);
+        entry.pivotOffset = crankPivot.position.clone();
+      } else if (tag === 'rear_wheel') {
+        m.position.sub(rearWheelPivot.position);
+        rearWheelPivot.add(m);
+        entry.pivotOffset = rearWheelPivot.position.clone();
+      } else if (tag === 'pedal') {
+        pedals.push({
+          mesh: m,
+          dx: m.position.x - crankPivot.position.x,
+          dy: m.position.y - crankPivot.position.y,
+          z: m.position.z
+        });
+      } else if (tag === 'pulley') {
+        pulleys.push(m);
+      } else if (tag === 'chain') {
+        chainLinks.push(m);
+        chainPoses.push({ pos: m.position.clone(), quat: m.quaternion.clone() });
+      }
+    }
+
+    this._drivetrain = {
+      bb: [crankPivot.position.x, crankPivot.position.y, crankPivot.position.z],
+      gearRatio,
+      crankPivot,
+      rearWheelPivot,
+      pedals,
+      pulleys,
+      chainLinks,
+      chainPoses,
+      crankAngle: 0,
+      chainPhase: 0
+    };
+  }
+
+  setDrivetrainSpin(enabled) {
+    this.drivetrainSpin = !!enabled && !!this._drivetrain;
   }
 
   /**

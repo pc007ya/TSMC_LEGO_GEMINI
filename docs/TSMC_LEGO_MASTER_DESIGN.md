@@ -1,4 +1,4 @@
-# TSMC × LEGO Architecture — 全系列設計總覽與總表 BOM (49289 PCS)
+# TSMC × LEGO Architecture — 全系列設計總覽與總表 BOM (48774 PCS)
 
 🌐 **GitHub Pages 3D 互動工坊**：[https://pc007ya.github.io/TSMC_LEGO_GEMINI/](https://pc007ya.github.io/TSMC_LEGO_GEMINI/)
 
@@ -14,12 +14,12 @@
 | **#21042** | 臺中綠美圖 UCS 典藏版 | 76 × 52 | **13855** | 28 | 6 包 / 17 步 | [MD](./SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY_MANUAL.md) · [CSV](./SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY_BOM.csv) · [LDR](./SET08_21042_TAICHUNG_GREEN_MUSEUMBRARY.ldr) |
 | **#21043** | 臺中市政府・臺灣大道市政大樓 UCS 典藏版 | 76 × 48 | **8338** | 67 | 6 包 / 16 步 | [MD](./SET09_21043_TAICHUNG_CITY_HALL_MANUAL.md) · [CSV](./SET09_21043_TAICHUNG_CITY_HALL_BOM.csv) · [LDR](./SET09_21043_TAICHUNG_CITY_HALL.ldr) |
 | **#21044** | 大疆天空之城 DJI Sky City (MOC-244414 1:800 精準還原版) | 30 × 22 | **3481** | 83 | 6 包 / 13 步 | [MD](./SET10_21044_DJI_SKY_CITY_MANUAL.md) · [CSV](./SET10_21044_DJI_SKY_CITY_BOM.csv) · [LDR](./SET10_21044_DJI_SKY_CITY.ldr) |
-| **#11380** | LEGO Icons 公路車 (Road Bike) | 76 × 24 | **1015** | 41 | 8 包 / 24 步 | [MD](./SET11_11380_ROAD_BIKE_MANUAL.md) · [CSV](./SET11_11380_ROAD_BIKE_BOM.csv) · [LDR](./SET11_11380_ROAD_BIKE.ldr) |
+| **#11380** | LEGO Icons 公路車 (Road Bike) | 76 × 24 | **500** | 41 | 8 包 / 24 步 | [MD](./SET11_11380_ROAD_BIKE_MANUAL.md) · [CSV](./SET11_11380_ROAD_BIKE_BOM.csv) · [LDR](./SET11_11380_ROAD_BIKE.ldr) |
 | **#42238** | Ducati Desmo450 MX Factory 摩托車 | 39 × 14 | **457** | 46 | 3 包 / 18 步 | [MD](./SET12_42238_DUCATI_MX_MANUAL.md) · [CSV](./SET12_42238_DUCATI_MX_BOM.csv) · [LDR](./SET12_42238_DUCATI_MX.ldr) |
 | **#21592** | 掘作のフリーレン (Minecraft #21592 改組) | 18 × 10 | **272** | 79 | 3 包 / 18 步 | [MD](./SET13_21592_FRIEREN_MANUAL.md) · [CSV](./SET13_21592_FRIEREN_BOM.csv) · [LDR](./SET13_21592_FRIEREN.ldr) |
 | **#60512** | LEGO City #60512 — 登山車運輸車大冒險 | 22 × 14 | **157** | 87 | 3 包 / 13 步 | [MD](./SET14_60512_MTB_VAN_MANUAL.md) · [CSV](./SET14_60512_MTB_VAN_BOM.csv) · [LDR](./SET14_60512_MTB_VAN.ldr) |
 
-- **全系列 14 組合計總零件數**：**49289 PCS**
+- **全系列 14 組合計總零件數**：**48774 PCS**
 - **全系列不重複 (料號 × 顏色) 總數**：**474 項**
 
 ## 全系列 14 組合併採購 BOM
@@ -39,7 +39,6 @@
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 純白 (White) | #1 | **834** |
 | `2412b` | 垂直格柵核心筒組件 (2412b) | Tile 1 x 2 Grille (Vertical Core SNOT) | 淺藍灰 (Light Bluish Gray) | #194 | **788** |
 | `3024` | 1×1 單點薄板 | Plate 1 x 1 | 深松綠 (Dark Green) | #141 | **680** |
-| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 曜石黑 (Black) | #26 | **674** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 沙漠米 (Tan) | #5 | **644** |
 | `3070b` | 1×1 單格光磚 | Tile 1 x 1 | 透亮水藍 (Trans-Light Blue) | #42 | **618** |
 | `3023` | 1×2 薄板 | Plate 1 x 2 | 透深寶藍 (Trans-Dark Blue) | #33 | **555** |
@@ -59,6 +58,7 @@
 | `3710` | 1×4 薄板 | Plate 1 x 4 | 透深寶藍 (Trans-Dark Blue) | #33 | **185** |
 | `3004` | 1×2 標準磚 | Brick 1 x 2 | 純白 (White) | #1 | **178** |
 | `3005` | 1×1 柱磚 | Brick 1 x 1 | 深藍灰 (Dark Bluish Gray) | #199 | **177** |
+| `2780` | 科技摩擦插銷 (2780) | Technic Pin with Friction Ridges | 曜石黑 (Black) | #26 | **159** |
 | `92438` | 8×16 基礎薄板 | Plate 8 x 16 | 淺藍灰 (Light Bluish Gray) | #194 | **150** |
 | `3005` | 1×1 柱磚 | Brick 1 x 1 | 透亮水藍 (Trans-Light Blue) | #42 | **144** |
 | `3062b` | 1×1 圓柱磚 | Brick, Round 1 x 1 | 紅棕 (Reddish Brown) | #192 | **116** |
@@ -90,9 +90,9 @@
 | `2412b` | 1×2 散熱格柵光磚 | Tile, Modified 1 x 2 Grille | 純白 (White) | #1 | **56** |
 | `3460` | 1×8 細長薄板 | Plate 1 x 8 | 透亮水藍 (Trans-Light Blue) | #42 | **55** |
 | `2412b` | 1×2 散熱格柵光磚 | Tile, Modified 1 x 2 Grille | 深藍灰 (Dark Bluish Gray) | #199 | **53** |
-| `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 台積紅 (Bright Red) | #21 | **53** |
 | `3010` | 1×4 牆磚 | Brick 1 x 4 | 淺藍灰 (Light Bluish Gray) | #194 | **53** |
 | `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 台積紅 (Bright Red) | #21 | **52** |
+| `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 台積紅 (Bright Red) | #21 | **51** |
 | `3004` | 1×2 標準磚 | Brick 1 x 2 | 透亮水藍 (Trans-Light Blue) | #42 | **51** |
 | `3460` | 1×8 細長薄板 | Plate 1 x 8 | 淺藍灰 (Light Bluish Gray) | #194 | **49** |
 | `3009` | 1×6 長牆磚 | Brick 1 x 6 | 深藍灰 (Dark Bluish Gray) | #199 | **48** |
@@ -108,10 +108,10 @@
 | `77850` | 1×3 圓端流線連接板 (77850) | Plate Special 1 x 3 Rounded Open Studs | 台積紅 (Bright Red) | #21 | **39** |
 | `3666` | 1×6 細長薄板 | Plate 1 x 6 | 淺藍灰 (Light Bluish Gray) | #194 | **38** |
 | `79756` | 1×4 雙側流線破風車架磚 (79756) | Brick Curved 1 x 4 x 2/3 Double No Studs | 曜石黑 (Black) | #26 | **38** |
+| `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 曜石黑 (Black) | #26 | **36** |
 | `4073` | 1×1 圓薄片 | Plate, Round 1 x 1 | 沙漠米 (Tan) | #5 | **36** |
 | `3062b` | 1×1 圓柱磚 | Brick, Round 1 x 1 | 金屬銀 (Flat Silver) | #315 | **35** |
 | `6636` | 1×6 長條光磚 | Tile 1 x 6 | 深藍灰 (Dark Bluish Gray) | #199 | **35** |
-| `2431a` | 1×4 車架平滑飾板 (2431) | Tile 1 x 4 Smooth Frame Cladding | 曜石黑 (Black) | #26 | **34** |
 | `98138f` | 1×1 冷卻風扇圓磚 | Tile, Round 1 x 1 Cooling Fan | 金屬銀 (Flat Silver) | #315 | **34** |
 | `3069b` | 1×2 光磚 | Tile 1 x 2 | 深藍灰 (Dark Bluish Gray) | #199 | **33** |
 | `3705` | 4L 科技十字軸 (3705) | Technic Axle 4L | 曜石黑 (Black) | #26 | **33** |

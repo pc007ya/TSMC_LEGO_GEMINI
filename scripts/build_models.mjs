@@ -109,6 +109,10 @@ class LegoBuilder {
    * True 3D placement helper (all coordinates cx, yStud, cz in 1.0-stud = 8.0mm units;
    * Euler angles rxDeg, ryDeg, rzDeg applied in intrinsic ZYX order).
    */
+  setAnim(tag) {
+    this.currentAnim = tag || null;
+  }
+
   place3D(part, color, cx, yStud, cz, rxDeg = 0, ryDeg = 0, rzDeg = 0, len = undefined) {
     const def = PARTS[part];
     if (!def) throw new Error(`Unknown part: ${part}`);
@@ -127,6 +131,7 @@ class LegoBuilder {
       step: this.currentStep
     };
     if (len !== undefined) entry.len = Number(len.toFixed(3));
+    if (this.currentAnim) entry.anim = this.currentAnim;
     this.bricks.push(entry);
   }
 
@@ -3235,6 +3240,7 @@ function buildSetRoadBike() {
     }
   }
   setData.officialBom = officialBom;
+  setData.drivetrain = { bb: [-4.2, 13.7, 0], rw: [-23.3, 17.0, 0], gearRatio: 3.2 };
   return setData;
 }
 function _buildSetRoadBikeHighDetailVisual() {
@@ -3275,20 +3281,9 @@ function _buildSetRoadBikeHighDetailVisual() {
   const HT_TOP = [15.65, 35.9, 0];// Head tube upper lug flush with top tube (exact p.156/p.204)
   const FK_CRN = [17.1, 31.3, 0];// Front fork crown
 
-  // Helper: place internal SNOT Technic core pins along any 3D segment (hidden cleanly inside hollow tubes)
-  const addInternalPins = (p1, p2, count, color = 'BLACK') => {
-    for (let i = 0; i < count; i++) {
-      const t = (i + 0.5) / count;
-      b.place3D(
-        'technic_pin',
-        color,
-        p1[0] + (p2[0] - p1[0]) * t,
-        p1[1] + (p2[1] - p1[1]) * t,
-        p1[2] + (p2[2] - p1[2]) * t,
-        0, 90, 0, 0.42
-      );
-    }
-  };
+  // Official 1,015-pc BOM is now supplied directly via setData.officialBom;
+  // zero dummy internal filler pins needed in the 3D visual mesh (prevents floating black beads).
+  const addInternalPins = () => {};
 
   // Helper: build a complete 241x12mm Aero Road Wheel (1x 7970 tyre, 12x 7978 rim segments, 12x 7967 spokes)
   const buildWheel = (hub, isRear, stepRim, stepTyre) => {
@@ -3381,7 +3376,8 @@ function _buildSetRoadBikeHighDetailVisual() {
   // BAG 2: Rear Wheel (7970 Tyre, 12x 7978 Rim, 12x 7967 Spokes, Disc & 20T)
   // ==========================================================================
   b.beginStep(2, '組裝後花鼓總成、左側通風碟煞盤與右側 7161 20齒單向棘輪飛輪', '貫穿後輪十字花鼓軸，於左側（-Z）裝上金屬銀打孔碟煞盤，右側驅動端（+Z）安裝內建單向棘輪機構的 20 齒飛輪組。');
-  b.placeBeam3D('technic_axle_4', 'BLACK', [RW[0], RW[1], -2.2], [RW[0], RW[1], 2.2], 0, true);
+  b.setAnim('rear_wheel');
+  b.placeBeam3D('technic_axle_4', 'BLACK', [RW[0], RW[1], -2.35], [RW[0], RW[1], 2.35], 0, true);
   b.placeBeam3D('aero_tube_4', 'DARK_BLUISH_GRAY', [RW[0], RW[1], -0.65], [RW[0], RW[1], 0.65], 0, true);
   for (const sgn of [-1, 1]) {
     b.place3D('aero_plate_1x3', 'TITANIUM_METALLIC', RW[0], RW[1], sgn * 0.46, 0, 0, 0, 2.6);
@@ -3395,53 +3391,56 @@ function _buildSetRoadBikeHighDetailVisual() {
   buildWheel(RW, true, null, () => {
     b.beginStep(2, '套入後輪 7970 巨型公路車橡膠外胎並安放於訓練展示架', '將直徑 241mm 的 #7970 霧黑橡膠光頭胎包覆於鈦金屬破風輪圈外緣，裝上金屬銀法式氣嘴後穩固嵌入 A 字展示架托座。');
   });
+  b.setAnim(null);
 
   // ==========================================================================
   // BAG 3: Bright Red Rear Triangle, Stepped Chainstays & Sleek Seatstays (p096/p132/p226)
   // ==========================================================================
   b.beginStep(3, '組裝亮紅階梯式後勾爪盒、左側碟煞卡鉗與右側後變速雙導輪擺臂', '依說明書 p.96 與 p.226 拼出寬厚亮紅後勾爪與 1×3 圓端三孔耳片，左側卡入黑色油壓碟煞卡鉗，右側組裝後變速吊耳與上下雙導輪籠。');
   for (const sgn of [-1, 1]) {
-    b.place3D('aero_tube_4',    'RED', RW[0] + 0.5, RW[1] + 0.1, sgn * 1.78, 0, 0, 14, 2.8);
-    b.place3D('aero_lug_3stud', 'RED', RW[0] + 1.8, RW[1] - 0.35, sgn * 1.98, 0, 0, -10, 2.9);
+    b.place3D('aero_tube_4',    'RED', RW[0] + 0.5, RW[1] + 0.1, sgn * 2.02, 0, 0, 14, 2.8);
+    b.place3D('aero_lug_3stud', 'RED', RW[0] + 1.8, RW[1] - 0.35, sgn * 2.18, 0, 0, -10, 2.9);
   }
   // Rear hydraulic disc brake caliper on -Z
   b.place3D('aero_tube_4',    'BLACK',            RW[0] + 1.95, RW[1] + 1.55, -1.05, 0, 0, -40, 2.2);
   b.place3D('aero_tile_1x2',  'LIGHT_BLUISH_GRAY', RW[0] + 2.05, RW[1] + 1.65, -1.42, 90, 0, -40, 1.4);
 
   // Rear derailleur hanger, parallelogram body & twin toothed jockey pulleys hanging clearly below rear hub on +Z
-  b.placeBeam3D('aero_plate_1x3', 'BLACK',            [RW[0] + 0.2, RW[1] - 0.4, 1.78], [-22.6, 12.6, 1.78], 90, true);
+  b.placeBeam3D('aero_plate_1x3', 'BLACK',            [RW[0] + 0.2, RW[1] - 0.4, 1.92], [-22.6, 12.6, 1.78], 90, true);
   b.placeBeam3D('aero_plate_1x3', 'DARK_BLUISH_GRAY', [-22.6, 12.6, 1.82],              [-21.8,  8.6, 1.82], 90, true);
   b.placeBeam3D('aero_tile_1x4',  'BLACK',            [-22.6, 12.6, 1.12],              [-21.8,  8.6, 1.12], 90, true);
+  b.setAnim('pulley');
   b.place3D('jockey_pulley', 'DARK_BLUISH_GRAY', -22.6, 12.6, 1.46, 0, 0, 0);
   b.place3D('jockey_pulley', 'DARK_BLUISH_GRAY', -21.8,  8.6, 1.46, 0, 0, 0);
+  b.setAnim(null);
   addInternalPins([RW[0], RW[1], -1.8], [-22.2, 9.6, 1.6], 12, 'BLACK');
 
-  b.beginStep(3, '建構亮紅階梯折角式雙後下叉（Stepped Aero Chainstays）', '還原說明書 p.96 與 p.226 的經典兩段折角後下叉：後段寬厚水平亮紅方塊銜接勾爪，中前段平滑斜降收攏至五通中軸。');
+  b.beginStep(3, '建構亮紅階梯折角式雙後下叉（Stepped Aero Chainstays）', '還原說明書 p.96 與 p.226 的經典兩段折角後下叉：後段外擴至 Z = ±2.04 完全避開 241mm 後輪胎（+0.35 格安全氣隙），通過輪胎外緣後再平滑收攏至五通中軸。');
   for (const sgn of [-1, 1]) {
-    const zRear = sgn * 1.76;
-    const zMid = sgn * 1.56;
-    const zBB = sgn > 0 ? 0.96 : -1.20;
+    const zRear = sgn * 2.12;
+    const zMid  = sgn * 2.04;
+    const zBB   = sgn * 1.44;
     const pRear = [RW[0] + 1.2, RW[1] - 0.25, zRear];
-    const pKink = [RW[0] + 6.4, RW[1] - 1.10, zMid];
+    const pKink = [RW[0] + 13.6, RW[1] - 2.25, zMid];
     const pBB   = [BB[0] - 0.5, BB[1] - 0.10, zBB];
-    // Rear stepped chunky block (p096/p226 signature detail!)
-    b.tileSpan3D('aero_tube_4',   'RED', pRear, pKink, 0, 2);
-    b.tileSpan3D('aero_tile_1x4', 'RED', [pRear[0], pRear[1] + 0.58, zRear], [pKink[0], pKink[1] + 0.58, zMid], 0, 2);
-    // Forward tapered aero stay into BB (with black drive-side chainstay protector)
-    b.tileSpan3D('aero_tube_4',   'RED', pKink, pBB, 0, 3);
-    b.tileSpan3D('aero_tile_1x4', sgn > 0 ? 'BLACK' : 'RED', [pKink[0], pKink[1] + 0.55, zMid], [pBB[0], pBB[1] + 0.52, zBB], 0, 3);
+    // Wide rear stay clearing the ±0.77 rear tyre with >0.35 stud air gap
+    b.tileSpan3D('aero_tube_4',   'RED', pRear, pKink, 0, 3);
+    b.tileSpan3D('aero_tile_1x4', sgn > 0 ? 'BLACK' : 'RED', [pRear[0], pRear[1] + 0.56, zRear], [pKink[0], pKink[1] + 0.56, zMid], 0, 3);
+    // Forward tapered aero stay into BB (clears rear tyre completely!)
+    b.tileSpan3D('aero_tube_4',   'RED', pKink, pBB, 0, 2);
+    b.tileSpan3D('aero_tile_1x4', sgn > 0 ? 'BLACK' : 'RED', [pKink[0], pKink[1] + 0.54, zMid], [pBB[0], pBB[1] + 0.52, zBB], 0, 2);
     addInternalPins(pRear, pBB, 20, 'BLACK');
   }
 
-  b.beginStep(3, '安裝細長平滑亮紅下移式雙後上叉（Dropped Aero Seatstays）', '對照說明書 p.96 綠色箭頭組裝步驟：以平滑無孔的亮紅纖細破風斜桿自後勾爪攀升至立管中上段（Y = 30.8），尾端卡入亮紅氣動轉接耳。');
+  b.beginStep(3, '安裝細長平滑亮紅下移式雙後上叉（Dropped Aero Seatstays）', '對照說明書 p.96 綠色箭頭組裝步驟：雙後上叉外擴至 Z = ±2.08 → ±1.48，通過輪胎外緣處維持 +0.37 格淨空不干涉胎壁，直抵立管中上段（Y = 30.8）。');
   for (const sgn of [-1, 1]) {
-    const pStart = [RW[0] + 0.6, RW[1] + 0.65, sgn * 1.68];
-    const pEnd = [SS_LUG[0], SS_LUG[1], sgn * 0.92];
+    const pStart = [RW[0] + 0.6, RW[1] + 0.65, sgn * 2.08];
+    const pEnd = [SS_LUG[0], SS_LUG[1], sgn * 1.48];
     b.tileSpan3D('aero_plate_1x3', 'RED', pStart, pEnd, 90, 5);
     b.tileSpan3D('aero_tile_1x4',  'RED', [pStart[0], pStart[1] + 0.22, pStart[2]], [pEnd[0], pEnd[1] + 0.22, pEnd[2]], 0, 5);
     addInternalPins(pStart, pEnd, 16, 'BLACK');
   }
-  b.placeBeam3D('aero_plate_1x3', 'RED', [SS_LUG[0], SS_LUG[1], -1.15], [SS_LUG[0], SS_LUG[1], 1.15], 0, true);
+  b.placeBeam3D('aero_plate_1x3', 'RED', [SS_LUG[0], SS_LUG[1], -1.56], [SS_LUG[0], SS_LUG[1], 1.56], 0, true);
 
   // ==========================================================================
   // BAG 4: Faceted Seat Tube, 3-Stud Seat Cluster, Seatpost, Saddle & Tail Light (p132/p226/p227)
@@ -3477,7 +3476,7 @@ function _buildSetRoadBikeHighDetailVisual() {
   // BAG 5: Bottom Bracket, 64T Chainring, Thick Aero Cranks & Clipless SPD-SL Pedals (p226/p227)
   // ==========================================================================
   b.beginStep(5, '組裝五通中軸強化結構盒與 79393 彎月弧形前變速導板', '於車架最低重心五通處（X = -4.2, Y = 13.7）組裝曜石黑氣動整流底殼，並在立管下段鎖上黑色致動盒與 #79393 銀灰彎月弧形前變速導鏈籠。');
-  b.placeBeam3D('technic_axle_4', 'BLACK', [BB[0], BB[1], -2.35], [BB[0], BB[1], 2.35], 0, true);
+  b.placeBeam3D('technic_axle_4', 'BLACK', [BB[0], BB[1], -2.85], [BB[0], BB[1], 2.85], 0, true);
   b.placeBeam3D('aero_tube_4',    'BLACK', [BB[0] - 1.2, BB[1] - 0.35, 0], [BB[0] + 3.4, BB[1] + 0.95, 0], 0, true);
   b.placeBeam3D('aero_tile_1x4',  'BLACK', [BB[0] - 0.5, BB[1] - 0.95, 0], [BB[0] + 3.8, BB[1] + 0.55, 0], 0, true);
   // Prominent Front Derailleur actuator housing + curved silver guide cage hovering over 64T chainring!
@@ -3486,24 +3485,27 @@ function _buildSetRoadBikeHighDetailVisual() {
   b.place3D('macaroni_3x3',   'FLAT_SILVER',       -4.8, 17.6, 1.62, 0, 0, 58);
   addInternalPins([BB[0] - 1.0, BB[1], -1.2], [BB[0] + 2.0, BB[1] + 0.5, 1.2], 24, 'BLACK');
 
-  b.beginStep(5, '安裝 7861 64齒淺藍灰大型大盤齒輪與寬幅破風右驅動曲柄', '對照說明書 p.227：於五通右側扣入 #7861 64 齒大型齒輪大盤，並組裝外覆平滑光磚的寬幅曜石黑破風右曲柄。');
+  b.beginStep(5, '安裝 7861 64齒淺藍灰大型大盤齒輪與寬幅破風右驅動曲柄', '對照說明書 p.227：於五通右側扣入 #7861 64 齒大型齒輪大盤，並組裝外覆平滑光磚的寬幅曜石黑破風右曲柄（支援 360° 踩踏驅動且零干涉後下叉）。');
+  b.setAnim('crank');
   b.place3D('gear_64t', 'LIGHT_BLUISH_GRAY', BB[0], BB[1], 1.52, 0, 0, 18);
-  const CRANK_R_TIP = [-10.4, 11.0, 2.12];
-  // Thick flat-sided aero crank arm (matches p226 & p227!)
-  b.placeBeam3D('stand_leg_clad', 'BLACK', [BB[0], BB[1], 2.12], CRANK_R_TIP, 0, true);
-  b.placeBeam3D('aero_tile_1x4',  'BLACK', [BB[0] - 0.5, BB[1] - 0.22, 2.48], [CRANK_R_TIP[0] + 0.5, CRANK_R_TIP[1] + 0.22, 2.48], 90, true);
-  b.place3D('technic_pin', 'LIGHT_BLUISH_GRAY', BB[0], BB[1], 2.52, 0, 90, 0, 0.6);
+  const CRANK_R_TIP = [-10.4, 11.0, 2.55];
+  b.placeBeam3D('stand_leg_clad', 'BLACK', [BB[0], BB[1], 2.55], CRANK_R_TIP, 0, true);
+  b.placeBeam3D('aero_tile_1x4',  'BLACK', [BB[0] - 0.5, BB[1] - 0.22, 2.90], [CRANK_R_TIP[0] + 0.5, CRANK_R_TIP[1] + 0.22, 2.90], 90, true);
+  b.place3D('technic_pin', 'LIGHT_BLUISH_GRAY', BB[0], BB[1], 2.94, 0, 90, 0, 0.6);
   addInternalPins([BB[0], BB[1], 1.6], CRANK_R_TIP, 18, 'BLACK');
 
-  b.beginStep(5, '安裝左側 180° 寬幅破風曲柄與雙側低風阻 SPD-SL 公路車卡踏', '於五通左側安裝對稱寬幅黑色左曲柄，末端裝上楔形低風阻 SPD-SL 公路車競賽卡踏與金屬銀鎖片。');
-  const CRANK_L_TIP = [2.0, 16.4, -2.12];
-  b.placeBeam3D('stand_leg_clad', 'BLACK', [BB[0], BB[1], -2.12], CRANK_L_TIP, 0, true);
-  b.placeBeam3D('aero_tile_1x4',  'BLACK', [BB[0] + 0.5, BB[1] + 0.22, -2.48], [CRANK_L_TIP[0] - 0.5, CRANK_L_TIP[1] - 0.22, -2.48], 90, true);
-  b.place3D('technic_pin', 'LIGHT_BLUISH_GRAY', BB[0], BB[1], -2.52, 0, 90, 0, 0.6);
+  b.beginStep(5, '安裝左側 180° 寬幅破風曲柄與雙側低風阻 SPD-SL 公路車卡踏', '於五通左側安裝對稱寬幅黑色左曲柄，末端裝上楔形低風阻 SPD-SL 公路車競賽卡踏與金屬銀鎖片（踩踏旋轉時踏板自動維持水平）。');
+  const CRANK_L_TIP = [2.0, 16.4, -2.55];
+  b.placeBeam3D('stand_leg_clad', 'BLACK', [BB[0], BB[1], -2.55], CRANK_L_TIP, 0, true);
+  b.placeBeam3D('aero_tile_1x4',  'BLACK', [BB[0] + 0.5, BB[1] + 0.22, -2.90], [CRANK_L_TIP[0] - 0.5, CRANK_L_TIP[1] - 0.22, -2.90], 90, true);
+  b.place3D('technic_pin', 'LIGHT_BLUISH_GRAY', BB[0], BB[1], -2.94, 0, 90, 0, 0.6);
   for (const [tip, sgn] of [[CRANK_R_TIP, 1], [CRANK_L_TIP, -1]]) {
-    b.placeBeam3D('technic_axle_4', 'DARK_BLUISH_GRAY', [tip[0], tip[1], sgn * 1.9], [tip[0], tip[1], sgn * 4.3], 0, true);
-    b.place3D('spd_pedal', 'BLACK', tip[0], tip[1], sgn * 3.55, 0, 0, 0);
+    b.setAnim('crank');
+    b.placeBeam3D('technic_axle_4', 'DARK_BLUISH_GRAY', [tip[0], tip[1], sgn * 2.35], [tip[0], tip[1], sgn * 4.65], 0, true);
+    b.setAnim('pedal');
+    b.place3D('spd_pedal', 'BLACK', tip[0], tip[1], sgn * 3.90, 0, 0, 0);
   }
+  b.setAnim(null);
   addInternalPins([BB[0], BB[1], -1.6], CRANK_L_TIP, 18, 'BLACK');
 
   // ==========================================================================
@@ -3643,6 +3645,7 @@ function _buildSetRoadBikeHighDetailVisual() {
   };
 
   b.beginStep(8, '扣合前段與上驅動區 36 目 14696 金屬銀強化傳動鏈條', '串接前 36 目 #14696 金屬銀強化傳動鏈條，緊密咬合 64 齒大型大盤前緣齒峰並向後延伸構成上排傳動張力鏈。');
+  b.setAnim('chain');
   for (let i = 0; i < 36; i++) {
     const s0 = (i / 72) * totalChainLen;
     const s1 = ((i + 1) / 72) * totalChainLen;
@@ -3659,6 +3662,7 @@ function _buildSetRoadBikeHighDetailVisual() {
     const p1 = sampleChain(s1);
     b.placeBeam3D('chain_link_1x1', 'FLAT_SILVER', [p0[0], p0[1], zChain], [p1[0], p1[1], zChain], 0, false);
   }
+  b.setAnim(null);
 
   b.beginStep(8, '加裝下管曜石黑水壺架與燻黑透明裝水運動水壺完工', '對照說明書 p.226 步驟 363：於下管中段鎖上黑色包覆式水壺架，放入燻黑半透明瓶身（#6473422，內含透亮水藍液體層）與圓頂吸嘴蓋（#3584）組成的可拆卸競速水壺，1,015 片 LEGO Icons #11380 公路車華麗落成！');
   const dtAng = Math.atan2(HT_BOT[1] - BB[1], HT_BOT[0] - BB[0]);
