@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { LDrawLoader } from 'three/addons/loaders/LDrawLoader.js';
 import { PARTS, COLORS, STUD, PLATE } from './legoCatalog.js';
 
 const GAP = 0.028;
@@ -2566,6 +2567,7 @@ export class LegoEngine {
   }
 
   loadSet(setData, mode = 'showcase') {
+    this.clearLDrawModel(true);
     while (this.modelGroup.children.length > 0) {
       this.modelGroup.remove(this.modelGroup.children[0]);
     }
@@ -3046,5 +3048,85 @@ export class LegoEngine {
 
     this.controls.update();
     this.renderer.render(this.scene, this.camera);
+  }
+
+  /**
+   * Route 2: True Main-Scene Official LDraw (.ldr / .mpd) CAD Loader.
+   * Parses any Studio 2.0 / LDraw .ldr or .mpd file, fetches authentic official
+   * LDraw .dat part geometries from the LDraw Parts Library CDN, calibrates PBR
+   * materials, and mounts the 1:1 brick-by-brick CAD assembly onto the studio turntable.
+   */
+  async loadLDrawModelText(ldrText, label = 'Official LDraw CAD') {
+    const baseUrl = 'https://cdn.jsdelivr.net/gh/gkjohnson/ldraw-parts-library@master/complete/ldraw/';
+    if (!this._sceneLDrawLoader) {
+      const loader = new LDrawLoader();
+      loader.setPartsLibraryPath(baseUrl);
+      this._sceneLDrawLoader = loader;
+    }
+    if (!this.ldrawGroup) {
+      this.ldrawGroup = new THREE.Group();
+      this.scene.add(this.ldrawGroup);
+    }
+    this.clearLDrawModel(false);
+
+    const parsedGroup = await new Promise((resolve, reject) => {
+      this._sceneLDrawLoader.parse(ldrText, resolve, reject);
+    });
+
+    // Convert LDraw coordinates (20 LDU = 1 stud, Y-down) to Studio coordinates (Y-up)
+    parsedGroup.scale.set(0.05, -0.05, 0.05);
+    parsedGroup.traverse((child) => {
+      if (child.isMesh) {
+        child.castShadow = true;
+        child.receiveShadow = true;
+        const mats = Array.isArray(child.material) ? child.material : [child.material];
+        for (const m of mats) {
+          if (m && typeof m.metalness === 'number' && m.metalness > 0.28) {
+            m.metalness = 0.24;
+            m.roughness = Math.max(m.roughness || 0.3, 0.28);
+          }
+        }
+      }
+    });
+
+    parsedGroup.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(parsedGroup);
+    if (!box.isEmpty()) {
+      const center = box.getCenter(new THREE.Vector3());
+      parsedGroup.position.set(-center.x, -box.min.y, -center.z);
+    }
+
+    this.ldrawGroup.add(parsedGroup);
+    this.ldrawGroup.visible = true;
+    this.modelGroup.visible = false;
+    this.highlightGroup.visible = false;
+    this._isLDrawActive = true;
+
+    // Frame camera cleanly onto the loaded LDraw CAD model
+    parsedGroup.updateMatrixWorld(true);
+    const framed = new THREE.Box3().setFromObject(this.ldrawGroup);
+    if (!framed.isEmpty()) {
+      const c = framed.getCenter(new THREE.Vector3());
+      const sz = framed.getSize(new THREE.Vector3());
+      const r = Math.max(sz.length() * 0.5, 8);
+      this.controls.target.copy(c);
+      this.camera.position.set(c.x + r * 1.1, c.y + r * 0.55, c.z + r * 1.85);
+      this.controls.update();
+    }
+    return { label, meshCount: this.ldrawGroup.children.length };
+  }
+
+  clearLDrawModel(restoreStudio = true) {
+    if (this.ldrawGroup) {
+      while (this.ldrawGroup.children.length > 0) {
+        this.ldrawGroup.remove(this.ldrawGroup.children[0]);
+      }
+      this.ldrawGroup.visible = false;
+    }
+    this._isLDrawActive = false;
+    if (restoreStudio) {
+      this.modelGroup.visible = true;
+      this.highlightGroup.visible = true;
+    }
   }
 }

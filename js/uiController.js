@@ -133,6 +133,8 @@ export class UIController {
       proposalFrame: $('proposalFrame'),
       btnToggleRef: $('btnToggleRef'),
       btnOpenBOM: $('btnOpenBOM'),
+      btnImportLDraw: $('btnImportLDraw'),
+      ldrawFileInput: $('ldrawFileInput'),
       btnStartAssembly: $('btnStartAssembly'),
       btnStartAssemblyBottom: $('btnStartAssemblyBottom'),
 
@@ -287,6 +289,33 @@ export class UIController {
     this.el.btnOpenBOM.addEventListener('click', () => this.openBOMModal('all'));
     this.el.btnOpenBOMFromBags.addEventListener('click', () => this.openBOMModal('all'));
     this.el.btnCloseBOM.addEventListener('click', () => this.el.bomModal.classList.add('hidden'));
+
+    if (this.el.btnImportLDraw && this.el.ldrawFileInput) {
+      this.el.btnImportLDraw.addEventListener('click', () => {
+        if (this.engine._isLDrawActive) {
+          this.engine.clearLDrawModel(true);
+          this.engine.resetCamera(this.currentSet);
+          this.el.btnImportLDraw.innerHTML = '<span class="btn-icon">📐</span><span class="btn-label">載入 LDraw</span>';
+          return;
+        }
+        this.el.ldrawFileInput.value = '';
+        this.el.ldrawFileInput.click();
+      });
+      this.el.ldrawFileInput.addEventListener('change', async (ev) => {
+        const file = ev.target.files?.[0];
+        if (!file) return;
+        this.el.btnImportLDraw.innerHTML = '<span class="btn-icon">⏳</span><span class="btn-label">載入 CAD...</span>';
+        try {
+          const text = await file.text();
+          await this.engine.loadLDrawModelText(text, file.name);
+          this.el.btnImportLDraw.innerHTML = '<span class="btn-icon">↩️</span><span class="btn-label">返回展示</span>';
+        } catch (err) {
+          console.error('LDraw load failed:', err);
+          alert(`無法載入 LDraw 檔案 (${file.name})：${err.message || err}`);
+          this.el.btnImportLDraw.innerHTML = '<span class="btn-icon">📐</span><span class="btn-label">載入 LDraw</span>';
+        }
+      });
+    }
     this.el.bomModal.addEventListener('click', e => {
       if (e.target === this.el.bomModal) this.el.bomModal.classList.add('hidden');
     });
