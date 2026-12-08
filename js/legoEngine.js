@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { LDrawLoader } from 'three/addons/loaders/LDrawLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { PARTS, COLORS, STUD, PLATE } from './legoCatalog.js';
 
 const GAP = 0.028;
@@ -3223,6 +3224,109 @@ export class LegoEngine {
     return { label, meshCount: this.ldrawGroup.children.length };
   }
 
+  /**
+   * Route 2 Hybrid CAD Loader: loads the real 981-part Mecabricks CAD GLB and
+   * surgically complements the 52 missing 2026 new molds (2x #7970 241x12mm tyres,
+   * 24x #7978 Titanium Metallic aero rim segments, 24x #7967 tension spokes,
+   * 1x #7861 64T chainring, 1x #7161 20T freewheel) at exact measured axle centers.
+   */
+  async loadHybridCadModel(cadConfig) {
+    if (!this._gltfLoader) {
+      this._gltfLoader = new GLTFLoader();
+    }
+    if (!this.ldrawGroup) {
+      this.ldrawGroup = new THREE.Group();
+      this.scene.add(this.ldrawGroup);
+    }
+    this.clearLDrawModel(false);
+
+    const gltf = await this._gltfLoader.loadAsync(cadConfig.glbUrl);
+    const root = new THREE.Group();
+    const cadScene = gltf.scene;
+    cadScene.traverse((child) => {
+      if (child.isMesh) {
+        child.castShadow = false;
+        child.receiveShadow = true;
+        if (child.material) {
+          child.material.flatShading = true;
+          child.material.needsUpdate = true;
+        }
+      }
+    });
+    root.add(cadScene);
+
+    // Helper to place our procedural missing 2026 new molds in stud coordinates
+    const addPart = (part, color, x, yStud, z, rx = 0, ry = 0, rz = 0, len = undefined) => {
+      const b = { part, color, x, y: yStud / PLATE, z, rot: 0, rx, ry, rz };
+      if (len !== undefined) b.len = len;
+      const built = this._buildBrickMesh(b);
+      if (built) root.add(built.mesh);
+    };
+    const addBeam = (part, color, p1, p2) => {
+      const dx = p2[0] - p1[0], dy = p2[1] - p1[1], dz = p2[2] - p1[2];
+      const dist = Math.hypot(dx, dy, dz);
+      if (dist < 1e-6) return;
+      const ry = (-Math.asin(Math.max(-1, Math.min(1, dz / dist))) * 180) / Math.PI;
+      const rz = (Math.atan2(dy, dx) * 180) / Math.PI;
+      addPart(part, color, (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2, (p1[2] + p2[2]) / 2, 0, ry, rz, dist);
+    };
+    const addWheel = (hub, phaseDeg) => {
+      const [hx, hy, hz] = hub;
+      for (let i = 0; i < 12; i++) {
+        const deg = i * 30 + phaseDeg;
+        const rad = (deg * Math.PI) / 180;
+        addPart('bike_rim_seg', 'TITANIUM_METALLIC', hx + Math.cos(rad) * 12.55, hy + Math.sin(rad) * 12.55, hz, 0, 0, deg);
+        const side = (i % 2 === 0) ? 1 : -1;
+        const angHub = rad + side * 0.28;
+        addBeam(
+          'bike_spoke_11',
+          'TITANIUM_METALLIC',
+          [hx + Math.cos(angHub) * 1.38, hy + Math.sin(angHub) * 1.38, hz + side * 0.48],
+          [hx + Math.cos(rad) * 10.96, hy + Math.sin(rad) * 10.96, hz]
+        );
+      }
+      addPart('bike_tyre_241', 'RUBBER_BLACK', hx, hy, hz, 0, 0, 0);
+    };
+
+    if (cadConfig.rearHub) {
+      addWheel(cadConfig.rearHub, cadConfig.rearSpokePhaseDeg ?? 15.50);
+      addPart('gear_20t_ratchet', 'DARK_BLUISH_GRAY', cadConfig.rearHub[0], cadConfig.rearHub[1], cadConfig.chainZ ?? 3.0, 0, 0, 0);
+    }
+    if (cadConfig.frontHub) {
+      addWheel(cadConfig.frontHub, cadConfig.frontSpokePhaseDeg ?? 3.85);
+    }
+    if (cadConfig.bb) {
+      addPart('gear_64t', 'LIGHT_BLUISH_GRAY', cadConfig.bb[0], cadConfig.bb[1], cadConfig.chainZ ?? 3.0, 0, 0, 18);
+    }
+
+    // Center horizontally & rest on studio floor Y = 0
+    root.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(root);
+    if (!box.isEmpty()) {
+      const c = box.getCenter(new THREE.Vector3());
+      root.position.set(-c.x, -box.min.y, -c.z);
+    }
+
+    this.ldrawGroup.add(root);
+    this.ldrawGroup.visible = true;
+    this.modelGroup.visible = false;
+    this.highlightGroup.visible = false;
+    this._isLDrawActive = true;
+    this._isHybridCadActive = true;
+
+    root.updateMatrixWorld(true);
+    const framed = new THREE.Box3().setFromObject(this.ldrawGroup);
+    if (!framed.isEmpty()) {
+      const c = framed.getCenter(new THREE.Vector3());
+      const sz = framed.getSize(new THREE.Vector3());
+      const r = Math.max(sz.length() * 0.5, 16);
+      this.controls.target.copy(c);
+      this.camera.position.set(c.x + r * 0.55, c.y + r * 0.32, c.z + r * 1.85);
+      this.controls.update();
+    }
+    return { ok: true };
+  }
+
   clearLDrawModel(restoreStudio = true) {
     if (this.ldrawGroup) {
       while (this.ldrawGroup.children.length > 0) {
@@ -3231,6 +3335,7 @@ export class LegoEngine {
       this.ldrawGroup.visible = false;
     }
     this._isLDrawActive = false;
+    this._isHybridCadActive = false;
     if (restoreStudio) {
       this.modelGroup.visible = true;
       this.highlightGroup.visible = true;

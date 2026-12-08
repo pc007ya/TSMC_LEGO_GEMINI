@@ -3241,6 +3241,15 @@ function buildSetRoadBike() {
   }
   setData.officialBom = officialBom;
   setData.drivetrain = { bb: [-4.2, 13.7, 0], rw: [-23.3, 17.0, 0], gearRatio: 3.2 };
+  setData.hybridCad = {
+    glbUrl: 'assets/models/set11_11380_mecabricks.glb',
+    rearHub: [-26.134, 16.569, 0.0],
+    frontHub: [18.570, 14.950, 0.0],
+    bb: [-8.526, 12.826, 0.0],
+    chainZ: 3.0,
+    frontSpokePhaseDeg: 3.85,
+    rearSpokePhaseDeg: 15.50
+  };
   return setData;
 }
 function _buildSetRoadBikeHighDetailVisual() {

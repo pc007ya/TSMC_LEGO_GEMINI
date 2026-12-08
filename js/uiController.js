@@ -153,6 +153,7 @@ export class UIController {
       studioToolbar: $('studioToolbar'),
       btnAutoRotate: $('btnAutoRotate'),
       btnPedalSpin: $('btnPedalSpin'),
+      btnHybridCad: $('btnHybridCad'),
       explodeSlider: $('explodeSlider'),
       btnStickerFocus: $('btnStickerFocus'),
       btnResetCam: $('btnResetCam'),
@@ -397,6 +398,33 @@ export class UIController {
       });
     }
 
+    if (this.el.btnHybridCad) {
+      this.el.btnHybridCad.addEventListener('click', async () => {
+        const cfg = this.currentSet?.hybridCad;
+        if (!cfg) return;
+        if (this.engine._isHybridCadActive) {
+          this.engine.clearLDrawModel(true);
+          this.engine.resetCamera(this.currentSet);
+          this.el.btnHybridCad.setAttribute('aria-pressed', 'false');
+          this.el.btnHybridCad.innerHTML = '<span>🧱</span> Mecabricks CAD';
+          this.showToast('✨ 已切換回 Studio 互動展示模式');
+          return;
+        }
+        this.el.btnHybridCad.innerHTML = '<span>⏳</span> 載入 CAD...';
+        try {
+          await this.engine.loadHybridCadModel(cfg);
+          this.el.btnHybridCad.setAttribute('aria-pressed', 'true');
+          this.el.btnHybridCad.innerHTML = '<span>🧱</span> Mecabricks CAD (已補輪組)';
+          this.showToast('🧱 已載入 Mecabricks 981 件實磚 CAD ＋ 補齊 52 件 2026 新模輪框/輻條/外胎/64T大盤！');
+        } catch (err) {
+          console.error('Hybrid CAD load failed:', err);
+          this.el.btnHybridCad.setAttribute('aria-pressed', 'false');
+          this.el.btnHybridCad.innerHTML = '<span>🧱</span> Mecabricks CAD';
+          this.showToast(`❌ 載入 Mecabricks CAD 失敗：${err.message || err}`);
+        }
+      });
+    }
+
     this.el.explodeSlider.addEventListener('input', e => {
       const factor = Number(e.target.value) / 100;
       this.engine.setExplodeFactor(factor);
@@ -572,6 +600,12 @@ export class UIController {
       const hasDrive = !!this.currentSet.drivetrain;
       this.el.btnPedalSpin.classList.toggle('hidden', !hasDrive);
       this.el.btnPedalSpin.setAttribute('aria-pressed', 'false');
+    }
+    if (this.el.btnHybridCad) {
+      const hasCad = !!this.currentSet.hybridCad;
+      this.el.btnHybridCad.classList.toggle('hidden', !hasCad);
+      this.el.btnHybridCad.setAttribute('aria-pressed', 'false');
+      this.el.btnHybridCad.innerHTML = '<span>🧱</span> Mecabricks CAD';
     }
 
     // Update Showcase Info Card
