@@ -189,11 +189,14 @@
       <div class="bags-workbench">
         <div class="workbench-header">
           <div>
-            <span class="wb-badge">UNBOXED • 已開箱</span>
+            <span class="wb-badge">UNBOXED • 已開箱盒底托盤</span>
             <h2 class="wb-title" id="wbTitle">請依說明書順序拆開編號零件袋</h2>
-            <p class="wb-sub" id="wbSub">點擊任一小包零件袋將撕開包裝、倒出零件並進入 3D 說明書組裝</p>
+            <p class="wb-sub" id="wbSub">可點擊 ◀ / ▶ 或直接拖曳調整 1、2、3 安裝順序，點擊任一零件袋即撕開包裝進入 3D 組裝</p>
           </div>
-          <button class="btn btn-ghost" id="btnExitAssemblyFromBags">← 返回 3D 展示模式</button>
+          <div class="workbench-header-actions">
+            <button class="btn btn-ghost hidden" id="btnResetBagOrder" type="button" title="恢復官方預設安裝順序">🔄 恢復預設順序</button>
+            <button class="btn btn-ghost" id="btnExitAssemblyFromBags">← 返回 3D 展示模式</button>
+          </div>
         </div>
 
         <div class="bags-grid" id="bagsGrid">

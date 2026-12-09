@@ -178,6 +178,7 @@ export class UIController {
       wbTitle: $('wbTitle'),
       wbSub: $('wbSub'),
       bookletTitle: $('bookletTitle'),
+      btnResetBagOrder: $('btnResetBagOrder'),
       btnExitAssemblyFromBags: $('btnExitAssemblyFromBags'),
       btnOpenBOMFromBags: $('btnOpenBOMFromBags'),
 
@@ -476,6 +477,17 @@ export class UIController {
 
     // Stage 2: Bags Workbench
     this.el.btnExitAssemblyFromBags.addEventListener('click', () => this.setMode('showcase'));
+    if (this.el.btnResetBagOrder) {
+      this.el.btnResetBagOrder.addEventListener('click', () => {
+        if (!this.currentSet) return;
+        const prog = this.progressMap.get(this.currentSet.id);
+        if (prog) {
+          prog.bagOrder = null;
+          this._renderBagsWorkbench();
+          this.showToast('🔄 已恢復官方預設零件袋安裝順序');
+        }
+      });
+    }
 
     // Stage 3: Live 3D Build Manual Controls
     this.el.btnExitBuild.addEventListener('click', () => {
@@ -683,35 +695,76 @@ export class UIController {
     }
   }
 
+  _pickBagSprite(bag, orderIdx) {
+    const items = bag.bom?.items || [];
+    let redDark = 0, greenEarth = 0, whiteBlue = 0;
+    for (const it of items) {
+      const hex = (it.hex || '').toLowerCase();
+      const q = it.qty || 1;
+      if (hex.includes('c91a') || hex.includes('b400') || hex.includes('d92') || hex.includes('1b2a') || hex.includes('111')) redDark += q;
+      else if (hex.includes('2378') || hex.includes('4b9f') || hex.includes('e4cd') || hex.includes('958a') || hex.includes('5839') || hex.includes('2e7d')) greenEarth += q;
+      else whiteBlue += q;
+    }
+    const sprites = ['assets/unbox/bag_poly_1.jpg', 'assets/unbox/bag_poly_2.jpg', 'assets/unbox/bag_poly_3.jpg'];
+    if (redDark > whiteBlue && redDark > greenEarth) return sprites[0];
+    if (greenEarth > whiteBlue * 0.45 && greenEarth > redDark) return sprites[2];
+    return sprites[orderIdx % 3];
+  }
+
   _renderBagsWorkbench() {
     const prog = this.progressMap.get(this.currentSet.id);
     const summaries = computeBagSummaries(this.currentSet);
+    const defaultIds = summaries.map(b => b.id);
+    if (!Array.isArray(prog.bagOrder) || prog.bagOrder.length !== defaultIds.length) {
+      prog.bagOrder = [...defaultIds];
+    }
+    const isCustomOrder = prog.bagOrder.some((id, idx) => id !== defaultIds[idx]);
+    if (this.el.btnResetBagOrder) {
+      this.el.btnResetBagOrder.classList.toggle('hidden', !isCustomOrder);
+    }
+
+    const summaryById = new Map(summaries.map(b => [b.id, b]));
+    const orderedBags = prog.bagOrder.map(id => summaryById.get(id)).filter(Boolean);
 
     this.el.wbTitle.textContent = `#${this.currentSet.setNumber} ${this.currentSet.name} — 零件袋工作台`;
     this.el.bookletTitle.textContent = `官方樂高風格組裝說明書 (共 ${this.currentSet.steps.length} 步驟)`;
 
-    // Find next uncompleted bag
-    let nextBagId = 1;
-    for (const bag of summaries) {
+    // Find next uncompleted bag following user's current installation sequence
+    let nextBagId = orderedBags[0]?.id ?? 1;
+    for (const bag of orderedBags) {
       const maxStepInBag = Math.max(...bag.steps);
       if (prog.builtStep < maxStepInBag) {
         nextBagId = bag.id;
         break;
       }
-      nextBagId = bag.id + 1;
+      nextBagId = -1;
     }
 
+    let dragFromIdx = null;
+    const moveBag = (fromIdx, toIdx) => {
+      if (fromIdx === toIdx || toIdx < 0 || toIdx >= prog.bagOrder.length) return;
+      const [moved] = prog.bagOrder.splice(fromIdx, 1);
+      prog.bagOrder.splice(toIdx, 0, moved);
+      this._renderBagsWorkbench();
+    };
+
     this.el.bagsGrid.innerHTML = '';
-    for (const bag of summaries) {
+    orderedBags.forEach((bag, orderIdx) => {
+      const displaySeq = orderIdx + 1;
       const minStep = Math.min(...bag.steps);
       const maxStep = Math.max(...bag.steps);
       const isCompleted = prog.builtStep >= maxStep;
       const isNext = bag.id === nextBagId;
+      const spriteUrl = this._pickBagSprite(bag, orderIdx);
 
-      const card = document.createElement('button');
+      const card = document.createElement('div');
       card.className = `polybag-card ${isCompleted ? 'completed' : ''} ${isNext ? 'active-next' : ''}`;
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('draggable', 'true');
+      card.dataset.orderIdx = String(orderIdx);
 
-      // Show top 6 unique color swatches inside the transparent polybag
+      // Show top 7 unique color swatches inside the transparent polybag
       const uniqueHexes = [...new Set(bag.bom.items.map(i => i.hex))].slice(0, 7);
       const swatchesHtml = uniqueHexes.map(hex => `<span class="bag-swatch-dot" style="background:${hex}"></span>`).join('');
 
@@ -719,31 +772,92 @@ export class UIController {
       if (isCompleted) actionText = '✅ 已完成（可重看）';
       else if (prog.openedBags.has(bag.id)) actionText = '🧱 繼續組裝此包';
 
+      const orderTagText = displaySeq !== bag.id
+        ? `順位 ${displaySeq} · 原第 ${bag.id} 包`
+        : `安裝順位 ${displaySeq}`;
+
       card.innerHTML = `
-        <div class="bag-big-number">${bag.id}</div>
+        <div class="bag-order-bar">
+          <span class="bag-order-tag ${displaySeq !== bag.id ? 'custom' : ''}">⠿ ${orderTagText}</span>
+          <div class="bag-order-arrows">
+            <button type="button" class="bag-move-btn" data-dir="-1" title="往前調整安裝順序" ${orderIdx === 0 ? 'disabled' : ''}>◀</button>
+            <button type="button" class="bag-move-btn" data-dir="1" title="往後調整安裝順序" ${orderIdx === orderedBags.length - 1 ? 'disabled' : ''}>▶</button>
+          </div>
+        </div>
+        <div class="bag-visual-wrap">
+          <img class="bag-visual-img" src="${spriteUrl}" alt="第 ${displaySeq} 包樂高積木零件袋" loading="lazy" />
+          <div class="bag-label-overlay">
+            <div class="bag-big-number">${displaySeq}</div>
+            <div class="bag-label-studs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
         <div class="bag-title">${bag.title.replace(/^第 \d 包：/, '')}</div>
         <div class="bag-meta">${bag.pieceCount} 件零件・步驟 ${minStep}–${maxStep}</div>
         <div class="bag-swatches">${swatchesHtml}</div>
         <div class="bag-action-pill">${actionText}</div>
       `;
 
-      card.addEventListener('click', () => {
+      // Order adjustment arrow buttons
+      card.querySelectorAll('.bag-move-btn').forEach(btn => {
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const dir = Number(btn.dataset.dir);
+          moveBag(orderIdx, orderIdx + dir);
+        });
+      });
+
+      // Drag-and-drop reordering
+      card.addEventListener('dragstart', (ev) => {
+        dragFromIdx = orderIdx;
+        card.classList.add('dragging');
+        if (ev.dataTransfer) {
+          ev.dataTransfer.effectAllowed = 'move';
+          ev.dataTransfer.setData('text/plain', String(orderIdx));
+        }
+      });
+      card.addEventListener('dragend', () => {
+        card.classList.remove('dragging');
+        this.el.bagsGrid.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+      });
+      card.addEventListener('dragover', (ev) => {
+        ev.preventDefault();
+        if (dragFromIdx !== null && dragFromIdx !== orderIdx) {
+          card.classList.add('drag-over');
+        }
+      });
+      card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
+      card.addEventListener('drop', (ev) => {
+        ev.preventDefault();
+        card.classList.remove('drag-over');
+        const from = dragFromIdx !== null ? dragFromIdx : Number(ev.dataTransfer?.getData('text/plain'));
+        if (!Number.isNaN(from) && from !== orderIdx) {
+          moveBag(from, orderIdx);
+        }
+      });
+
+      const openThisBag = () => {
         this.sfx.playBagTear();
         prog.openedBags.add(bag.id);
         prog.activeBagId = bag.id;
-        // If user jumped ahead to a later bag, ensure prior bags' bricks are visible so bricks don't float
         if (prog.builtStep < minStep - 1) {
           prog.builtStep = minStep - 1;
         } else if (isCompleted) {
-          // Allow replaying this bag from its first step
           prog.builtStep = minStep - 1;
         }
         this.setMode('build');
-        this.showToast(`已撕開第 ${bag.id} 包零件袋（${bag.pieceCount} 件零件已倒出至托盤）`);
+        this.showToast(`已撕開順位 ${displaySeq}（原第 ${bag.id} 包，${bag.pieceCount} 件零件已倒出至托盤）`);
+      };
+
+      card.addEventListener('click', openThisBag);
+      card.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          openThisBag();
+        }
       });
 
       this.el.bagsGrid.appendChild(card);
-    }
+    });
   }
 
   _renderManualPanel() {
