@@ -628,7 +628,7 @@ export class UIController {
     // Update Collector Box Art
     this.el.boxSetNo.textContent = this.currentSet.setNumber;
     this.el.boxPcs.textContent = `${bom.totalCount} pcs/pzs`;
-    this.el.boxArtworkImg.src = this.currentSet.refImage;
+    this.el.boxArtworkImg.src = this.currentSet.boxImage || this.currentSet.refImage;
     this.el.boxTitle.textContent = this.currentSet.name;
     this.el.boxSubtitle.textContent = this.currentSet.englishName;
 

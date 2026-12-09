@@ -4837,11 +4837,19 @@ const ALL_SETS = [
   buildSetMtbVan60512()
 ];
 
-// Verify zero overlaps on orthogonal bricks across all sets
+// Attach generated unboxing box cover images when present in assets/covers/
+const COVERS_DIR = path.join(ROOT, 'assets', 'covers');
 let grandTotal = 0;
 for (const set of ALL_SETS) {
+  const m = /^set(\d+)/.exec(set.id);
+  if (m) {
+    const coverRel = `assets/covers/set${m[1]}_cover.jpg`;
+    if (fs.existsSync(path.join(ROOT, coverRel))) {
+      set.boxImage = coverRel;
+    }
+  }
   grandTotal += set.bricks.length;
-  console.log(`✅ #${set.setNumber} ${set.shortName} (${set.footprint}): ${set.bricks.length} bricks, ${set.steps.length} steps, ${set.decals.length} decals`);
+  console.log(`✅ #${set.setNumber} ${set.shortName} (${set.footprint}): ${set.bricks.length} bricks, ${set.steps.length} steps, ${set.decals.length} decals${set.boxImage ? ' [cover]' : ''}`);
 }
 console.log(`\n🏆 GRAND TOTAL ACROSS ALL ${ALL_SETS.length} SETS: ${grandTotal} LEGO BRICKS!\n`);
 
